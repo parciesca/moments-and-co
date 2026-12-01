@@ -55,3 +55,7 @@ Each chapter has its own street, traffic, hats and memory picture, all seven fam
 - **Sound** (issue #1): new silent cues are ready for it: spyglass, seal, landmark, haggle, astrolabe, finale, ledger, credits; and each era has a mood name.
 - **Small things I noticed:** on a 375px phone, the title wraps to two lines once you hold 100+ hours (it did before tonight too); the four jars on the shop shelf still show only the first four shelves.
 - The design doc wasn't updated tonight; HISTORY.md and DECISIONS.md (D-42 to D-56) have the details.
+
+## Suggestion box (the 6am run)
+
+You asked what could come next and what would make the game richer. [SUGGESTIONS.md](SUGGESTIONS.md) has 14 ideas with reasons, effort and the decisions each one touches, for example: stories in the collection, a memory album, a family album of every ancestor you've met, threads that run through all ten eras, and customers who come back. Tick the ones you want in [issue #7](https://github.com/parciesca/moments-and-co/issues/7). Nothing from it is built. One to consider before handing the game over: hide the test shortcuts in the menu (idea 5).

@@ -179,6 +179,8 @@ The first scheduled run (from midnight Central) built all four milestones of the
 
 Every family appears in every chapter, Marlowe's hints grow more certain, and each chapter takes about 5 to 7 simulated days. The morning report is [overnight-report.md](overnight-report.md); the decisions made along the way are D-42 to D-56.
 
+The 6am run found the build done and opened a **suggestion box** instead, as Gary had asked: research into what players love in cozy shop and story games, written up as 14 ideas in [SUGGESTIONS.md](SUGGESTIONS.md), with a checklist to review in issue #7.
+
 ---
 
 ## Published versions so far

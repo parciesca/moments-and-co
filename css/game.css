@@ -148,8 +148,8 @@ button.card:active{transform:scale(.96)}
 .memdate{font:600 15px var(--round);color:#ffd27a;margin:12px 0 0}
 .memory{font-size:17px;line-height:1.5;font-style:italic;margin:6px 0 0;opacity:0;animation:pop .8s both}
 .perkbox{margin-top:12px;background:#2c2f55;border-radius:14px;padding:10px 13px;font-size:15px;opacity:0;animation:pop .6s both}
-.crow{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1.5px solid var(--panel2);font-size:15px}
-.crow .y{font:600 16px var(--round)}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1.5px solid var(--panel2);font-size:15px}
+.crow .y{font:600 16px var(--round);min-width:3em}
 .crow small{display:block;color:var(--soft);font-size:12.5px}
 
 /* tags on a ware, the keepsake counter, save codes */
@@ -177,3 +177,5 @@ textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;wo
 .wax{position:absolute;right:7px;top:9px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0606a,#9a2a33 70%);box-shadow:0 1px 2px rgba(80,20,20,.35)}
 .wax::after{content:'';position:absolute;left:5px;top:4px;width:7px;height:9px;border:1.2px solid rgba(255,230,200,.75);border-width:1.2px 0;border-radius:1px}
 .landmark{position:absolute;right:6px;top:10px;font:600 10.5px var(--round);color:#7a4e2e;background:#fff1c9;border:1px solid var(--brass);border-radius:6px;padding:0 5px}
+.coinon{color:#9a6a1a;font-weight:800}
+.bce{font-size:.56em;letter-spacing:.02em}

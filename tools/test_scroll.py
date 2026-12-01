@@ -62,7 +62,7 @@ async def main():
         await pg.click('[data-a=decline]'); await pg.wait_for_timeout(600)
         # the Archivist: a sale should lift the view to the memory picture
         await pg.evaluate("() => { const R = MC.rules, sh = R.S.shop, g = R.ERA().goal; sh.queue[sh.ci + 1] = {type:'archivist'}; const id = R.LIVE ? null : null; }")
-        await pg.evaluate("""() => { const R = MC.rules, sh = R.S.shop, d = R.ERA().goal.decade; const f = Object.values(R.FX).find(f => f.year >= d && f.year < d + 10 && !R.S.arch.given.includes(f.id)); const w = sh.stall.find(w => w.sold) || sh.stall[0]; w.id = f.id; w.sold = false; R.save(); }""")
+        await pg.evaluate("""() => { const R = MC.rules, sh = R.S.shop; const f = Object.values(R.FX).find(f => R.goalTest(f) && !R.S.arch.given.includes(f.id)); const w = sh.stall.find(w => w.sold) || sh.stall[0]; w.id = f.id; w.sold = false; R.save(); }""")
         await pg.click('[data-a=next]'); await pg.wait_for_timeout(2600)
         log.append(('archivist request', await y()))
         k = await pg.evaluate(FIT)

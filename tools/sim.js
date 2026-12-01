@@ -10,15 +10,17 @@ for (let g = 0; g < 200; g++) {
   R.S = R.newGame(); R.startPrep(); let chDays = 0;
   for (let day = 1; day <= 120 && R.S.chapter <= R.ERAS.length; day++) {
     const S = R.S, ch = S.chapter; chDays++;
+    // a player who knows their keepsakes: the Quill and the Wax Seal help with the owl, so they stay on the counter
+    if (R.choosing()) { const want = ['quill', 'seal', 'spyglass', 'lamp'].filter(p => S.perks.includes(p)); S.equipped = [...want, ...S.equipped.filter(p => !want.includes(p))].slice(0, R.perkSlots()); }
     // smart-ish: put 1 slot on the window display when the street pool allows
     S.alloc.X = Math.min(S.day === S.chapterStart ? 3 : 1, S.drawOrder.X.length);
     while (R.allocSum() > S.slots) { const d = Object.keys(S.alloc).filter(k=>k!=='X').sort((a,b)=>S.alloc[b]-S.alloc[a])[0]; S.alloc[d]--; }
     while (R.allocSum() < S.slots) { const d = R.unlocked().map(x=>x.id).find(k => (S.alloc[k]||0) < S.owned[k].length && (S.alloc[k]||0) < 3); if (!d) break; S.alloc[d] = (S.alloc[d]||0)+1; }
-    // the Quill: put one of the Archivist's decade on the stall
-    if (R.has && R.has('quill') && !S.arch.done) { const g = R.ERA().goal.decade; const f = R.ownedAll().map(id => R.FX[id]).find(f => Math.floor(f.year / 10) * 10 === g && !S.arch.given.includes(f.id)); if (f) S.quill = f.id; }
+    // the Quill: put one of the Archivist's period on the stall
+    if (R.has && R.has('quill') && !S.arch.done) { const f = R.ownedAll().map(id => R.FX[id]).find(f => R.goalTest(f) && !S.arch.given.includes(f.id)); if (f) S.quill = f.id; }
     R.openShop(); let asked = 0, ans = 0;
     // the Wax Seal: keep an echo for the owl back from browsers
-    if (R.has('seal') && !S.arch.done) { const g = R.ERA().goal.decade, w = R.avail().find(x => Math.floor(R.FX[x.id].year / 10) * 10 === g && !S.arch.given.includes(x.id)); if (w) R.act('seal', w.i); }
+    if (R.has('seal') && !S.arch.done) { const w = R.avail().find(x => R.goalTest(R.FX[x.id]) && !S.arch.given.includes(x.id)); if (w) R.act('seal', w.i); }
     for (let guard = 0; guard < 60 && S.phase === 'shop'; guard++) {
       const c = S.shop.cur;
       try {

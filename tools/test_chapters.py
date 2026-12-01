@@ -21,7 +21,7 @@ async def run(b, ch):
     else: await pg.click('#modal [data-a=close]') if await pg.query_selector('#modal [data-a=close]') else None
     await pg.screenshot(path=f'{OUT}/e{ch}-2-prep.png')
     # two echoes already given, so this day's Archivist visit wakes the memory
-    await pg.evaluate("""() => { const R = MC.rules, S = R.S, g = R.ERA().goal; S.arch.given = R.LIB.filter(f => Math.floor(f.year/10)*10 === g.decade).slice(0, 2).map(f => f.id); R.save(); }""")
+    await pg.evaluate("""() => { const R = MC.rules, S = R.S, g = R.ERA().goal; S.arch.given = R.LIB.filter(f => R.goalTest(f)).slice(0, 2).map(f => f.id); R.save(); }""")
     await pg.click('[data-a=open]'); await pg.wait_for_timeout(1900)
     await pg.screenshot(path=f'{OUT}/e{ch}-3-shop.png')
     habits = 0

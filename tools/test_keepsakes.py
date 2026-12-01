@@ -57,6 +57,30 @@ async def main():
           return {n, ex}; }""")
         ok['three-property requests appear'] = three['n'] > 0
         print('example:', three)
+        # Chapters 8 and 9: the Bronze Coin, the Astrolabe, bright echoes to +4, BCE years
+        await pg.evaluate("() => { const R = MC.rules; R.jumpTo(9); R.S.perks.push('bronze'); R.S.equipped = ['bronze', 'astrolabe', 'quill']; R.S.modal = null; R.startPrep(); R.save(); }")
+        await pg.reload(); await pg.wait_for_timeout(500)
+        await pg.click('[data-a=open]'); await pg.wait_for_timeout(1300)
+        await pg.evaluate(NEXT, 'browser'); await pg.click('[data-a=next]'); await pg.wait_for_timeout(1500)
+        await pg.evaluate("() => scrollTo(0, 0)")
+        base = await pg.evaluate("() => MC.rules.S.shop.earned")
+        await pg.click('[data-a=haggle]'); await pg.wait_for_timeout(200)
+        ok['coin is spinning'] = await pg.locator('.coinon').count() == 1
+        await pg.screenshot(path=f'{OUT}/m4-coin.png')
+        await pg.click('[data-a=ring]'); await pg.wait_for_timeout(400)
+        paid = await pg.evaluate("(b) => { const R = MC.rules, sh = R.S.shop, w = sh.stall[sh.cur.bought]; return {got: sh.earned - b, worth: R.worth(R.FX[w.id]) + (R.fitsStreet(R.FX[w.id]) ? 2 : 0)}; }", base)
+        ok['the sale paid double'] = paid['got'] == 2 * paid['worth']
+        ok['once a day'] = await pg.evaluate("() => MC.rules.act('haggle') === null")
+        ok['BCE years on cards'] = await pg.evaluate("() => [...document.querySelectorAll('.stall .card .yr')].some(e => /BCE/.test(e.textContent)) || !MC.rules.S.shop.stall.some(w => MC.rules.FX[w.id].year < 0)")
+        await pg.evaluate("() => { const R = MC.rules, S = R.S; S.phase = 'market'; S.modal = null; S.hours = 500; R.genMarket(); MC.UI.render(); }")
+        ok['astrolabe adds a single'] = await pg.evaluate("() => MC.rules.S.market.singles.length === 5")
+        before = await pg.evaluate("() => MC.rules.S.market.singles.slice()")
+        await pg.screenshot(path=f'{OUT}/m5-astrolabe.png', full_page=True)
+        await pg.click('[data-a=astro]'); await pg.wait_for_timeout(200)
+        after = await pg.evaluate("() => MC.rules.S.market.singles.slice()")
+        ok['astrolabe refreshes once'] = before != after and await pg.locator('[data-a=astro]').count() == 0
+        ok['echoes reach +4'] = await pg.evaluate("() => { const R = MC.rules, id = R.ownedAll()[0]; R.S.soldCount[id] = 15; return R.shine(id) === 4; }")
+        ok['owl asks by century'] = await pg.evaluate("() => MC.rules.goalLabel() === 'the 200s BCE'")
         for k, v in ok.items(): print(('PASS' if v else 'FAIL'), k)
         print('errors', errs)
         await b.close()

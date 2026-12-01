@@ -19,11 +19,29 @@ const hrs = n => `${n} ${n === 1 ? 'hour' : 'hours'}`;
 const inflate = n => Math.round(n * (1 + 0.15 * ((S && S.chapter || 1) - 1)));
 const price = v => inflate(PRICE_BASE[v]);
 const packPrice = () => inflate(PACK_BASE);
-const shine = id => Math.min(3, Math.floor((S.soldCount[id] || 0) / 3));
+const shineCap = () => since('brightPlus') ? 4 : 3;
+const shine = id => Math.min(shineCap(), Math.floor((S.soldCount[id] || 0) / 3));
 const worth = f => f.value + shine(f.id);
 const ownedAll = () => DECKS.flatMap(d => S.owned[d.id]);
 const eraOf = f => { const i = ERA_SPANS.findIndex(([a]) => f.year >= a); return i < 0 ? ERA_SPANS.length : i + 1; };
 const an = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
+/* Years as people read them: BCE years are stored as negative numbers and shown as "270 BCE". */
+const yr = y => y < 0 ? `${-y} BCE` : `${y}`;
+/* Periods for requests and the owl: decades through Chapter 7, centuries after, millennia for the oldest.
+   A period is named by its first year: the 1680s = 1680, the 800s = 800, the 200s BCE = -200 (299 to 200 BCE),
+   the first century BCE = -1 (99 to 1 BCE), the third millennium BCE = -2000. */
+const SPAN = {decade:10, century:100, millennium:1000};
+const periodOf = (y, u) => { const n = SPAN[u]; return y >= 0 ? Math.floor(y / n) * n : -Math.max(1, Math.floor(-y / n) * n); };
+const ORD = ['first', 'second', 'third', 'fourth', 'fifth'];
+function periodLabel(u, v) {
+  if (u === 'decade') return v >= 0 ? (v % 100 === 0 ? `${v} to ${v + 9}` : `the ${v}s`) : `the ${-v}s BCE`;
+  if (u === 'century') return v === 0 ? 'the first century' : v === -1 ? 'the first century BCE' : v > 0 ? `the ${v}s` : `the ${-v}s BCE`;
+  return v >= 0 ? `the ${ORD[v / 1000]} millennium` : `the ${ORD[v === -1 ? 0 : -v / 1000]} millennium BCE`;
+}
+/* The owl's goal: {decade:1680} in the older chapter files, or {unit:'century', v:800}. */
+const goalSpec = (e = ERA()) => e.goal.decade != null ? {k:'decade', v:e.goal.decade} : {k:e.goal.unit, v:e.goal.v};
+const goalLabel = (e = ERA()) => periodLabel(goalSpec(e).k, goalSpec(e).v);
+const goalTest = (f, e = ERA()) => periodOf(f.year, goalSpec(e).k) === goalSpec(e).v;
 const ERA = () => ERAS[S.chapter - 1];
 const unlocked = () => DECKS.filter(d => d.ch <= S.chapter);
 const inPlay = f => DK[f.deck].ch <= S.chapter && eraOf(f) <= S.chapter;
@@ -39,14 +57,14 @@ const eraLabel = n => ERAS[n - 1].label;
 const where = r => r === 'Global' ? "that one's a whole-world story" : r === 'Space' ? 'that one happened in space' : `that happened in ${REGION_NAME[r]}`;
 function buildReq(s) {
   switch (s.k) {
-    case 'decade': { const d = s.v % 100 === 0 ? `${s.v} to ${s.v + 9}` : `the ${s.v}s`; return {qual:`from ${d}`, text:`something from ${d}`, test:f => Math.floor(f.year / 10) * 10 === s.v, miss:f => `it's from ${f.year}, and I'm after ${d}`}; }
-    case 'before': return {qual:`from before ${s.v}`, text:`anything from before ${s.v}`, test:f => f.year < s.v, miss:f => `${f.year} is a bit late for me. I need something before ${s.v}`};
-    case 'after': return {qual:`from ${s.v} or later`, text:`something from ${s.v} or later`, test:f => f.year >= s.v, miss:f => `${f.year} is a little early. I need ${s.v} or later`};
+    case 'decade': case 'century': case 'millennium': { const d = periodLabel(s.k, s.v); return {qual:`from ${d}`, text:`something from ${d}`, test:f => periodOf(f.year, s.k) === s.v, miss:f => `it's from ${yr(f.year)}, and I'm after ${d}`}; }
+    case 'before': return {qual:`from before ${yr(s.v)}`, text:`anything from before ${yr(s.v)}`, test:f => f.year < s.v, miss:f => `${yr(f.year)} is a bit late for me. I need something before ${yr(s.v)}`};
+    case 'after': return {qual:`from ${yr(s.v)} or later`, text:`something from ${yr(s.v)} or later`, test:f => f.year >= s.v, miss:f => `${yr(f.year)} is a little early. I need ${yr(s.v)} or later`};
     case 'region': return {qual:REGION_Q[s.v], text:`something ${REGION_Q[s.v]}`, test:f => f.region === s.v, miss:f => `${where(f.region)}, and I'm hoping for something ${REGION_Q[s.v]}`};
     case 'deck': return {noun:DECK_NOUN[s.v], text:DECK_NOUN[s.v], test:f => f.deck === s.v, miss:f => `that's more of ${an(DK[f.deck].short)} ${DK[f.deck].short} piece, and I'm after ${DECK_NOUN[s.v]}`};
     case 'tag': return {noun:TAG_NOUN[s.v], text:TAG_NOUN[s.v], test:f => f.tags.includes(s.v), miss:() => `it isn't quite ${TAG_NOUN[s.v]}`};
-    case 'future': return {qual:'from my future', text:'something from my future', test:f => f.year > s.v, miss:f => f.year === s.v ? "that's happening this very year. I'm after my future" : `that's from ${f.year}, which is already my past`};
-    case 'life': return {qual:'from my lifetime', pre:`I was born in ${s.b}.`, text:'something from my own lifetime', test:f => f.year >= s.b && f.year <= s.v, miss:f => f.year > s.v ? `that's from ${f.year}, which hasn't happened yet for me` : `that's from ${f.year}, before I was born`};
+    case 'future': return {qual:'from my future', text:'something from my future', test:f => f.year > s.v, miss:f => f.year === s.v ? "that's happening this very year. I'm after my future" : `that's from ${yr(f.year)}, which is already my past`};
+    case 'life': return {qual:'from my lifetime', pre:`I was born in ${yr(s.b)}.`, text:'something from my own lifetime', test:f => f.year >= s.b && f.year <= s.v, miss:f => f.year > s.v ? `that's from ${yr(f.year)}, which hasn't happened yet for me` : `that's from ${yr(f.year)}, before I was born`};
     case 'and': { const A = buildReq(s.a), B = buildReq(s.b), C = s.c ? buildReq(s.c) : null;
       return {text:C ? `${A.noun} ${B.qual}, ${C.qual}` : `${A.noun} ${B.qual}`, test:f => A.test(f) && B.test(f) && (!C || C.test(f)), miss:f => !A.test(f) ? A.miss(f) : !B.test(f) ? B.miss(f) : C.miss(f)}; }
     case 'fresh': { const A = buildReq(s.a); return {text:A.text, test:f => A.test(f) && !s.ids.includes(f.id), miss:f => s.ids.includes(f.id) ? "you've already given me that one" : A.miss(f)}; }
@@ -54,10 +72,17 @@ function buildReq(s) {
 }
 const CUTS = [1600, 1620, 1640, 1660, 1680, 1700, 1720, 1740, 1760, 1780, 1800, 1820, 1850, 1880, 1900, 1920, 1940, 1960, 1980, 2000];
 function eraSpec(f) {
-  const r = rng();
-  if (r < 0.2) { const c = CUTS.filter(x => x > f.year && x - f.year <= 25); if (c.length) return {k:'before', v:c[0]}; }
-  if (r > 0.8) { const c = CUTS.filter(x => x <= f.year && f.year - x <= 40); if (c.length) return {k:'after', v:c[c.length - 1]}; }
-  return {k:'decade', v:Math.floor(f.year / 10) * 10};
+  const r = rng(), e = eraOf(f);
+  if (e <= 7) {
+    if (r < 0.2) { const c = CUTS.filter(x => x > f.year && x - f.year <= 25); if (c.length) return {k:'before', v:c[0]}; }
+    if (r > 0.8) { const c = CUTS.filter(x => x <= f.year && f.year - x <= 40); if (c.length) return {k:'after', v:c[c.length - 1]}; }
+    return {k:'decade', v:periodOf(f.year, 'decade')};
+  }
+  /* Older fragments are asked for by century (and the oldest sometimes by millennium); cut points are round hundreds, never year 0. */
+  if (r < 0.2) { const c = Math.ceil((f.year + 1) / 100) * 100; if (c !== 0) return {k:'before', v:c}; }
+  if (r > 0.8) { const c = Math.floor(f.year / 100) * 100; if (c !== 0) return {k:'after', v:c}; }
+  const u = e >= 10 && rng() < 0.25 ? 'millennium' : 'century';
+  return {k:u, v:periodOf(f.year, u)};
 }
 const nounsOf = f => [{k:'deck', v:f.deck}, ...f.tags.filter(t => TAG_NOUN[t]).map(t => ({k:'tag', v:t}))];
 /* Rules that switch on in one chapter and stay on after it. */
@@ -82,7 +107,7 @@ function newGame() {
   return {v:4, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
     phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), regTurn:0, merchant:0, merchantCh:0,
     arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
-    dayQueue:null, spyLooked:false, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
+    dayQueue:null, spyLooked:false, coinUsed:false, coinFor:null, astroUsed:false, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
 function migrate(s) {
   if (s.v === 1) Object.assign(s, {v:2, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[]});
@@ -122,7 +147,7 @@ function equip(p) {
 }
 
 /* ---------- save codes: the whole shop as text to copy somewhere safe and paste back later ---------- */
-const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'packLandmark', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate', 'dayQueue', 'spyLooked'];
+const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'packLandmark', 'coinFor', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate', 'dayQueue', 'spyLooked'];
 function checksum(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 function toB64(bytes) { let b = ''; for (let i = 0; i < bytes.length; i += 4096) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function fromB64(t) { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
@@ -164,7 +189,7 @@ function restore(state) {
 /* ---------- chapters ---------- */
 function advanceChapter() {
   S.chapter++; S.chapterStart = S.day;
-  const era = ERA(), crate = [], dec = f => Math.floor(f.year / 10) * 10 === era.goal.decade;
+  const era = ERA(), crate = [], dec = f => goalTest(f, era);
   S.arch = {given:[], done:false}; S.regs = Object.fromEntries(regOrder().map(k => [k, 0])); S.regTurn = 0; S.merchantCh = 0;
   /* era.crateGoal caps how many of the Archivist's echoes come in the crate, so later chapters still take some finding. */
   let goalLeft = era.crateGoal == null ? Infinity : era.crateGoal;
@@ -207,7 +232,7 @@ const streetPool = () => ownedAll().filter(id => fitsStreet(FX[id]));
 function startPrep() {
   fillCounter();
   S.phase = 'prep'; S.peek = null; S.peekUsed = false; S.watchUsed = false; S.lampUsed = false; S.lampFor = null; S.quill = null; S.quillUsed = false;
-  S.detail = null; S.detailIdx = null; S.shop = null; S.dayQueue = null; S.spyLooked = false;
+  S.detail = null; S.detailIdx = null; S.shop = null; S.dayQueue = null; S.spyLooked = false; S.coinUsed = false; S.coinFor = null; S.astroUsed = false;
   S.event = pickEvent();
   if (has('spyglass')) prepSpyglass();
   S.drawOrder = Object.fromEntries(DECKS.map(d => [d.id, shuffle(S.owned[d.id])]));
@@ -314,7 +339,7 @@ function arrive() {
     const R = REGS()[q.rid];
     Object.assign(c, {rid:q.rid, name:R.name, from:R.from, look:R.look, habit:MC.HABITS[q.rid], step:S.regs[q.rid], spec:R.steps[S.regs[q.rid]].spec});
   } else if (c.type === 'archivist') {
-    Object.assign(c, {name:'The Archivist', from:'an owl of no particular century', look:{owl:true}, spec:{k:'fresh', a:{k:'decade', v:ERA().goal.decade}, ids:S.arch.given.slice()}});
+    Object.assign(c, {name:'The Archivist', from:'an owl of no particular century', look:{owl:true}, spec:{k:'fresh', a:goalSpec(), ids:S.arch.given.slice()}});
   }
   sh.cur = c; S.detail = null; S.detailIdx = null;
   c.line = speech(c);
@@ -334,7 +359,7 @@ function seekerSpec(w) {
   const loc = ERA().local;
   if (loc && rng() < 0.35) {
     const job = pick(loc.jobs);
-    o.from = `${an(job)} ${job} from just down the street, ${loc.year}`; o.local = true;
+    o.from = `${an(job)} ${job} from just down the street, ${yr(loc.year)}`; o.local = true;
     const born = loc.year - 20 - Math.floor(rng() * 30);
     const rel = shuffle([{k:'future', v:loc.year}, {k:'life', v:loc.year, b:born}]).find(sp => w.some(buildReq(sp).test));
     if (rel && rng() < 0.6) { o.spec = rel; o.themed = false; }
@@ -347,24 +372,25 @@ function seekerSpec(w) {
   }
   return o;
 }
-const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp.b, y) || (!!sp.c && laterThan(sp.c, y)) : ['decade', 'before', 'after'].includes(sp.k) && sp.v > y;
+const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp.b, y) || (!!sp.c && laterThan(sp.c, y)) : ['decade', 'century', 'millennium', 'before', 'after'].includes(sp.k) && sp.v > y;
 const knownBy = (sp, y) => sp.k === 'future' || sp.k === 'life' || (!laterThan(sp, y) && LIVE().some(f => f.year <= y && buildReq(sp).test(f)));
 function speech(c) {
   if (c.type === 'browser') return c.say;
   if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
   if (c.type === 'regular') return REGS()[c.rid].steps[c.step].ask;
-  if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${FX[id].year})`, L = ERA().merchant, line = L[Math.min(S.merchantCh || 0, L.length - 1)];
+  if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${yr(FX[id].year)})`, L = ERA().merchant, line = L[Math.min(S.merchantCh || 0, L.length - 1)];
     return c.offers ? line.replace(/\{o\},?/, `${nm(c.offers[0])}, or my ${nm(c.offers[1])},`) : line.replace('{o}', nm(c.offer)); }
   if (c.type === 'archivist') { const g = ERA().goal; return S.arch.given.length === 0 ? ERA().archivist
-    : `Hoo, hello again. Another echo from the ${g.decade}s, if you have one? A different one, please. That will make ${S.arch.given.length + 1} of ${g.n}.`; }
+    : `Hoo, hello again. Another echo from ${goalLabel()}, if you have one? A different one, please. That will make ${S.arch.given.length + 1} of ${g.n}.`; }
   return '';
 }
 function findFit(req) { const w = avail().find(w => req.test(FX[w.id])); return w ? FX[w.id] : null; }
 function sell(w) {
-  const f = FX[w.id], bonus = fitsStreet(f) ? 2 : 0, pay = worth(f) + bonus;
+  const f = FX[w.id], bonus = fitsStreet(f) ? 2 : 0, coin = has('bronze') && S.coinFor === S.shop.ci ? 2 : 1, pay = (worth(f) + bonus) * coin;
+  S.shop.lastCoin = coin > 1; if (coin > 1) S.coinFor = null;
   S.shop.street += bonus; S.shop.lastBonus = bonus;
   w.sold = true; S.soldCount[f.id] = (S.soldCount[f.id] || 0) + 1;
-  if (S.soldCount[f.id] % 3 === 0 && S.soldCount[f.id] <= 9) S.shop.brightened.push(f.id);
+  if (S.soldCount[f.id] % 3 === 0 && S.soldCount[f.id] <= 3 * shineCap()) S.shop.brightened.push(f.id);
   S.shop.sales++; S.shop.earned += pay; S.hours += pay;
   return pay;
 }
@@ -388,7 +414,7 @@ function act(a, arg) {
       if (!av.length) { c.done = true; c.msg = 'Nothing quite for me today. Lovely shop, though.'; return {kind:'declined'}; }
       const w = lean.length && rng() < 0.5 ? pick(lean) : pick(av), ware = sh.stall[w.i], pay = sell(ware);
       c.done = true; c.bought = w.i; S.detail = ware.id; S.detailIdx = w.i;
-      c.msg = `They picked ${FX[ware.id].name} (${FX[ware.id].year}).`; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '');
+      c.msg = `They picked ${FX[ware.id].name} (${yr(FX[ware.id].year)}).`; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '');
       return {kind:'sold', slot:w.i}; }
     case 'offer': {
       if (c.sel === null) return null;
@@ -398,20 +424,20 @@ function act(a, arg) {
         c.tries++; c.msg = `Oh, it's lovely, but ${req.miss(f)}.`;
         if (c.tries >= 2) {
           c.done = true; c.msg += ' ' + (c.type === 'seeker' ? pick(MC.LEAVE) : "No rush. I'll come back another day.");
-          const fit = findFit(req); if (fit) c.note = `Your ${fit.name} (${fit.year}) would have fit.`;
+          const fit = findFit(req); if (fit) c.note = `Your ${fit.name} (${yr(fit.year)}) would have fit.`;
           return {kind:'gaveup'};
         }
         return {kind:'miss'};
       }
       const pay = sell(ware); let tip = 0;
       if (c.type === 'seeker' && c.hint >= 0 && hintTest(HINTS[c.hint], f)) { tip = 2; S.hours += 2; sh.earned += 2; sh.tips += 2; }
-      c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
+      c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
       const out = {kind:'sold', slot, tip:!!tip};
       if (c.type === 'seeker') c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : '');
       if (c.type === 'regular') {
         const R = REGS()[c.rid], st = R.steps[c.step];
         S.regs[c.rid]++; c.msg = st.thanks;
-        if (st.gift) { const g = giveGift(R.deck); if (g) c.gift = `A gift from ${R.name.split(' ')[0]}: ${g.name} (${g.year}) joins your ${DK[g.deck].short} shelf.`; }
+        if (st.gift) { const g = giveGift(R.deck); if (g) c.gift = `A gift from ${R.name.split(' ')[0]}: ${g.name} (${yr(g.year)}) joins your ${DK[g.deck].short} shelf.`; }
       }
       if (c.type === 'archivist') {
         S.arch.given.push(f.id);
@@ -426,7 +452,7 @@ function act(a, arg) {
       c.done = true; c.sel = null;
       if (c.type === 'trader') { c.msg = 'Suit yourself. Another time.'; return {kind:'declined'}; }
       c.msg = c.type === 'seeker' ? pick(MC.DECLINE) : "No rush. I'll come back another day.";
-      const fit = findFit(buildReq(c.spec)); if (fit) c.note = `Your ${fit.name} (${fit.year}) would have fit.`;
+      const fit = findFit(buildReq(c.spec)); if (fit) c.note = `Your ${fit.name} (${yr(fit.year)}) would have fit.`;
       return {kind:'declined'}; }
     case 'swap': {
       if (c.sel === null) return null;
@@ -437,6 +463,9 @@ function act(a, arg) {
       S.merchant++; S.merchantCh = (S.merchantCh || 0) + 1; c.done = true; c.sel = null; S.detail = got.id; S.detailIdx = slot;
       c.msg = `A pleasure. ${gave.name} goes with me, and ${got.name} is on your stall now.`;
       return {kind:'swapped', slot}; }
+    case 'haggle':
+      if (has('bronze') && !S.coinUsed && c && !c.done && c.type !== 'trader') { S.coinUsed = true; S.coinFor = sh.ci; return {kind:'haggle'}; }
+      return null;
     case 'pickoffer':
       if (c && c.offers && !c.done && c.offers.includes(arg)) { c.offer = arg; return {kind:'select'}; }
       return null;
@@ -463,10 +492,12 @@ function act(a, arg) {
   return null;
 }
 function genMarket() {
-  const pool = shuffle(unowned()), g = ERA().goal;
-  const hint = !S.arch.done && pool.find(f => Math.floor(f.year / 10) * 10 === g.decade);
-  S.market = {singles:(hint ? [hint, ...pool.filter(f => f !== hint)] : pool).slice(0, 4).map(f => f.id), hint:hint ? hint.id : null};
+  const pool = shuffle(unowned()), n = has('astrolabe') ? 5 : 4;
+  const hint = !S.arch.done && pool.find(f => goalTest(f));
+  S.market = {singles:(hint ? [hint, ...pool.filter(f => f !== hint)] : pool).slice(0, n).map(f => f.id), hint:hint ? hint.id : null};
 }
+/* The Astrolabe: once a day, turn it for a fresh set of singles at the market. */
+function turnAstrolabe() { if (S.phase !== 'market' || !has('astrolabe') || S.astroUsed) return false; S.astroUsed = true; genMarket(); return true; }
 const eraPackPool = n => unowned().filter(f => eraOf(f) === n);
 function buy(kind, arg) {
   if (kind === 'single') {
@@ -491,5 +522,6 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
   PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since,
+  yr, periodOf, periodLabel, goalSpec, goalLabel, goalTest, turnAstrolabe,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

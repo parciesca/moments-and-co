@@ -108,6 +108,8 @@ function puppetSVG(L) {
   if (L.prop === 'token') s += `<path d="M-9 -66 Q0 -47 9 -66" stroke="#6b4428" stroke-width="1.4" fill="none"/><circle cx="0" cy="-45" r="6" fill="#e8a93c" stroke="#b07a22" stroke-width="1"/><circle cx="0" cy="-45" r="2.4" fill="none" stroke="#b07a22" stroke-width=".9"/><path class="pGlint" d="${SPARK}" transform="translate(3 -48)" fill="#fff" opacity="0"/>`;
   if (L.prop === 'map') s += `<g class="pMap" opacity="0"><rect x="-18" y="-44" width="36" height="22" rx="2" fill="#f3e4c8" stroke="#b9a37f"/><path d="M-12 -36 q6 -4 10 1 t9 3 M-10 -28 q8 2 16 -2" stroke="#7a6450" stroke-width="1" fill="none"/><circle cx="8" cy="-31" r="1.6" fill="#c0504a"/></g>`;
   if (L.prop === 'book') s += `<g class="pBook" opacity="0"><path d="M-17 -42 L0 -38.5 L17 -42 L17 -22 L0 -18.5 L-17 -22Z" fill="#7a3e48"/><path d="M-15 -40 L0 -37 L0 -21 L-15 -24Z M15 -40 L0 -37 L0 -21 L15 -24Z" fill="#fbf3e2"/><path d="M-12 -35 l9 1.8 M-12 -31 l9 1.8 M-12 -27 l7 1.4 M3 -33.2 l9 -1.8 M3 -29.2 l9 -1.8" stroke="#b9a37f" stroke-width=".8"/><path class="pPage" d="M0 -37 L14.5 -40 L14.5 -24 L0 -21Z" fill="#fffaf0" stroke="#d9c3a0" stroke-width=".6"/></g>`;
+  if (L.prop === 'scroll') s += `<g class="pBook" opacity="0"><rect x="-15" y="-40" width="30" height="17" fill="#f3e4c8"/><path d="M-11 -35 h22 M-11 -31 h22 M-11 -27 h15" stroke="#b9a37f" stroke-width=".8"/><rect x="-19" y="-42" width="5" height="21" rx="2.5" fill="#9b6842"/><rect x="14" y="-42" width="5" height="21" rx="2.5" fill="#9b6842"/></g>`;
+  if (L.prop === 'tablet') s += `<g class="pBook" opacity="0"><rect x="-13" y="-42" width="24" height="19" rx="4" fill="#c99a6e"/><path d="M-9 -37 l2 1 l-2 1 M-4 -37 l2 1 l-2 1 M1 -37 l2 1 l-2 1 M-9 -31 l2 1 l-2 1 M-4 -31 l2 1 l-2 1 M3 -31 l2 1" stroke="#8a5a3a" stroke-width=".9" fill="none"/><path class="pPage" d="M8 -46 L16 -30" stroke="#c9b08a" stroke-width="2" stroke-linecap="round"/></g>`;
   if (L.acc === 'brooch') s += `<circle cx="-18" cy="-50" r="3.8" fill="#e8a93c"/><circle cx="-18" cy="-50" r="1.6" fill="#fff3c4"/><path class="pGlint" d="${SPARK}" transform="translate(-15 -53)" fill="#fff" opacity="0"/>`;
   s += `<g class="pHandL"><circle cx="-31" cy="-24" r="8.5" fill="${mitt}"/></g>`;
   s += `<g class="pHead"><g transform="translate(0 -90) scale(1.32) translate(0 78)">${headSVG(L)}</g></g>`;
@@ -344,7 +346,7 @@ function renderPuppet(p) {
   e.puff.setAttribute('opacity', p.puff.toFixed(2));
   if (e.glasses) e.glasses.setAttribute('transform', `translate(0 ${p.glassY.toFixed(2)})`);
   if (e.stone) e.stone.setAttribute('opacity', p.stone.toFixed(2));
-  if (e.book) { e.book.setAttribute('opacity', p.book.toFixed(2)); e.page.setAttribute('transform', `scale(${(1 - 2 * p.page).toFixed(3)} 1)`); }
+  if (e.book) { e.book.setAttribute('opacity', p.book.toFixed(2)); if (e.page) e.page.setAttribute('transform', p.prop === 'tablet' ? `rotate(${(-20 * Math.sin(p.page * Math.PI)).toFixed(1)} 16 -30)` : `scale(${(1 - 2 * p.page).toFixed(3)} 1)`); }
   if (e.lens) e.lens.setAttribute('opacity', p.lens.toFixed(2));
   if (e.map) { e.map.setAttribute('opacity', p.map.toFixed(2)); e.map.setAttribute('transform', `translate(0 -33) scale(${(0.4 + 0.6 * p.map).toFixed(2)} 1) translate(0 33)`); }
 }

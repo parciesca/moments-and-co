@@ -26,6 +26,8 @@ const CUES = {
   quill: 'a quill scratching',
   spyglass: 'a brass spyglass sliding open',
   seal: 'warm wax pressed under a seal',
+  haggle: 'a bronze coin spinning on the counter',
+  astrolabe: 'the brass rings of an astrolabe turning',
   landmark: 'a bright flourish as a landmark comes out of a pack',
   equip: 'a keepsake set on the counter',
   window: 'the window opening onto a new era',

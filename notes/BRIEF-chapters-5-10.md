@@ -88,7 +88,7 @@ When the last milestone is done (or a session stops early), write `notes/overnig
 
 | Milestone | What | Status |
 |---|---|---|
-| 1 | Chapter 5: Ideas & Beliefs shelf, the Scholar, the Spyglass, Amsterdam street, Frost Fair memory, the art extension point | not started |
+| 1 | Chapter 5: Ideas & Beliefs shelf, the Scholar, the Spyglass, Amsterdam street, Frost Fair memory, the art extension point | in progress (started 00:01 Central) |
 | 2 | Chapters 6 and 7: Compass, Wax Seal, landmark packs, three-property requests | not started |
 | 3 | Chapters 8 and 9: centuries and BCE dates, Astrolabe, Bronze Coin, bright echoes to +4 | not started |
 | 4 | Chapter 10, the finale, the choice, the last scene, end credits, endless mode | not started |

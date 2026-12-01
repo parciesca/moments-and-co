@@ -25,6 +25,8 @@ const CUES = {
   watch: 'the pocket watch being wound',
   quill: 'a quill scratching',
   spyglass: 'a brass spyglass sliding open',
+  seal: 'warm wax pressed under a seal',
+  landmark: 'a bright flourish as a landmark comes out of a pack',
   equip: 'a keepsake set on the counter',
   window: 'the window opening onto a new era',
 };

@@ -17,6 +17,8 @@ for (let g = 0; g < 200; g++) {
     // the Quill: put one of the Archivist's decade on the stall
     if (R.has && R.has('quill') && !S.arch.done) { const g = R.ERA().goal.decade; const f = R.ownedAll().map(id => R.FX[id]).find(f => Math.floor(f.year / 10) * 10 === g && !S.arch.given.includes(f.id)); if (f) S.quill = f.id; }
     R.openShop(); let asked = 0, ans = 0;
+    // the Wax Seal: keep an echo for the owl back from browsers
+    if (R.has('seal') && !S.arch.done) { const g = R.ERA().goal.decade, w = R.avail().find(x => Math.floor(R.FX[x.id].year / 10) * 10 === g && !S.arch.given.includes(x.id)); if (w) R.act('seal', w.i); }
     for (let guard = 0; guard < 60 && S.phase === 'shop'; guard++) {
       const c = S.shop.cur;
       try {

@@ -61,7 +61,7 @@ function hairFront(L) {
   const hair = L.hair;
   let s = L.hairStyle === 'bob' ? `<path d="M-21 -64 C-25 -98 25 -98 21 -64 L16 -64 C16 -82 8 -89 -4 -89 C-12 -87 -16 -80 -16 -64Z" fill="${hair}"/>`
     : `<path d="M-19 -80 C-19 -101 19 -101 19 -80 C12 -91 -6 -93 -19 -80Z" fill="${hair}"/>`;
-  if (L.hairStyle === 'bun') s += `<circle cx="0" cy="-100" r="8" fill="${hair}"/>`;
+  if (L.hairStyle === 'bun' && !(ART.hats[L.hat] && ART.hats[L.hat].covers)) s += `<circle cx="0" cy="-100" r="8" fill="${hair}"/>`;
   return s;
 }
 function hatSVG(L) {

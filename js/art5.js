@@ -83,6 +83,8 @@ A.hats.plumed = (P, hc) => `<g transform="rotate(-6 0 -94)"><path d="M-15 -94 C-
 A.hats.coif = () => `<path d="M-22 -74 C-24 -105 24 -105 22 -74 C18 -84 -18 -84 -22 -74Z" fill="#f7f1e6"/><path d="M-22 -78 L-23 -62 L-17 -64 L-17 -80Z M22 -78 L23 -62 L17 -64 L17 -80Z" fill="#f7f1e6"/><path d="M-20 -84 Q0 -92 20 -84" stroke="#e0d6c4" stroke-width="1.4" fill="none"/>`;
 A.hats.kufi = (P, hc) => `<path d="M-18 -89 C-18 -106 18 -106 18 -89Z" fill="${hc}"/><path d="M-18 -91 H18" stroke="${sh(hc, -0.3)}" stroke-width="2.2"/><path d="M-12 -97 l3 -2 l3 2 l3 -2 l3 2 l3 -2 l3 2 l3 -2" stroke="${sh(hc, -0.3)}" stroke-width=".9" fill="none"/>`;
 
+A.hats.coif.covers = true; A.hats.kufi.covers = true;
+
 /* ---------- the memory: the Frost Fair on the Thames, winter 1683-84 ---------- */
 A.memories[5] = (lit, cls) => {
   const p = i => L().part(cls, i, lit), crowd = L().crowdRow;

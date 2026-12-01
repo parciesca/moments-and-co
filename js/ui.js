@@ -64,7 +64,7 @@ function card(id, o = {}) {
   const fit = o.street && R.fitsStreet(f) ? `<i class="fit" style="--ev:${S.event.color}" title="Fits today's street"></i>` : '';
   const tags = f.tags.length ? `<span class="tg">${f.tags.map(esc).join(' · ')}</span>` : '';
   const inner = `<span class="yr">${f.year}</span><span class="nm">${esc(f.name)}</span>${tags}<span class="meta">${esc(d.short)} · ${esc(f.region)}</span>${fit}
-    ${o.sold ? '<span class="stamp">Sold</span>' : b ? `<span class="bright" title="This echo has grown brighter">+${b}</span>` : ''}`;
+    ${o.sold ? '<span class="stamp">Sold</span>' : b ? `<span class="bright" title="This echo has grown brighter">+${b}</span>` : ''}${o.sealed ? '<span class="wax" title="Under the Wax Seal"></span>' : ''}${o.landmark ? '<span class="landmark">Landmark</span>' : ''}`;
   if (o.action) return `<button type="button" class="${cls}" style="--dc:${d.color}" data-a="${o.action}" data-v="${esc(o.arg)}" aria-pressed="${!!o.sel}" aria-label="${esc(`${f.name}, ${f.year}, ${f.region}, ${d.short}${o.sold ? ', sold' : ''}`)}">${inner}</button>`;
   return `<div class="${cls}" style="--dc:${d.color}">${inner}</div>`;
 }
@@ -105,16 +105,18 @@ function renderShop() {
   const mem = c.memLine ? `<div class="memline"><span>A memory stirs</span>${esc(c.memLine)}</div>` : '';
   const talk = `<section class="talk${fresh ? ` fresh${c.type === 'archivist' ? ' owlturn' : ''}` : ''}" aria-live="polite"><div class="who"><b>${esc(c.name)}</b><span>${esc(c.from)}</span>${badge}</div>
     <p class="say">${esc(c.line || R.speech(c))}</p>
-    ${c.type === 'trader' && !c.done ? `<div class="offer">${card(c.offer)}</div>` : ''}
+    ${c.type === 'trader' && !c.done ? (c.offers ? `<div class="offer two">${c.offers.map(id => card(id, {action:'pickoffer', arg:id, sel:c.offer === id})).join('')}</div>` : `<div class="offer">${card(c.offer)}</div>`) : ''}
     ${c.msg ? `<p class="reply">${esc(c.msg)}</p>` : ''}${mem}${c.pay ? `<span class="pay">${esc(c.pay)}</span>` : ''}${c.gift ? `<p class="note"><span class="pay gift">Gift</span> ${esc(c.gift)}</p>` : ''}
     ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}</section>`;
   const d = S.detail && FX[S.detail];
+  const di = S.detailIdx, canSeal = R.has('seal') && di != null && sh.stall[di] && !sh.stall[di].sold && sh.stall[di].id === S.detail;
   const canWatch = R.has('watch') && !S.watchUsed && S.detailIdx != null && sh.stall[S.detailIdx] && !sh.stall[S.detailIdx].sold && sh.stall[S.detailIdx].id === S.detail;
-  const detail = d ? `<div class="detail"><b>${esc(d.name)}, ${d.year}.</b> ${esc(d.blurb)}${d.src ? ` <a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}${canWatch ? `<div><button type="button" class="linkbtn" data-a="redraw" data-v="${S.detailIdx}">Wind the Pocket Watch: swap this ware for another</button></div>` : ''}</div>` : '';
+  const detail = d ? `<div class="detail"><b>${esc(d.name)}, ${d.year}.</b> ${esc(d.blurb)}${d.src ? ` <a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}${canWatch ? `<div><button type="button" class="linkbtn" data-a="redraw" data-v="${S.detailIdx}">Wind the Pocket Watch: swap this ware for another</button></div>` : ''}${canSeal ? `<div><button type="button" class="linkbtn" data-a="seal" data-v="${di}">${sh.sealed === di ? 'Break the Wax Seal' : 'Press the Wax Seal: browsers will leave this one'}</button></div>` : ''}</div>` : '';
   const glow = S.lampFor === sh.ci && !c.done && c.spec ? R.buildReq(c.spec) : null;
-  const grid = sh.stall.map((w, i) => card(w.id, {action:'sel', arg:i, sel:c.sel === i, sold:w.sold, lit:c.bought === i || c.sold === i || (glow && !w.sold && glow.test(FX[w.id])), street:true})).join('');
+  const grid = sh.stall.map((w, i) => card(w.id, {action:'sel', arg:i, sel:c.sel === i, sold:w.sold, sealed:R.has('seal') && sh.sealed === i && !w.sold, lit:c.bought === i || c.sold === i || (glow && !w.sold && glow.test(FX[w.id])), street:true})).join('');
   const lamp = R.has('lamp') && !S.lampUsed && !c.done && c.spec ? ' <button type="button" class="linkbtn" data-a="lamp">Light the gas lamp</button>' : '';
-  return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? 'Tap a ware to offer in trade.' : 'Tap a ware, then Offer.') : 'Tap any ware to read about it.'}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
+  const sealTip = R.has('seal') && sh.sealed == null && !S.detail ? ' Tap a ware to press the Wax Seal on it.' : '';
+  return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? (c.offers ? 'Tap the fragment you want, then a ware to give for it.' : 'Tap a ware to offer in trade.') : 'Tap a ware, then Offer.') : 'Tap any ware to read about it.'}${sealTip}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
 }
 /* The Spyglass: the day's first two shoppers, seen while the stall is still being set. */
 function spyglass() {
@@ -138,7 +140,7 @@ function counter() {
 function renderMarket() {
   const singles = S.market.singles.map(id => `<div class="mk">${S.market.hint === id ? '<span class="owlpick">The Archivist left this for you</span>' : ''}${card(id)}<button type="button" class="btn sm" data-a="buy1" data-v="${id}" ${S.hours < R.price(FX[id].value) ? 'disabled' : ''}>${R.price(FX[id].value)} hours</button></div>`).join('');
   const packs = R.unlocked().map(d => { const left = R.unowned().filter(f => f.deck === d.id).length;
-    return `<div class="packrow" style="--dc:${d.color}"><div><b>${esc(d.short)} pack</b><span>3 random fragments · ${left} left to find</span></div><button type="button" class="btn sm" data-a="pack" data-v="${d.id}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${R.packPrice()} hours</button></div>`; }).join('');
+    return `<div class="packrow" style="--dc:${d.color}"><div><b>${esc(d.short)} pack</b><span>3 random fragments${R.since('landmarkPacks') ? ', one a landmark' : ''} · ${left} left to find</span></div><button type="button" class="btn sm" data-a="pack" data-v="${d.id}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${R.packPrice()} hours</button></div>`; }).join('');
   const eras = S.chapter >= 4 ? Array.from({length:S.chapter}, (_, k) => S.chapter - k).map(n => { const left = R.eraPackPool(n).length;
     return `<div class="packrow" style="--dc:var(--plum)"><div><b>${esc(R.eraLabel(n))} pack</b><span>3 random fragments from that era · ${left} left to find</span></div><button type="button" class="btn sm" data-a="era" data-v="${n}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${R.packPrice()} hours</button></div>`; }).join('') : '';
   const sp = R.SLOT_PRICES[S.slotsBought];
@@ -189,7 +191,7 @@ function renderModal() {
     R.unlocked().map(d => `<h4 style="color:${d.color}">${esc(d.name)}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
       `<div class="crow"><span class="y">${f.year}</span><span>${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span><button type="button" class="btn sm" data-a="quill" data-v="${f.id}">Choose</button></div>`).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
-  if (S.modal === 'pack') h = letter('You opened a pack', `<div class="mkgrid">${S.packReveal.map(id => card(id)).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Shelve them</button>');
+  if (S.modal === 'pack') h = letter('You opened a pack', `<div class="mkgrid">${S.packReveal.map(id => card(id, {landmark:id === S.packLandmark})).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Shelve them</button>');
   if (S.modal === 'coll') h = letter('Your collection', `<p>${R.ownedAll().length} of ${R.LIVE().length} fragments. Archiving takes a fragment off its shelf so your draws stay focused. A shelf keeps at least 3.</p>` +
     R.unlocked().map(d => `<h4 style="color:${d.color}">${esc(d.name)} · ${S.owned[d.id].length}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
       `<div class="crow"><span class="y">${f.year}</span><span>${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span>${S.phase === 'shop' ? '' : `<button type="button" class="btn sm" data-a="arch" data-v="${f.id}" ${S.owned[d.id].length > 3 ? '' : 'disabled'}>Archive</button>`}</div>`).join('')).join(''),
@@ -225,7 +227,7 @@ function follow(out) {
   else if (out.kind === 'miss') showWhole(talk && (talk.querySelector('.note') || talk.querySelector('.reply')));
   else if (['sold', 'swapped', 'gaveup', 'declined'].includes(out.kind)) frame(talk, talk);
 }
-const CUE_FOR = {sold:'sold', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select'};
+const CUE_FOR = {sold:'sold', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select', sealed:'seal', unsealed:'select'};
 function react(out) {
   if (!out) return;
   if (MC.Sound) { if (CUE_FOR[out.kind]) MC.Sound.cue(CUE_FOR[out.kind]); if (out.tip) MC.Sound.cue('tip'); if (out.memoryDone) MC.Sound.cue('memory'); }
@@ -277,7 +279,7 @@ function onClick(e) {
     case 'quill': S.quill = v; S.modal = null; MC.Sound.cue('quill'); break;
     case 'era': R.buy('era', v); MC.Sound.cue('pack'); break;
     case 'buy1': R.buy('single', v); MC.Sound.cue('coin'); break;
-    case 'pack': R.buy('pack', v); MC.Sound.cue('pack'); break;
+    case 'pack': R.buy('pack', v); MC.Sound.cue('pack'); if (R.S.packLandmark) MC.Sound.cue('landmark'); break;
     case 'slot': R.buy('slot'); MC.Sound.cue('coin'); break;
     case 'arch': R.archive(v); break;
     case 'next': R.act('next'); glide(0); break;

@@ -47,7 +47,8 @@ function buildReq(s) {
     case 'tag': return {noun:TAG_NOUN[s.v], text:TAG_NOUN[s.v], test:f => f.tags.includes(s.v), miss:() => `it isn't quite ${TAG_NOUN[s.v]}`};
     case 'future': return {qual:'from my future', text:'something from my future', test:f => f.year > s.v, miss:f => f.year === s.v ? "that's happening this very year. I'm after my future" : `that's from ${f.year}, which is already my past`};
     case 'life': return {qual:'from my lifetime', pre:`I was born in ${s.b}.`, text:'something from my own lifetime', test:f => f.year >= s.b && f.year <= s.v, miss:f => f.year > s.v ? `that's from ${f.year}, which hasn't happened yet for me` : `that's from ${f.year}, before I was born`};
-    case 'and': { const A = buildReq(s.a), B = buildReq(s.b); return {text:`${A.noun} ${B.qual}`, test:f => A.test(f) && B.test(f), miss:f => A.test(f) ? B.miss(f) : A.miss(f)}; }
+    case 'and': { const A = buildReq(s.a), B = buildReq(s.b), C = s.c ? buildReq(s.c) : null;
+      return {text:C ? `${A.noun} ${B.qual}, ${C.qual}` : `${A.noun} ${B.qual}`, test:f => A.test(f) && B.test(f) && (!C || C.test(f)), miss:f => !A.test(f) ? A.miss(f) : !B.test(f) ? B.miss(f) : C.miss(f)}; }
     case 'fresh': { const A = buildReq(s.a); return {text:A.text, test:f => A.test(f) && !s.ids.includes(f.id), miss:f => s.ids.includes(f.id) ? "you've already given me that one" : A.miss(f)}; }
   }
 }
@@ -59,9 +60,14 @@ function eraSpec(f) {
   return {k:'decade', v:Math.floor(f.year / 10) * 10};
 }
 const nounsOf = f => [{k:'deck', v:f.deck}, ...f.tags.filter(t => TAG_NOUN[t]).map(t => ({k:'tag', v:t}))];
+/* Rules that switch on in one chapter and stay on after it. */
+const since = flag => ERAS.slice(0, S.chapter).some(e => e[flag]);
 function genSpec(f, compound) {
   const quals = [eraSpec(f), {k:'region', v:f.region}];
-  if (compound) { const a = pick(nounsOf(f)); return {k:'and', a, b:pick(quals.filter(q => !(a.v === 'space' && q.v === 'Space')))}; }
+  if (compound) { const a = pick(nounsOf(f));
+    /* From Chapter 7, some shoppers want three things at once: a theme, a place and a time. */
+    if (since('threeProps') && rng() < 0.45 && !(a.v === 'space' && f.region === 'Space')) return {k:'and', a, b:{k:'region', v:f.region}, c:eraSpec(f)};
+    return {k:'and', a, b:pick(quals.filter(q => !(a.v === 'space' && q.v === 'Space')))}; }
   return rng() < 0.5 ? pick(quals) : pick(nounsOf(f));
 }
 function themedSpec(ev, f) {
@@ -116,7 +122,7 @@ function equip(p) {
 }
 
 /* ---------- save codes: the whole shop as text to copy somewhere safe and paste back later ---------- */
-const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate', 'dayQueue', 'spyLooked'];
+const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'packLandmark', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate', 'dayQueue', 'spyLooked'];
 function checksum(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 function toB64(bytes) { let b = ''; for (let i = 0; i < bytes.length; i += 4096) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function fromB64(t) { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
@@ -258,7 +264,7 @@ function openShop() {
   const dq = S.dayQueue || buildQueue();
   if (!has('spyglass')) dq.queue.forEach(q => { delete q.pre; });
   S.regTurn = dq.turn; S.dayQueue = null;
-  S.shop = {stall, queue:dq.queue, ci:0, cur:null, earned:0, tips:0, street:0, sales:0, brightened:[], gifts:[], soldOut:false};
+  S.shop = {stall, queue:dq.queue, ci:0, cur:null, earned:0, tips:0, street:0, sales:0, brightened:[], gifts:[], soldOut:false, sealed:null};
   S.phase = 'shop'; S.detail = null;
   arrive();
 }
@@ -292,7 +298,11 @@ function arrive() {
   if (q.type === 'trader') {
     const pool = unowned();
     if (!pool.length) q.type = c.type = 'browser';
-    else Object.assign(c, {name:MERCHANT.name, from:MERCHANT.from, look:{...MERCHANT.look, ...(ERA().merchantLook || {})}, habit:MERCHANT.habit, offer:pick(pool).id});
+    else {
+      /* The Compass: Marlowe brings two fragments, and you choose. */
+      const two = has('compass') && pool.length > 1 ? shuffle(pool).slice(0, 2).map(f => f.id) : null;
+      Object.assign(c, {name:MERCHANT.name, from:MERCHANT.from, look:{...MERCHANT.look, ...(ERA().merchantLook || {})}, habit:MERCHANT.habit, offer:two ? two[0] : pick(pool).id, offers:two});
+    }
   }
   if (q.type === 'regular' && (!q.rid || !REGS()[q.rid] || S.regs[q.rid] >= REGS()[q.rid].steps.length)) q.type = c.type = 'seeker';
   if (q.type === 'archivist' && S.arch.done) q.type = c.type = 'seeker';
@@ -337,13 +347,14 @@ function seekerSpec(w) {
   }
   return o;
 }
-const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp.b, y) : ['decade', 'before', 'after'].includes(sp.k) && sp.v > y;
+const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp.b, y) || (!!sp.c && laterThan(sp.c, y)) : ['decade', 'before', 'after'].includes(sp.k) && sp.v > y;
 const knownBy = (sp, y) => sp.k === 'future' || sp.k === 'life' || (!laterThan(sp, y) && LIVE().some(f => f.year <= y && buildReq(sp).test(f)));
 function speech(c) {
   if (c.type === 'browser') return c.say;
   if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
   if (c.type === 'regular') return REGS()[c.rid].steps[c.step].ask;
-  if (c.type === 'trader') { const o = FX[c.offer], L = ERA().merchant; return L[Math.min(S.merchantCh || 0, L.length - 1)].replace('{o}', `${o.name.replace(/^The /, '')} (${o.year})`); }
+  if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${FX[id].year})`, L = ERA().merchant, line = L[Math.min(S.merchantCh || 0, L.length - 1)];
+    return c.offers ? line.replace(/\{o\},?/, `${nm(c.offers[0])}, or my ${nm(c.offers[1])},`) : line.replace('{o}', nm(c.offer)); }
   if (c.type === 'archivist') { const g = ERA().goal; return S.arch.given.length === 0 ? ERA().archivist
     : `Hoo, hello again. Another echo from the ${g.decade}s, if you have one? A different one, please. That will make ${S.arch.given.length + 1} of ${g.n}.`; }
   return '';
@@ -372,7 +383,9 @@ function act(a, arg) {
       if (!c.done && c.type !== 'browser' && !sh.stall[i].sold) c.sel = c.sel === i ? null : i;
       return {kind:'select'}; }
     case 'ring': {
-      const av = avail(), lean = av.filter(x => fitsStreet(FX[x.id]));
+      /* Browsers leave the ware under the Wax Seal alone. */
+      const av = avail().filter(x => !(has('seal') && x.i === sh.sealed)), lean = av.filter(x => fitsStreet(FX[x.id]));
+      if (!av.length) { c.done = true; c.msg = 'Nothing quite for me today. Lovely shop, though.'; return {kind:'declined'}; }
       const w = lean.length && rng() < 0.5 ? pick(lean) : pick(av), ware = sh.stall[w.i], pay = sell(ware);
       c.done = true; c.bought = w.i; S.detail = ware.id; S.detailIdx = w.i;
       c.msg = `They picked ${FX[ware.id].name} (${FX[ware.id].year}).`; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '');
@@ -420,10 +433,17 @@ function act(a, arg) {
       const slot = c.sel, gave = FX[sh.stall[slot].id], got = FX[c.offer];
       S.owned[gave.deck] = S.owned[gave.deck].filter(id => id !== gave.id);
       S.owned[got.deck].push(got.id);
-      sh.stall[slot] = {id:got.id, sold:false};
+      sh.stall[slot] = {id:got.id, sold:false}; if (sh.sealed === slot) sh.sealed = null;
       S.merchant++; S.merchantCh = (S.merchantCh || 0) + 1; c.done = true; c.sel = null; S.detail = got.id; S.detailIdx = slot;
       c.msg = `A pleasure. ${gave.name} goes with me, and ${got.name} is on your stall now.`;
       return {kind:'swapped', slot}; }
+    case 'pickoffer':
+      if (c && c.offers && !c.done && c.offers.includes(arg)) { c.offer = arg; return {kind:'select'}; }
+      return null;
+    case 'seal': {
+      const i = +arg, w = sh.stall[i]; if (!has('seal') || !w || w.sold) return null;
+      sh.sealed = sh.sealed === i ? null : i; S.detail = w.id; S.detailIdx = i; if (c && c.sel === i && c.type === 'browser') c.sel = null;
+      return {kind:sh.sealed === i ? 'sealed' : 'unsealed', slot:i}; }
     case 'lamp':
       if (has('lamp') && !S.lampUsed && c && !c.done && c.spec) { S.lampUsed = true; S.lampFor = sh.ci; return {kind:'lamp'}; }
       return null;
@@ -455,7 +475,9 @@ function buy(kind, arg) {
   } else if (kind === 'pack' || kind === 'era') {
     const pool = kind === 'pack' ? unowned().filter(f => f.deck === arg) : eraPackPool(+arg);
     if (S.hours < packPrice() || !pool.length) return;
-    S.hours -= packPrice(); const got = shuffle(pool).slice(0, 3);
+    S.hours -= packPrice(); let got = shuffle(pool).slice(0, 3); S.packLandmark = null;
+    /* From Chapter 6, a sealed pack always holds a landmark: one of the most famous fragments. */
+    if (kind === 'pack' && since('landmarkPacks')) { const lm = got.find(f => f.value >= 8) || shuffle(pool.filter(f => f.value >= 8))[0]; if (lm) { got = [lm, ...got.filter(f => f !== lm)].slice(0, 3); S.packLandmark = lm.id; } }
     got.forEach(f => S.owned[f.deck].push(f.id));
     S.market.singles = S.market.singles.filter(id => !got.some(f => f.id === id));
     S.packReveal = got.map(f => f.id); S.modal = 'pack';
@@ -468,6 +490,6 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
-  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate,
+  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

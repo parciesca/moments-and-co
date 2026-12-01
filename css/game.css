@@ -182,3 +182,7 @@ textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;wo
 .credletter .credits{text-align:center;padding:10px 0 4px}.credletter .credits p{margin:10px 0}.credletter .ded{font:600 24px var(--round);color:#ffd27a}
 .credletter h3{text-align:center}
 .memart .mm4{animation-delay:3.4s}
+
+/* test tools: only shown after five taps on the menu's title */
+.testtools{margin-top:14px;padding:4px 12px 10px;border:1.5px dashed var(--line);border-radius:14px}
+.testtools h4{margin-top:8px}

@@ -60,7 +60,7 @@ async def main():
         await pg.screenshot(path=f'{OUT}/f8-endless-shop.png')
         ok['owl dozes in endless'] = await pg.evaluate("() => !MC.rules.S.shop.queue.some(q => q.type === 'archivist')")
         await pg.click('[data-a=menu]'); await pg.wait_for_timeout(200)
-        ok['menu replays the ending'] = await pg.locator('#modal [data-a=uruk]').count() == 1 and await pg.locator('#modal [data-a=jump]').count() == 10
+        ok['menu replays the ending'] = await pg.locator('#modal [data-a=uruk]').count() == 1 and await pg.locator('#modal [data-a=jump]').count() == 0
         for k, v in ok.items(): print(('PASS' if v else 'FAIL'), k)
         print('errors', errs)
         await b.close()

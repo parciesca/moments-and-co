@@ -5,6 +5,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = id => document.getElementById(id);
 const glass = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h8M3 13h8M4 1c0 4 6 4 6 6s-6 2-6 6M10 1c0 4-6 4-6 6s6 2 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 let S, talkKey = null, holdMemory = false, confirmReset = false, confirmJump = null;
+/* Test tools (jump to any chapter) are hidden from players. Tap the menu's title five times to show
+   or hide them on this device, or open the game with ?test in its address. */
+const TEST_KEY = 'moments-and-co-testmode';
+let testMode = false, titleTaps = 0, titleTapAt = 0;
+try { if (/[?&]test\b/.test(location.search)) localStorage.setItem(TEST_KEY, '1'); testMode = localStorage.getItem(TEST_KEY) === '1'; } catch (e) {}
+function setTestMode(on) { testMode = on; try { on ? localStorage.setItem(TEST_KEY, '1') : localStorage.removeItem(TEST_KEY); } catch (e) {} }
 let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null;
 const canShare = typeof navigator.share === 'function';
 
@@ -228,10 +234,10 @@ function renderModal() {
     <textarea class="code" id="codein" rows="6" aria-label="Paste a save code" placeholder="MC1.…">${esc(codeDraft)}</textarea>${codeCheck && codeCheck.why ? `<p class="err">${esc(codeCheck.why)}</p>` : ''}
     ${codeCheck && codeCheck.ok ? `<p class="okline">Found <b>Chapter ${codeCheck.state.chapter}, Day ${codeCheck.state.day}</b>: ${codeCheck.state.hours} hours and ${Object.values(codeCheck.state.owned).reduce((a, b) => a + b.length, 0)} fragments. Load it in place of this shop?</p>` : ''}`,
     `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
-  if (S.modal === 'menu') h = letter('Moments & Co.', `<p>A test of the animated game, Chapters 1 to ${R.ERAS.length}. Your progress is saved in this browser.</p>
+  if (S.modal === 'menu') h = letter('Moments & Co.', `<p>Welcome to your shop. Your progress is saved in this browser; keep a save code somewhere safe too.</p>
     <h4>Save codes</h4><p class="dc">${R.canCode() ? 'Keep a copy of your shop as a block of text, and paste it back on any device.' : 'Save codes are ready each morning and at the evening market.'}</p>
     <div class="jump"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
-    <h4>Test shortcuts</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div>`,
+    ${testMode ? `<div class="testtools"><h4>Test tools</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div><div class="jump"><button type="button" class="btn sm" data-a="testoff">Hide test tools</button></div></div>` : ''}`,
     `${S.finale === 'done' ? '<button type="button" class="btn" data-a="uruk">The first market</button><button type="button" class="btn" data-a="credits">Credits</button>' : ''}<button type="button" class="btn" data-a="reset">${confirmReset ? 'Yes, start over' : 'Start over'}</button><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="close">Back</button>`);
   $('modal').innerHTML = h;
   document.body.classList.toggle('locked', !!h);
@@ -282,7 +288,8 @@ function onClick(e) {
     case 'market': S.modal = null; S.phase = 'market'; R.genMarket(); window.scrollTo({top:0}); break;
     case 'morning': S.day++; R.startPrep(); window.scrollTo({top:0}); break;
     case 'onward': MC.Sound.cue('window'); R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
-    case 'jump': if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
+    case 'testoff': setTestMode(false); break;
+    case 'jump': if (!testMode) break; if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
     case 'quillpick': S.modal = 'quill'; break;
     case 'astro': if (R.turnAstrolabe()) MC.Sound.cue('astrolabe'); break;
     case 'finale': S.modal = 'finale'; MC.Sound.cue('owlHop'); break;
@@ -344,6 +351,11 @@ function boot() {
   if (R.S.modal === 'memory' && !R.S.arch.done) R.S.modal = null;
   Scene.mount($('stage'));
   document.addEventListener('click', onClick);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#modal .letter h3') || R.S.modal !== 'menu') return;
+    const now = performance.now(); titleTaps = now - titleTapAt < 1500 ? titleTaps + 1 : 1; titleTapAt = now;
+    if (titleTaps >= 5) { titleTaps = 0; setTestMode(!testMode); render(); }
+  });
   document.addEventListener('input', e => { if (e.target.id === 'codein') { codeDraft = e.target.value; if (codeCheck) { codeCheck = null; render(); const t = $('codein'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } } } });
   addEventListener('touchmove', playerScrolled, {passive:true});
   addEventListener('wheel', playerScrolled, {passive:true});

@@ -1,0 +1,1054 @@
+[
+ {
+  "id": "L701",
+  "deck": "L",
+  "year": 1066,
+  "region": "Europe",
+  "name": "William the Conqueror is crowned",
+  "tags": "",
+  "value": 5,
+  "blurb": "After his victory at Hastings, William of Normandy was crowned king of England on Christmas Day.",
+  "src": "William the Conqueror",
+  "checks": [
+   "1066"
+  ]
+ },
+ {
+  "id": "L702",
+  "deck": "L",
+  "year": 1215,
+  "region": "Europe",
+  "name": "Magna Carta",
+  "tags": "rights law",
+  "value": 8,
+  "blurb": "English barons forced King John to accept limits on royal power at Runnymede.",
+  "src": "Magna Carta",
+  "checks": [
+   "1215"
+  ]
+ },
+ {
+  "id": "L703",
+  "deck": "L",
+  "year": 1206,
+  "region": "Asia",
+  "name": "Genghis Khan unites the Mongols",
+  "tags": "",
+  "value": 8,
+  "blurb": "Temüjin was proclaimed Genghis Khan, ruler of all the Mongols.",
+  "src": "Genghis Khan",
+  "checks": [
+   "1206"
+  ]
+ },
+ {
+  "id": "L704",
+  "deck": "L",
+  "year": 1235,
+  "region": "Africa",
+  "name": "Sundiata founds the Mali Empire",
+  "tags": "",
+  "value": 5,
+  "blurb": "Sundiata Keita's victory began one of West Africa's greatest empires.",
+  "src": "Sundiata Keita",
+  "checks": [
+   "1235"
+  ]
+ },
+ {
+  "id": "L705",
+  "deck": "L",
+  "year": 1324,
+  "region": "Africa",
+  "name": "Mansa Musa's journey to Mecca",
+  "tags": "",
+  "value": 8,
+  "blurb": "The Mali emperor gave away and spent so much gold in Cairo that its value there fell for years.",
+  "src": "Mansa Musa",
+  "checks": [
+   "1324"
+  ]
+ },
+ {
+  "id": "L706",
+  "deck": "L",
+  "year": 1271,
+  "region": "Asia",
+  "name": "Kublai Khan founds the Yuan dynasty",
+  "tags": "",
+  "value": 5,
+  "blurb": "Genghis Khan's grandson proclaimed a new dynasty to rule China.",
+  "src": "Yuan dynasty",
+  "checks": [
+   "1271"
+  ]
+ },
+ {
+  "id": "L707",
+  "deck": "L",
+  "year": 1368,
+  "region": "Asia",
+  "name": "The Ming dynasty begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "Zhu Yuanzhang, once a poor monk, founded the Ming dynasty.",
+  "src": "Ming dynasty",
+  "checks": [
+   "1368"
+  ]
+ },
+ {
+  "id": "L708",
+  "deck": "L",
+  "year": 1192,
+  "region": "Asia",
+  "name": "The first lasting shogun",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Minamoto no Yoritomo became shogun, beginning Japan's long era of military rule.",
+  "src": "Minamoto no Yoritomo",
+  "checks": [
+   "1192"
+  ]
+ },
+ {
+  "id": "L709",
+  "deck": "L",
+  "year": 1299,
+  "region": "Middle East",
+  "name": "The Ottoman state is founded",
+  "tags": "",
+  "value": 5,
+  "blurb": "Osman I founded the small state that grew into the Ottoman Empire.",
+  "src": "Osman I",
+  "checks": [
+   "1299"
+  ]
+ },
+ {
+  "id": "L710",
+  "deck": "L",
+  "year": 1325,
+  "region": "Latin America",
+  "name": "Tenochtitlan is founded",
+  "tags": "",
+  "value": 5,
+  "blurb": "The Mexica founded their capital on an island in Lake Texcoco.",
+  "src": "Tenochtitlan",
+  "checks": [
+   "1325"
+  ]
+ },
+ {
+  "id": "L711",
+  "deck": "L",
+  "year": 1265,
+  "region": "Europe",
+  "name": "De Montfort's Parliament",
+  "tags": "election first",
+  "value": 3,
+  "blurb": "Simon de Montfort called a parliament that included elected representatives of the towns.",
+  "src": "Simon de Montfort's Parliament",
+  "checks": [
+   "1265"
+  ]
+ },
+ {
+  "id": "L712",
+  "deck": "L",
+  "year": 1438,
+  "region": "Latin America",
+  "name": "Pachacuti builds the Inca Empire",
+  "tags": "",
+  "value": 5,
+  "blurb": "Pachacuti began turning the kingdom of Cusco into the Inca Empire.",
+  "src": "Pachacuti",
+  "checks": [
+   "1438"
+  ]
+ },
+ {
+  "id": "W701",
+  "deck": "W",
+  "year": 1066,
+  "region": "Europe",
+  "name": "The Battle of Hastings",
+  "tags": "",
+  "value": 8,
+  "blurb": "William of Normandy defeated King Harold on October 14.",
+  "src": "Battle of Hastings",
+  "checks": [
+   "14 October 1066"
+  ]
+ },
+ {
+  "id": "W702",
+  "deck": "W",
+  "year": 1096,
+  "region": "Middle East",
+  "name": "The First Crusade begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "Armies from Western Europe set out for Jerusalem.",
+  "src": "First Crusade",
+  "checks": [
+   "1096"
+  ]
+ },
+ {
+  "id": "W703",
+  "deck": "W",
+  "year": 1187,
+  "region": "Middle East",
+  "name": "Saladin takes Jerusalem",
+  "tags": "",
+  "value": 5,
+  "blurb": "Saladin captured the city on October 2 after a negotiated surrender.",
+  "src": "Siege of Jerusalem (1187)",
+  "checks": [
+   "2 October 1187"
+  ]
+ },
+ {
+  "id": "W704",
+  "deck": "W",
+  "year": 1192,
+  "region": "Middle East",
+  "name": "The Treaty of Jaffa",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "Richard the Lionheart and Saladin agreed a truce that let pilgrims visit Jerusalem.",
+  "src": "Treaty of Jaffa (1192)",
+  "checks": [
+   "1192"
+  ]
+ },
+ {
+  "id": "W705",
+  "deck": "W",
+  "year": 1274,
+  "region": "Asia",
+  "name": "The divine winds",
+  "tags": "",
+  "value": 5,
+  "blurb": "Storms helped Japan drive off Mongol invasion fleets, in 1274 and again in 1281.",
+  "src": "Mongol invasions of Japan",
+  "checks": [
+   "1274",
+   "1281"
+  ]
+ },
+ {
+  "id": "W706",
+  "deck": "W",
+  "year": 1260,
+  "region": "Middle East",
+  "name": "The Battle of Ain Jalut",
+  "tags": "",
+  "value": 3,
+  "blurb": "Egypt's Mamluks halted the Mongol advance in Palestine.",
+  "src": "Battle of Ain Jalut",
+  "checks": [
+   "1260"
+  ]
+ },
+ {
+  "id": "W707",
+  "deck": "W",
+  "year": 1346,
+  "region": "Europe",
+  "name": "The Battle of Crécy",
+  "tags": "",
+  "value": 3,
+  "blurb": "English longbowmen won a famous victory in France in the Hundred Years' War.",
+  "src": "Battle of Crécy",
+  "checks": [
+   "1346"
+  ]
+ },
+ {
+  "id": "W708",
+  "deck": "W",
+  "year": 1415,
+  "region": "Europe",
+  "name": "The Battle of Agincourt",
+  "tags": "",
+  "value": 5,
+  "blurb": "Henry V's outnumbered army defeated the French on October 25.",
+  "src": "Battle of Agincourt",
+  "checks": [
+   "25 October 1415"
+  ]
+ },
+ {
+  "id": "W709",
+  "deck": "W",
+  "year": 1429,
+  "region": "Europe",
+  "name": "Joan of Arc at Orléans",
+  "tags": "women",
+  "value": 8,
+  "blurb": "The teenage Joan of Arc helped break the English siege of Orléans.",
+  "src": "Siege of Orléans",
+  "checks": [
+   "1429"
+  ]
+ },
+ {
+  "id": "W710",
+  "deck": "W",
+  "year": 1314,
+  "region": "Europe",
+  "name": "The Battle of Bannockburn",
+  "tags": "",
+  "value": 3,
+  "blurb": "Robert the Bruce's Scots defeated the English army of Edward II.",
+  "src": "Battle of Bannockburn",
+  "checks": [
+   "1314"
+  ]
+ },
+ {
+  "id": "W711",
+  "deck": "W",
+  "year": 1328,
+  "region": "Europe",
+  "name": "Scotland's independence is recognized",
+  "tags": "treaty independence peace",
+  "value": 3,
+  "blurb": "The Treaty of Edinburgh–Northampton recognized Scotland as an independent kingdom.",
+  "src": "Treaty of Edinburgh–Northampton",
+  "checks": [
+   "1328"
+  ]
+ },
+ {
+  "id": "W712",
+  "deck": "W",
+  "year": 1428,
+  "region": "Latin America",
+  "name": "The Aztec Triple Alliance",
+  "tags": "treaty",
+  "value": 3,
+  "blurb": "Three city-states allied to form what became the Aztec Empire.",
+  "src": "Aztec Triple Alliance",
+  "checks": [
+   "1428"
+  ]
+ },
+ {
+  "id": "S701",
+  "deck": "S",
+  "year": 1021,
+  "region": "Africa",
+  "name": "Ibn al-Haytham's Book of Optics",
+  "tags": "discovery",
+  "value": 8,
+  "blurb": "Ibn al-Haytham showed by careful experiment that we see when light enters the eye.",
+  "src": "Book of Optics",
+  "checks": [
+   "1021"
+  ]
+ },
+ {
+  "id": "S702",
+  "deck": "S",
+  "year": 1025,
+  "region": "Middle East",
+  "name": "Avicenna's Canon of Medicine",
+  "tags": "medicine book",
+  "value": 8,
+  "blurb": "Ibn Sina's medical encyclopedia was still being used by doctors in the 1700s.",
+  "src": "The Canon of Medicine",
+  "checks": [
+   "1025"
+  ]
+ },
+ {
+  "id": "S703",
+  "deck": "S",
+  "year": 1088,
+  "region": "Asia",
+  "name": "The compass is described",
+  "tags": "discovery invention",
+  "value": 5,
+  "blurb": "Chinese scholar Shen Kuo wrote the first known description of the magnetic compass.",
+  "src": "Shen Kuo",
+  "checks": [
+   "1088"
+  ]
+ },
+ {
+  "id": "S704",
+  "deck": "S",
+  "year": 1048,
+  "region": "Asia",
+  "name": "Bi Sheng's movable type",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "Bi Sheng printed with movable clay type, four centuries before Gutenberg.",
+  "src": "Bi Sheng",
+  "checks": [
+   "1048"
+  ]
+ },
+ {
+  "id": "S705",
+  "deck": "S",
+  "year": 1054,
+  "region": "Space",
+  "name": "A guest star in daylight",
+  "tags": "space discovery",
+  "value": 5,
+  "blurb": "Chinese astronomers recorded a supernova bright enough to see by day; its remains are the Crab Nebula.",
+  "src": "SN 1054",
+  "checks": [
+   "1054"
+  ]
+ },
+ {
+  "id": "S706",
+  "deck": "S",
+  "year": 1202,
+  "region": "Europe",
+  "name": "Fibonacci's Book of Calculation",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Liber Abaci introduced Hindu-Arabic numerals to Europe.",
+  "src": "Liber Abaci",
+  "checks": [
+   "1202"
+  ]
+ },
+ {
+  "id": "S707",
+  "deck": "S",
+  "year": 1290,
+  "region": "Europe",
+  "name": "Eyeglasses are invented",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Craftsmen in Italy were making the first known eyeglasses by about 1290.",
+  "src": "Glasses",
+  "checks": [
+   "1286"
+  ]
+ },
+ {
+  "id": "S708",
+  "deck": "S",
+  "year": 1150,
+  "region": "Asia",
+  "name": "Bhāskara's Lilavati",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Bhāskara II wrote a famous mathematics textbook, named, legend says, for his daughter.",
+  "src": "Bhāskara II",
+  "checks": [
+   "1150"
+  ]
+ },
+ {
+  "id": "S709",
+  "deck": "S",
+  "year": 1206,
+  "region": "Middle East",
+  "name": "Al-Jazari's Book of Ingenious Devices",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Engineer Ismail al-Jazari described water clocks, pumps and automatons.",
+  "src": "Ismail al-Jazari",
+  "checks": [
+   "1206"
+  ]
+ },
+ {
+  "id": "S710",
+  "deck": "S",
+  "year": 1259,
+  "region": "Middle East",
+  "name": "The Maragheh observatory",
+  "tags": "space",
+  "value": 3,
+  "blurb": "Nasir al-Din al-Tusi led one of the great observatories of the Islamic world, in Iran.",
+  "src": "Maragheh observatory",
+  "checks": [
+   "1259"
+  ]
+ },
+ {
+  "id": "S711",
+  "deck": "S",
+  "year": 1364,
+  "region": "Europe",
+  "name": "Dondi's Astrarium",
+  "tags": "invention",
+  "value": 3,
+  "blurb": "Giovanni Dondi's clockwork showed the movements of the Sun, Moon and planets.",
+  "src": "Astrarium",
+  "checks": [
+   "1364"
+  ]
+ },
+ {
+  "id": "S712",
+  "deck": "S",
+  "year": 1420,
+  "region": "Asia",
+  "name": "Ulugh Beg's observatory",
+  "tags": "space",
+  "value": 3,
+  "blurb": "The astronomer-prince built a great observatory in Samarkand.",
+  "src": "Ulugh Beg Observatory",
+  "checks": [
+   "1420"
+  ]
+ },
+ {
+  "id": "S713",
+  "deck": "S",
+  "year": 1442,
+  "region": "Asia",
+  "name": "Korea's rain gauge",
+  "tags": "invention first",
+  "value": 3,
+  "blurb": "King Sejong's court introduced a standard rain gauge.",
+  "src": "Cheugugi",
+  "checks": [
+   "1441"
+  ]
+ },
+ {
+  "id": "P701",
+  "deck": "P",
+  "year": 1162,
+  "region": "Europe",
+  "name": "The roots of Carnival in Venice",
+  "tags": "",
+  "value": 3,
+  "blurb": "Venetians celebrated a victory with dancing in St Mark's Square, an early root of the famous carnival.",
+  "src": "Carnival of Venice",
+  "checks": [
+   "1162"
+  ]
+ },
+ {
+  "id": "P702",
+  "deck": "P",
+  "year": 1314,
+  "region": "Europe",
+  "name": "Football is banned in London",
+  "tags": "soccer",
+  "value": 3,
+  "blurb": "King Edward II's officials banned the rowdy ball game in the city.",
+  "src": "Medieval football",
+  "checks": [
+   "1314"
+  ]
+ },
+ {
+  "id": "P703",
+  "deck": "P",
+  "year": 1225,
+  "region": "Asia",
+  "name": "Yesüngge's record archery shot",
+  "tags": "record",
+  "value": 3,
+  "blurb": "A stone inscription honors Genghis Khan's nephew Yisüngge for an arrow shot of 335 alds, over 500 meters.",
+  "src": "Stele of Genghis Khan",
+  "checks": [
+   "1225"
+  ]
+ },
+ {
+  "id": "P704",
+  "deck": "P",
+  "year": 1299,
+  "region": "Europe",
+  "name": "Southampton's ancient bowling green",
+  "tags": "record first",
+  "value": 3,
+  "blurb": "Bowls has been played on this Southampton green since 1299, and it claims to be the oldest in the world.",
+  "src": "Southampton Old Bowling Green",
+  "checks": [
+   "1299"
+  ]
+ },
+ {
+  "id": "P705",
+  "deck": "P",
+  "year": 1174,
+  "region": "Europe",
+  "name": "The Smithfield horse fair",
+  "tags": "racing",
+  "value": 3,
+  "blurb": "A London writer described the fine horses brought to Smithfield every Friday to be shown and traded.",
+  "src": "Smithfield, London",
+  "checks": [
+   "1174"
+  ]
+ },
+ {
+  "id": "A701",
+  "deck": "A",
+  "year": 1008,
+  "region": "Asia",
+  "name": "The Tale of Genji",
+  "tags": "book",
+  "value": 8,
+  "blurb": "Murasaki Shikibu's story of court life is often called the world's first novel.",
+  "src": "The Tale of Genji",
+  "checks": [
+   "1008"
+  ]
+ },
+ {
+  "id": "A702",
+  "deck": "A",
+  "year": 1010,
+  "region": "Middle East",
+  "name": "The Shahnameh is completed",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Ferdowsi finished Persia's great epic of kings and heroes.",
+  "src": "Shahnameh",
+  "checks": [
+   "1010"
+  ]
+ },
+ {
+  "id": "A703",
+  "deck": "A",
+  "year": 1070,
+  "region": "Europe",
+  "name": "The Bayeux Tapestry",
+  "tags": "",
+  "value": 5,
+  "blurb": "A 70-meter embroidery tells the story of the Norman conquest of England.",
+  "src": "Bayeux Tapestry",
+  "checks": [
+   "1070"
+  ]
+ },
+ {
+  "id": "A704",
+  "deck": "A",
+  "year": 1150,
+  "region": "Asia",
+  "name": "Angkor Wat",
+  "tags": "building",
+  "value": 8,
+  "blurb": "The vast temple in Cambodia, built for King Suryavarman II, is the largest religious monument in the world.",
+  "src": "Angkor Wat",
+  "checks": [
+   "1150"
+  ]
+ },
+ {
+  "id": "A705",
+  "deck": "A",
+  "year": 1163,
+  "region": "Europe",
+  "name": "Notre-Dame de Paris is begun",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Work began on Paris's great Gothic cathedral.",
+  "src": "Notre-Dame de Paris",
+  "checks": [
+   "1163"
+  ]
+ },
+ {
+  "id": "A706",
+  "deck": "A",
+  "year": 1320,
+  "region": "Europe",
+  "name": "Dante's Divine Comedy",
+  "tags": "book",
+  "value": 8,
+  "blurb": "Dante Alighieri completed his poem of a journey through Hell, Purgatory and Paradise.",
+  "src": "Divine Comedy",
+  "checks": [
+   "1320"
+  ]
+ },
+ {
+  "id": "A707",
+  "deck": "A",
+  "year": 1353,
+  "region": "Europe",
+  "name": "The Decameron",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Giovanni Boccaccio's hundred tales are told by friends escaping the plague in Florence.",
+  "src": "The Decameron",
+  "checks": [
+   "1353"
+  ]
+ },
+ {
+  "id": "A708",
+  "deck": "A",
+  "year": 1400,
+  "region": "Europe",
+  "name": "The Canterbury Tales",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Geoffrey Chaucer's pilgrims tell stories on the road to Canterbury; he died before finishing them.",
+  "src": "The Canterbury Tales",
+  "checks": [
+   "1400"
+  ]
+ },
+ {
+  "id": "A709",
+  "deck": "A",
+  "year": 1436,
+  "region": "Europe",
+  "name": "Brunelleschi's dome",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Florence Cathedral's great dome was completed; it is still the largest masonry dome ever built.",
+  "src": "Florence Cathedral",
+  "checks": [
+   "1436"
+  ]
+ },
+ {
+  "id": "A710",
+  "deck": "A",
+  "year": 1200,
+  "region": "Africa",
+  "name": "The rock churches of Lalibela",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Eleven churches were carved down into solid rock in Ethiopia, around 1200.",
+  "src": "Rock-Hewn Churches, Lalibela",
+  "checks": [
+   "Lalibela"
+  ]
+ },
+ {
+  "id": "A711",
+  "deck": "A",
+  "year": 1300,
+  "region": "Africa",
+  "name": "Great Zimbabwe",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Southern Africa's great stone city became the region's leading center around 1300.",
+  "src": "Great Zimbabwe",
+  "checks": [
+   "Zimbabwe"
+  ]
+ },
+ {
+  "id": "A712",
+  "deck": "A",
+  "year": 1420,
+  "region": "Asia",
+  "name": "The Forbidden City is completed",
+  "tags": "building",
+  "value": 8,
+  "blurb": "Beijing's vast imperial palace was completed and became the home of China's emperors.",
+  "src": "Forbidden City",
+  "checks": [
+   "1420"
+  ]
+ },
+ {
+  "id": "E701",
+  "deck": "E",
+  "year": 1000,
+  "region": "North America",
+  "name": "Leif Erikson reaches North America",
+  "tags": "voyage first",
+  "value": 8,
+  "blurb": "Norse sailors reached Vinland in North America, about 500 years before Columbus.",
+  "src": "Leif Erikson",
+  "checks": [
+   "1000"
+  ]
+ },
+ {
+  "id": "E702",
+  "deck": "E",
+  "year": 1271,
+  "region": "Asia",
+  "name": "Marco Polo sets out for China",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "The Venetian traveler's later book made Asia's riches famous in Europe.",
+  "src": "Marco Polo",
+  "checks": [
+   "1271"
+  ]
+ },
+ {
+  "id": "E703",
+  "deck": "E",
+  "year": 1325,
+  "region": "Africa",
+  "name": "Ibn Battuta begins his travels",
+  "tags": "voyage record",
+  "value": 8,
+  "blurb": "He left Tangier for Mecca and kept traveling for nearly 30 years, over 100,000 kilometers.",
+  "src": "Ibn Battuta",
+  "checks": [
+   "1325"
+  ]
+ },
+ {
+  "id": "E704",
+  "deck": "E",
+  "year": 1405,
+  "region": "Asia",
+  "name": "Zheng He's treasure fleets",
+  "tags": "voyage trade",
+  "value": 8,
+  "blurb": "Admiral Zheng He led the first of seven giant voyages across the Indian Ocean.",
+  "src": "Zheng He",
+  "checks": [
+   "1405",
+   "seven"
+  ]
+ },
+ {
+  "id": "E705",
+  "deck": "E",
+  "year": 1320,
+  "region": "Oceania",
+  "name": "Polynesians settle New Zealand",
+  "tags": "voyage first",
+  "value": 5,
+  "blurb": "Polynesian voyagers settled Aotearoa in the 1300s, among the last large lands people reached.",
+  "src": "History of New Zealand",
+  "checks": [
+   "1280"
+  ]
+ },
+ {
+  "id": "E706",
+  "deck": "E",
+  "year": 1356,
+  "region": "Europe",
+  "name": "The Hanseatic Diet meets",
+  "tags": "trade",
+  "value": 5,
+  "blurb": "Delegates from the Baltic trading towns met in Lübeck, perhaps the first of the League's general assemblies.",
+  "src": "Hanseatic League",
+  "checks": [
+   "1356"
+  ]
+ },
+ {
+  "id": "E707",
+  "deck": "E",
+  "year": 1253,
+  "region": "Asia",
+  "name": "Rubruck reaches the Mongol court",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "The Flemish friar William of Rubruck reached the court of the Mongol Great Khan.",
+  "src": "William of Rubruck",
+  "checks": [
+   "1254"
+  ]
+ },
+ {
+  "id": "E708",
+  "deck": "E",
+  "year": 1165,
+  "region": "Middle East",
+  "name": "Benjamin of Tudela's travels",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "The Spanish traveler set out on a long journey through the Mediterranean and the Middle East.",
+  "src": "Benjamin of Tudela",
+  "checks": [
+   "1165"
+  ]
+ },
+ {
+  "id": "E709",
+  "deck": "E",
+  "year": 1419,
+  "region": "Europe",
+  "name": "Portuguese sailors reach Madeira",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "Sailors sponsored by Prince Henry the Navigator reached the island of Madeira.",
+  "src": "Madeira",
+  "checks": [
+   "1419"
+  ]
+ },
+ {
+  "id": "E710",
+  "deck": "E",
+  "year": 1200,
+  "region": "Oceania",
+  "name": "Polynesians reach Rapa Nui",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "Voyagers settled Easter Island, one of the most remote inhabited islands on Earth, around 1200.",
+  "src": "Easter Island",
+  "checks": [
+   "1200"
+  ]
+ },
+ {
+  "id": "E711",
+  "deck": "E",
+  "year": 1024,
+  "region": "Asia",
+  "name": "The first government paper money",
+  "tags": "trade first",
+  "value": 5,
+  "blurb": "China's Song dynasty issued paper money backed by the state.",
+  "src": "Jiaozi (currency)",
+  "checks": [
+   "1024"
+  ]
+ },
+ {
+  "id": "I701",
+  "deck": "I",
+  "year": 1088,
+  "region": "Europe",
+  "name": "The University of Bologna",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Traditionally dated to 1088, it is the oldest university in continuous operation in the world.",
+  "src": "University of Bologna",
+  "checks": [
+   "1088"
+  ]
+ },
+ {
+  "id": "I702",
+  "deck": "I",
+  "year": 1265,
+  "region": "Europe",
+  "name": "Aquinas's Summa Theologica",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Thomas Aquinas began his great work joining faith and reason.",
+  "src": "Summa Theologica",
+  "checks": [
+   "1265"
+  ]
+ },
+ {
+  "id": "I703",
+  "deck": "I",
+  "year": 1190,
+  "region": "Africa",
+  "name": "Maimonides' Guide for the Perplexed",
+  "tags": "book",
+  "value": 3,
+  "blurb": "The philosopher Maimonides sought harmony between faith and reason.",
+  "src": "The Guide for the Perplexed",
+  "checks": [
+   "1190"
+  ]
+ },
+ {
+  "id": "I704",
+  "deck": "I",
+  "year": 1273,
+  "region": "Middle East",
+  "name": "Rumi's Masnavi",
+  "tags": "book",
+  "value": 5,
+  "blurb": "The poet Rumi worked on his great spiritual poem in Konya until his death in 1273.",
+  "src": "Masnavi",
+  "checks": [
+   "1273"
+  ]
+ },
+ {
+  "id": "I705",
+  "deck": "I",
+  "year": 1377,
+  "region": "Africa",
+  "name": "Ibn Khaldun's Muqaddimah",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Ibn Khaldun's introduction to history pioneered the study of society and economics.",
+  "src": "Muqaddimah",
+  "checks": [
+   "1377"
+  ]
+ },
+ {
+  "id": "I706",
+  "deck": "I",
+  "year": 1191,
+  "region": "Asia",
+  "name": "Zen comes to Japan",
+  "tags": "",
+  "value": 3,
+  "blurb": "The monk Eisai brought Rinzai Zen teachings, and tea seeds, home from China.",
+  "src": "Eisai",
+  "checks": [
+   "1191"
+  ]
+ },
+ {
+  "id": "I707",
+  "deck": "I",
+  "year": 1210,
+  "region": "Europe",
+  "name": "Francis of Assisi founds the Franciscans",
+  "tags": "",
+  "value": 3,
+  "blurb": "Francis of Assisi founded a religious order devoted to poverty and care for the poor.",
+  "src": "Francis of Assisi",
+  "checks": [
+   "1209"
+  ]
+ },
+ {
+  "id": "I708",
+  "deck": "I",
+  "year": 1446,
+  "region": "Asia",
+  "name": "Hangul is published",
+  "tags": "first",
+  "value": 8,
+  "blurb": "King Sejong introduced a new alphabet so ordinary Koreans could read and write.",
+  "src": "Hangul",
+  "checks": [
+   "1446"
+  ]
+ },
+ {
+  "id": "I709",
+  "deck": "I",
+  "year": 1431,
+  "region": "Latin America",
+  "name": "Nezahualcoyotl, the poet-king",
+  "tags": "",
+  "value": 3,
+  "blurb": "The ruler of Texcoco was celebrated as a philosopher and poet.",
+  "src": "Nezahualcoyotl (tlatoani)",
+  "checks": [
+   "1431"
+  ]
+ },
+ {
+  "id": "I710",
+  "deck": "I",
+  "year": 1190,
+  "region": "Asia",
+  "name": "Zhu Xi's Four Books",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Zhu Xi gathered four Confucian texts that became the core of Chinese education for centuries.",
+  "src": "Zhu Xi",
+  "checks": [
+   "1190"
+  ]
+ }
+]

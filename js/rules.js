@@ -1,0 +1,373 @@
+/* Game rules and state for Chapters 1 to 4. No drawing here: ui.js renders, scene.js animates. */
+(function () {
+const MC = window.MC;
+const {DECKS, START, REGION_Q, REGION_NAME, TAG_NOUN, DECK_NOUN, HINTS, MERCHANT} = MC;
+const DK = Object.fromEntries(DECKS.map(d => [d.id, d]));
+const LIB = MC.CARDS.map(c => ({...c, tags: Array.isArray(c.tags) ? c.tags : (c.tags ? c.tags.split(' ') : [])}));
+const FX = Object.fromEntries(LIB.map(f => [f.id, f]));
+const ERAS = [MC.ERA1, MC.ERA2, MC.ERA3, MC.ERA4];
+const ERA_SPANS = [[1945, 2100], [1900, 1944], [1815, 1899], [1750, 1814]];
+const PRICE_BASE = {3:8, 5:11, 8:18}, PACK_BASE = 19, SLOT_PRICES = [40, 80, 150];
+
+let rng = Math.random;
+let S = null;
+const pick = a => a[Math.floor(rng() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hrs = n => `${n} ${n === 1 ? 'hour' : 'hours'}`;
+const inflate = n => Math.round(n * (1 + 0.15 * ((S && S.chapter || 1) - 1)));
+const price = v => inflate(PRICE_BASE[v]);
+const packPrice = () => inflate(PACK_BASE);
+const shine = id => Math.min(3, Math.floor((S.soldCount[id] || 0) / 3));
+const worth = f => f.value + shine(f.id);
+const ownedAll = () => DECKS.flatMap(d => S.owned[d.id]);
+const eraOf = f => f.year >= 1945 ? 1 : f.year >= 1900 ? 2 : f.year >= 1815 ? 3 : f.year >= 1750 ? 4 : 5;
+const ERA = () => ERAS[S.chapter - 1];
+const unlocked = () => DECKS.filter(d => d.ch <= S.chapter);
+const inPlay = f => DK[f.deck].ch <= S.chapter && eraOf(f) <= S.chapter;
+const LIVE = () => LIB.filter(inPlay);
+const REGS = () => ERA().regulars;
+const regOrder = () => Object.keys(REGS());
+const unowned = () => { const o = new Set(ownedAll()); return LIVE().filter(f => !o.has(f.id)); };
+const hintTest = (h, f) => h.deck ? f.deck === h.deck : f.tags.includes(h.tag);
+const fitsStreet = f => !!(S.event && buildReq(S.event.spec).test(f));
+const eraLabel = n => ERAS[n - 1].label;
+
+/* ---------- requests ---------- */
+const where = r => r === 'Global' ? "that one's a whole-world story" : r === 'Space' ? 'that one happened in space' : `that happened in ${REGION_NAME[r]}`;
+function buildReq(s) {
+  switch (s.k) {
+    case 'decade': { const d = s.v % 100 === 0 ? `${s.v} to ${s.v + 9}` : `the ${s.v}s`; return {qual:`from ${d}`, text:`something from ${d}`, test:f => Math.floor(f.year / 10) * 10 === s.v, miss:f => `it's from ${f.year}, and I'm after ${d}`}; }
+    case 'before': return {qual:`from before ${s.v}`, text:`anything from before ${s.v}`, test:f => f.year < s.v, miss:f => `${f.year} is a bit late for me. I need something before ${s.v}`};
+    case 'after': return {qual:`from ${s.v} or later`, text:`something from ${s.v} or later`, test:f => f.year >= s.v, miss:f => `${f.year} is a little early. I need ${s.v} or later`};
+    case 'region': return {qual:REGION_Q[s.v], text:`something ${REGION_Q[s.v]}`, test:f => f.region === s.v, miss:f => `${where(f.region)}, and I'm hoping for something ${REGION_Q[s.v]}`};
+    case 'deck': return {noun:DECK_NOUN[s.v], text:DECK_NOUN[s.v], test:f => f.deck === s.v, miss:f => `that's more of a ${DK[f.deck].short} piece, and I'm after ${DECK_NOUN[s.v]}`};
+    case 'tag': return {noun:TAG_NOUN[s.v], text:TAG_NOUN[s.v], test:f => f.tags.includes(s.v), miss:() => `it isn't quite ${TAG_NOUN[s.v]}`};
+    case 'future': return {qual:'from my future', text:'something from my future', test:f => f.year > s.v, miss:f => f.year === s.v ? "that's happening this very year. I'm after my future" : `that's from ${f.year}, which is already my past`};
+    case 'life': return {qual:'from my lifetime', pre:`I was born in ${s.b}.`, text:'something from my own lifetime', test:f => f.year >= s.b && f.year <= s.v, miss:f => f.year > s.v ? `that's from ${f.year}, which hasn't happened yet for me` : `that's from ${f.year}, before I was born`};
+    case 'and': { const A = buildReq(s.a), B = buildReq(s.b); return {text:`${A.noun} ${B.qual}`, test:f => A.test(f) && B.test(f), miss:f => A.test(f) ? B.miss(f) : A.miss(f)}; }
+    case 'fresh': { const A = buildReq(s.a); return {text:A.text, test:f => A.test(f) && !s.ids.includes(f.id), miss:f => s.ids.includes(f.id) ? "you've already given me that one" : A.miss(f)}; }
+  }
+}
+const CUTS = [1760, 1780, 1800, 1820, 1850, 1880, 1900, 1920, 1940, 1960, 1980, 2000];
+function eraSpec(f) {
+  const r = rng();
+  if (r < 0.2) { const c = CUTS.filter(x => x > f.year && x - f.year <= 25); if (c.length) return {k:'before', v:c[0]}; }
+  if (r > 0.8) { const c = CUTS.filter(x => x <= f.year && f.year - x <= 40); if (c.length) return {k:'after', v:c[c.length - 1]}; }
+  return {k:'decade', v:Math.floor(f.year / 10) * 10};
+}
+const nounsOf = f => [{k:'deck', v:f.deck}, ...f.tags.filter(t => TAG_NOUN[t]).map(t => ({k:'tag', v:t}))];
+function genSpec(f, compound) {
+  const quals = [eraSpec(f), {k:'region', v:f.region}];
+  if (compound) { const a = pick(nounsOf(f)); return {k:'and', a, b:pick(quals.filter(q => !(a.v === 'space' && q.v === 'Space')))}; }
+  return rng() < 0.5 ? pick(quals) : pick(nounsOf(f));
+}
+function themedSpec(ev, f) {
+  if (rng() < 0.4) return ev;
+  if (ev.k === 'deck' || ev.k === 'tag') return {k:'and', a:ev, b:pick([eraSpec(f), {k:'region', v:f.region}].filter(q => !(ev.v === 'space' && q.v === 'Space')))};
+  return {k:'and', a:pick(nounsOf(f)), b:ev};
+}
+
+/* ---------- state ---------- */
+const KEY = 'moments-and-co-anim-v1';
+function newGame() {
+  return {v:2, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, X:0},
+    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), regTurn:0, merchant:0, merchantCh:0,
+    arch:{given:[], done:false}, perks:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
+    shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
+}
+function migrate(s) {
+  if (s.v === 1) Object.assign(s, {v:2, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[]});
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && (s.v === 1 || s.v === 2) && s.owned) return migrate(s); } catch (e) {} return null; }
+
+/* ---------- chapters ---------- */
+function advanceChapter() {
+  S.chapter++; S.chapterStart = S.day;
+  const era = ERA(), crate = [], dec = f => Math.floor(f.year / 10) * 10 === era.goal.decade;
+  S.arch = {given:[], done:false}; S.regs = Object.fromEntries(regOrder().map(k => [k, 0])); S.regTurn = 0; S.merchantCh = 0;
+  for (const d of unlocked()) {
+    const pool = unowned().filter(f => f.deck === d.id);
+    const fresh = shuffle(pool.filter(f => eraOf(f) === S.chapter)).sort((a, b) => dec(b) - dec(a));
+    const older = shuffle(pool.filter(f => eraOf(f) < S.chapter));
+    const take = d.ch === S.chapter ? [...fresh.slice(0, 3), ...older.slice(0, 3)] : fresh.slice(0, 2);
+    take.forEach(f => { S.owned[f.deck].push(f.id); crate.push(f.id); });
+  }
+  if (era.slotBonus) S.slots += era.slotBonus;
+  const freshDeck = DECKS.find(d => d.ch === S.chapter);
+  if (freshDeck) {
+    if (!era.slotBonus) { const big = unlocked().filter(d => d !== freshDeck).sort((x, y) => (S.alloc[y.id] || 0) - (S.alloc[x.id] || 0))[0]; if (big && S.alloc[big.id] > 0) S.alloc[big.id]--; }
+    S.alloc[freshDeck.id] = (S.alloc[freshDeck.id] || 0) + 1;
+  }
+  S.crate = crate; S.modal = 'chapter';
+}
+/* Test shortcut: start fresh at the beginning of any chapter. */
+function jumpTo(ch) {
+  S = newGame(); S.modal = null;
+  for (let k = 1; k < ch; k++) {
+    S.day += 5; S.arch.done = true; S.perks.push(ERAS[k - 1].memory.perk);
+    for (const f of shuffle(unowned()).slice(0, 8)) S.owned[f.deck].push(f.id);
+    advanceChapter();
+  }
+  S.hours = 30 * (ch - 1); startPrep();
+}
+
+/* ---------- day flow ---------- */
+function pickEvent() {
+  const owned = ownedAll().map(id => FX[id]);
+  const all = ERA().events.flatMap(e => e.regions ? e.regions.map(r => ({id:`food-${r}`, name:e.name.replace('{R}', r), color:e.color, desc:e.desc.split('{R}').join(REGION_NAME[r]), spec:{k:'region', v:r}})) : [e]);
+  if (S.day === (S.chapterStart || 1)) return all[0];
+  const ok = all.filter(e => e.id !== (S.event && S.event.id) && owned.filter(f => buildReq(e.spec).test(f)).length >= 3);
+  const e = pick(ok.length ? ok : all);
+  return {id:e.id, name:e.name, color:e.color, desc:e.desc, spec:e.spec};
+}
+const allocSum = () => DECKS.reduce((n, d) => n + (S.alloc[d.id] || 0), 0) + (S.alloc.X || 0);
+const streetPool = () => ownedAll().filter(id => fitsStreet(FX[id]));
+function startPrep() {
+  S.phase = 'prep'; S.peek = null; S.peekUsed = false; S.watchUsed = false; S.lampUsed = false; S.lampFor = null; S.quill = null; S.quillUsed = false;
+  S.detail = null; S.detailIdx = null; S.shop = null;
+  S.event = pickEvent();
+  S.drawOrder = Object.fromEntries(DECKS.map(d => [d.id, shuffle(S.owned[d.id])]));
+  S.drawOrder.X = shuffle(streetPool());
+  for (const d of DECKS) S.alloc[d.id] = Math.min(S.alloc[d.id] || 0, S.owned[d.id].length);
+  S.alloc.X = Math.min(S.alloc.X || 0, S.drawOrder.X.length);
+  let over = allocSum() - S.slots;
+  for (const k of ['X', ...DECKS.map(d => d.id).reverse()]) while (over > 0 && S.alloc[k] > 0) { S.alloc[k]--; over--; }
+}
+function upcomingRegulars() {
+  const order = regOrder(), out = [];
+  for (let i = 0; i < order.length && out.length < 2; i++) { const rid = order[(S.regTurn + i) % order.length]; if ((S.regs[rid] || 0) < REGS()[rid].steps.length) out.push(rid); }
+  return out;
+}
+function nextRegular() {
+  const rid = upcomingRegulars()[0] || null;
+  if (rid) S.regTurn = (regOrder().indexOf(rid) + 1) % regOrder().length;
+  return rid;
+}
+function buildQueue() {
+  const rid = nextRegular(), r2 = nextRegular(), rid2 = r2 !== rid ? r2 : null;
+  if (S.day === 1 && S.chapter === 1) return [{type:'seeker'}, {type:'browser'}, {type:'regular', rid}, {type:'seeker'}, {type:'archivist'}, {type:'regular', rid:rid2}, {type:'browser'}, {type:'seeker'}];
+  const q = [];
+  if (rid) q.push({type:'regular', rid});
+  if (rid2) q.push({type:'regular', rid:rid2});
+  if (!S.arch.done) q.push({type:'archivist'});
+  if (rng() < 0.75) q.push({type:'trader'});
+  const specials = shuffle(q), fill = [], per = ERA().customers;
+  while (specials.length + fill.length < per) fill.push({type: rng() < 0.4 ? 'browser' : 'seeker'});
+  const spots = shuffle([1, 2, 3, 4, 5, 6]).slice(0, specials.length).sort((a, b) => a - b), out = [fill.shift()];
+  for (let pos = 1; out.length < per; pos++) out.push(spots.includes(pos) ? specials.shift() : fill.shift() || specials.shift());
+  return out;
+}
+function openShop() {
+  const stall = [], used = new Set(), put = id => { used.add(id); stall.push({id, sold:false}); };
+  const alloc = {...S.alloc};
+  if (S.quill && ownedAll().includes(S.quill)) {
+    put(S.quill);
+    const d = FX[S.quill].deck, k = alloc[d] > 0 ? d : ['X', ...DECKS.map(x => x.id)].sort((a, b) => (alloc[b] || 0) - (alloc[a] || 0))[0];
+    alloc[k]--;
+  }
+  (S.drawOrder.X || []).filter(id => !used.has(id)).slice(0, alloc.X || 0).forEach(put);
+  for (const d of DECKS) {
+    const pool = S.drawOrder[d.id].filter(id => !used.has(id));
+    for (let i = 0; i < (alloc[d.id] || 0); i++) { const id = pool[i] || shuffle(ownedAll()).find(x => !used.has(x)); if (id) put(id); }
+  }
+  S.shop = {stall, queue:buildQueue(), ci:0, cur:null, earned:0, tips:0, street:0, sales:0, brightened:[], gifts:[], soldOut:false};
+  S.phase = 'shop'; S.detail = null;
+  arrive();
+}
+const avail = () => S.shop.stall.map((w, i) => ({...w, i})).filter(w => !w.sold);
+function randomPerson() {
+  return {name:pick(MC.NAMES), from:pick(MC.FROMS), look:{skin:pick(MC.SKIN), coat:pick(MC.COATS), hair:pick(MC.HAIR), hairStyle:pick(['short','short','long','bun','bob','pony']), hat:pick(ERA().hats), hatColor:pick(MC.HATCOL), acc:pick(['none','none','none','glasses','glasses','scarf']), scarf:pick(MC.COATS)}};
+}
+/* The year a shopper comes from, read from "a baker from 1920s Paris" or "300s BCE"; locals give theirs. */
+function personYear(c) {
+  if (c.local) return ERA().local.year;
+  const m = /(\d+)s( BCE)?/.exec(c.from || '');
+  return m ? (m[2] ? -m[1] : +m[1]) : null;
+}
+const hintFitsTime = (h, y) => y == null || !h.since || y >= h.since || (h.orBefore != null && y < h.orBefore);
+function chooseHint(spec, year) {
+  if (rng() > 0.4) return -1;
+  const req = buildReq(spec), wares = avail().map(w => FX[w.id]), m = LIVE().filter(req.test);
+  /* Only wishes that could come true, that add something the request doesn't already say, and that fit the shopper's time. */
+  const allowed = HINTS.map((h, i) => i).filter(i => hintFitsTime(HINTS[i], year) && m.some(f => hintTest(HINTS[i], f)) && !m.every(f => hintTest(HINTS[i], f)));
+  if (!allowed.length) return -1;
+  const good = allowed.filter(i => wares.some(f => req.test(f) && hintTest(HINTS[i], f)));
+  return good.length && rng() < 0.75 ? pick(good) : pick(allowed);
+}
+function greeting() {
+  const G = MC.GREET, t = S.shop.ci / S.shop.queue.length;
+  return pick(rng() < 0.45 ? G.any : t < 0.34 ? G.morning : t < 0.72 ? G.afternoon : G.evening);
+}
+function arrive() {
+  const sh = S.shop, q = sh.queue[sh.ci];
+  const c = {type:q.type, tries:0, done:false, msg:'', note:'', pay:'', sel:null, key:`c${S.chapter}d${S.day}c${sh.ci}`};
+  if (q.type === 'trader') {
+    const pool = unowned();
+    if (!pool.length) q.type = c.type = 'browser';
+    else Object.assign(c, {name:MERCHANT.name, from:MERCHANT.from, look:{...MERCHANT.look, ...(ERA().merchantLook || {})}, habit:MERCHANT.habit, offer:pick(pool).id});
+  }
+  if (q.type === 'regular' && (!q.rid || !REGS()[q.rid] || S.regs[q.rid] >= REGS()[q.rid].steps.length)) q.type = c.type = 'seeker';
+  if (q.type === 'archivist' && S.arch.done) q.type = c.type = 'seeker';
+  if (c.type === 'browser') Object.assign(c, randomPerson(), {say:pick(MC.BROWSE)});
+  else if (c.type === 'seeker') {
+    const w = avail();
+    const evReq = S.event && buildReq(S.event.spec), m = evReq ? w.filter(x => evReq.test(FX[x.id])) : [];
+    if (S.event && rng() < 0.4 && (m.length || rng() < 0.5)) {
+      const f = m.length ? FX[pick(m).id] : pick(LIVE().filter(evReq.test));
+      c.spec = themedSpec(S.event.spec, f); c.themed = true;
+    } else {
+      const f = w.length && rng() < 0.8 ? FX[pick(w).id] : pick(LIVE());
+      const d = S.day - (S.chapterStart || 1) + 1 + (S.chapter - 1) * 2;
+      c.spec = genSpec(f, d >= 3 && rng() < (d >= 5 ? 0.4 : 0.25));
+    }
+    Object.assign(c, randomPerson(), {greet:greeting()});
+    const loc = ERA().local;
+    if (loc && rng() < 0.35) {
+      c.from = `a ${pick(loc.jobs)} from just down the street, ${loc.year}`; c.local = true;
+      const born = loc.year - 20 - Math.floor(rng() * 30);
+      const rel = shuffle([{k:'future', v:loc.year}, {k:'life', v:loc.year, b:born}]).find(sp => w.some(x => buildReq(sp).test(FX[x.id])));
+      if (rel && rng() < 0.6) { c.spec = rel; c.themed = false; }
+    }
+    c.hint = c.spec.k === 'future' || c.spec.k === 'life' ? -1 : chooseHint(c.spec, personYear(c));
+  } else if (c.type === 'regular') {
+    const R = REGS()[q.rid];
+    Object.assign(c, {rid:q.rid, name:R.name, from:R.from, look:R.look, habit:MC.HABITS[q.rid], step:S.regs[q.rid], spec:R.steps[S.regs[q.rid]].spec});
+  } else if (c.type === 'archivist') {
+    Object.assign(c, {name:'The Archivist', from:'an owl of no particular century', look:{owl:true}, spec:{k:'fresh', a:{k:'decade', v:ERA().goal.decade}, ids:S.arch.given.slice()}});
+  }
+  sh.cur = c; S.detail = null; S.detailIdx = null;
+  c.line = speech(c);
+}
+function speech(c) {
+  if (c.type === 'browser') return c.say;
+  if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
+  if (c.type === 'regular') return REGS()[c.rid].steps[c.step].ask;
+  if (c.type === 'trader') { const o = FX[c.offer], L = ERA().merchant; return L[Math.min(S.merchantCh || 0, L.length - 1)].replace('{o}', `${o.name.replace(/^The /, '')} (${o.year})`); }
+  if (c.type === 'archivist') { const g = ERA().goal; return S.arch.given.length === 0 ? ERA().archivist
+    : `Hoo, hello again. Another echo from the ${g.decade}s, if you have one? A different one, please. That will make ${S.arch.given.length + 1} of ${g.n}.`; }
+  return '';
+}
+function findFit(req) { const w = avail().find(w => req.test(FX[w.id])); return w ? FX[w.id] : null; }
+function sell(w) {
+  const f = FX[w.id], bonus = fitsStreet(f) ? 2 : 0, pay = worth(f) + bonus;
+  S.shop.street += bonus; S.shop.lastBonus = bonus;
+  w.sold = true; S.soldCount[f.id] = (S.soldCount[f.id] || 0) + 1;
+  if (S.soldCount[f.id] % 3 === 0 && S.soldCount[f.id] <= 9) S.shop.brightened.push(f.id);
+  S.shop.sales++; S.shop.earned += pay; S.hours += pay;
+  return pay;
+}
+function giveGift(deck) {
+  const pool = unowned().filter(f => f.deck === deck).sort((a, b) => b.value - a.value);
+  if (!pool.length) return null;
+  const g = pick(pool.filter(f => f.value === pool[0].value));
+  S.owned[g.deck].push(g.id); S.shop.gifts.push(g.id); return g;
+}
+/* Every action returns what happened, so the scene can react. */
+function act(a, arg) {
+  const sh = S.shop, c = sh && sh.cur;
+  switch (a) {
+    case 'sel': {
+      const i = +arg; S.detail = sh.stall[i].id; S.detailIdx = i;
+      if (!c.done && c.type !== 'browser' && !sh.stall[i].sold) c.sel = c.sel === i ? null : i;
+      return {kind:'select'}; }
+    case 'ring': {
+      const av = avail(), lean = av.filter(x => fitsStreet(FX[x.id]));
+      const w = lean.length && rng() < 0.5 ? pick(lean) : pick(av), ware = sh.stall[w.i], pay = sell(ware);
+      c.done = true; c.bought = w.i; S.detail = ware.id; S.detailIdx = w.i;
+      c.msg = `They picked ${FX[ware.id].name} (${FX[ware.id].year}).`; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '');
+      return {kind:'sold', slot:w.i}; }
+    case 'offer': {
+      if (c.sel === null) return null;
+      const slot = c.sel, ware = sh.stall[slot], f = FX[ware.id], req = buildReq(c.spec);
+      c.sel = null;
+      if (!req.test(f)) {
+        c.tries++; c.msg = `Oh, it's lovely, but ${req.miss(f)}.`;
+        if (c.tries >= 2) {
+          c.done = true; c.msg += ' ' + (c.type === 'seeker' ? pick(MC.LEAVE) : "No rush. I'll come back another day.");
+          const fit = findFit(req); if (fit) c.note = `Your ${fit.name} (${fit.year}) would have fit.`;
+          return {kind:'gaveup'};
+        }
+        return {kind:'miss'};
+      }
+      const pay = sell(ware); let tip = 0;
+      if (c.type === 'seeker' && c.hint >= 0 && hintTest(HINTS[c.hint], f)) { tip = 2; S.hours += 2; sh.earned += 2; sh.tips += 2; }
+      c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
+      const out = {kind:'sold', slot, tip:!!tip};
+      if (c.type === 'seeker') c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : '');
+      if (c.type === 'regular') {
+        const R = REGS()[c.rid], st = R.steps[c.step];
+        S.regs[c.rid]++; c.msg = st.thanks;
+        if (st.gift) { const g = giveGift(R.deck); if (g) c.gift = `A gift from ${R.name.split(' ')[0]}: ${g.name} (${g.year}) joins your ${DK[g.deck].short} shelf.`; }
+      }
+      if (c.type === 'archivist') {
+        S.arch.given.push(f.id);
+        const g = ERA().goal, n = S.arch.given.length, m = ERA().memory;
+        c.memLine = m.lines[Math.min(n, m.lines.length) - 1];
+        c.msg = n >= g.n ? 'Hoo. That is the last one. Close your eyes a moment...' : `Hoo. Splendid. ${n} of ${g.n}. Something stirs...`;
+        out.memory = n;
+        if (n >= g.n) { S.arch.done = true; if (!S.perks.includes(m.perk)) S.perks.push(m.perk); S.modal = 'memory'; out.memoryDone = true; }
+      }
+      return out; }
+    case 'decline': {
+      c.done = true; c.sel = null;
+      if (c.type === 'trader') { c.msg = 'Suit yourself. Another time.'; return {kind:'declined'}; }
+      c.msg = c.type === 'seeker' ? pick(MC.DECLINE) : "No rush. I'll come back another day.";
+      const fit = findFit(buildReq(c.spec)); if (fit) c.note = `Your ${fit.name} (${fit.year}) would have fit.`;
+      return {kind:'declined'}; }
+    case 'swap': {
+      if (c.sel === null) return null;
+      const slot = c.sel, gave = FX[sh.stall[slot].id], got = FX[c.offer];
+      S.owned[gave.deck] = S.owned[gave.deck].filter(id => id !== gave.id);
+      S.owned[got.deck].push(got.id);
+      sh.stall[slot] = {id:got.id, sold:false};
+      S.merchant++; S.merchantCh = (S.merchantCh || 0) + 1; c.done = true; c.sel = null; S.detail = got.id; S.detailIdx = slot;
+      c.msg = `A pleasure. ${gave.name} goes with me, and ${got.name} is on your stall now.`;
+      return {kind:'swapped', slot}; }
+    case 'lamp':
+      if (!S.lampUsed && c && !c.done && c.spec) { S.lampUsed = true; S.lampFor = sh.ci; return {kind:'lamp'}; }
+      return null;
+    case 'redraw': {
+      const i = +arg, old = sh.stall[i]; if (!old || old.sold || S.watchUsed) return null;
+      const inStall = new Set(sh.stall.map(w => w.id));
+      let pool = S.owned[FX[old.id].deck].filter(id => !inStall.has(id)); if (!pool.length) pool = ownedAll().filter(id => !inStall.has(id));
+      if (!pool.length) return null;
+      sh.stall[i] = {id:pick(pool), sold:false}; S.watchUsed = true; S.detail = sh.stall[i].id; if (c.sel === i) c.sel = null;
+      return {kind:'redraw', slot:i}; }
+    case 'next': {
+      sh.ci++;
+      if (sh.ci >= sh.queue.length) { S.modal = 'summary'; S.phase = 'closed'; return {kind:'closed'}; }
+      if (!avail().length) { sh.soldOut = true; S.modal = 'summary'; S.phase = 'closed'; return {kind:'closed'}; }
+      arrive(); return {kind:'next'}; }
+  }
+  return null;
+}
+function genMarket() {
+  const pool = shuffle(unowned()), g = ERA().goal;
+  const hint = !S.arch.done && pool.find(f => Math.floor(f.year / 10) * 10 === g.decade);
+  S.market = {singles:(hint ? [hint, ...pool.filter(f => f !== hint)] : pool).slice(0, 4).map(f => f.id), hint:hint ? hint.id : null};
+}
+const eraPackPool = n => unowned().filter(f => eraOf(f) === n);
+function buy(kind, arg) {
+  if (kind === 'single') {
+    const f = FX[arg], p = price(f.value); if (S.hours < p) return;
+    S.hours -= p; S.owned[f.deck].push(f.id); S.market.singles = S.market.singles.filter(id => id !== arg);
+  } else if (kind === 'pack' || kind === 'era') {
+    const pool = kind === 'pack' ? unowned().filter(f => f.deck === arg) : eraPackPool(+arg);
+    if (S.hours < packPrice() || !pool.length) return;
+    S.hours -= packPrice(); const got = shuffle(pool).slice(0, 3);
+    got.forEach(f => S.owned[f.deck].push(f.id));
+    S.market.singles = S.market.singles.filter(id => !got.some(f => f.id === id));
+    S.packReveal = got.map(f => f.id); S.modal = 'pack';
+  } else if (kind === 'slot') {
+    const p = SLOT_PRICES[S.slotsBought]; if (p === undefined || S.hours < p) return;
+    S.hours -= p; S.slots++; S.slotsBought++;
+  }
+}
+function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned[d] = S.owned[d].filter(x => x !== id); }
+
+MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
+  newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
+  get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
+})();

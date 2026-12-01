@@ -1,0 +1,1198 @@
+[
+ {
+  "id": "L801",
+  "deck": "L",
+  "year": 800,
+  "region": "Europe",
+  "name": "Charlemagne is crowned emperor",
+  "tags": "",
+  "value": 8,
+  "blurb": "On Christmas Day in the year 800, Pope Leo III crowned Charlemagne emperor in Rome.",
+  "src": "Charlemagne",
+  "checks": [
+   "800"
+  ]
+ },
+ {
+  "id": "L802",
+  "deck": "L",
+  "year": 529,
+  "region": "Europe",
+  "name": "Justinian's code of law",
+  "tags": "law",
+  "value": 5,
+  "blurb": "Emperor Justinian I had centuries of Roman law gathered into one code that still shapes legal systems today.",
+  "src": "Corpus Juris Civilis",
+  "checks": [
+   "529"
+  ]
+ },
+ {
+  "id": "L803",
+  "deck": "L",
+  "year": 618,
+  "region": "Asia",
+  "name": "The Tang dynasty begins",
+  "tags": "",
+  "value": 8,
+  "blurb": "The Tang dynasty began a golden age of Chinese poetry, trade and learning, ruled from Chang'an.",
+  "src": "Tang dynasty",
+  "checks": [
+   "618"
+  ]
+ },
+ {
+  "id": "L804",
+  "deck": "L",
+  "year": 690,
+  "region": "Asia",
+  "name": "Wu Zetian rules China",
+  "tags": "women first",
+  "value": 5,
+  "blurb": "Wu Zetian declared her own dynasty and became the only woman to rule China as emperor in her own right.",
+  "src": "Wu Zetian",
+  "checks": [
+   "690"
+  ]
+ },
+ {
+  "id": "L805",
+  "deck": "L",
+  "year": 604,
+  "region": "Asia",
+  "name": "Prince Shōtoku's constitution",
+  "tags": "law",
+  "value": 3,
+  "blurb": "Seventeen short articles, traditionally credited to Prince Shōtoku, set out ideals of harmony for Japan's officials.",
+  "src": "Seventeen-article constitution",
+  "checks": [
+   "604"
+  ]
+ },
+ {
+  "id": "L806",
+  "deck": "L",
+  "year": 871,
+  "region": "Europe",
+  "name": "Alfred the Great becomes king",
+  "tags": "",
+  "value": 5,
+  "blurb": "Alfred became king of Wessex, defended it against Viking armies and encouraged learning in English.",
+  "src": "Alfred the Great",
+  "checks": [
+   "871"
+  ]
+ },
+ {
+  "id": "L807",
+  "deck": "L",
+  "year": 962,
+  "region": "Europe",
+  "name": "Otto I is crowned emperor",
+  "tags": "",
+  "value": 3,
+  "blurb": "The German king Otto I was crowned emperor in Rome, the start of what became the Holy Roman Empire.",
+  "src": "Otto the Great",
+  "checks": [
+   "962"
+  ]
+ },
+ {
+  "id": "L808",
+  "deck": "L",
+  "year": 750,
+  "region": "Middle East",
+  "name": "The Abbasid Caliphate begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "The Abbasids came to power and soon built Baghdad, which grew into one of the world's great centers of learning.",
+  "src": "Abbasid Caliphate",
+  "checks": [
+   "750"
+  ]
+ },
+ {
+  "id": "L809",
+  "deck": "L",
+  "year": 960,
+  "region": "Asia",
+  "name": "The Song dynasty begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "The Song dynasty began an era of busy cities, printed books and new inventions in China.",
+  "src": "Song dynasty",
+  "checks": [
+   "960"
+  ]
+ },
+ {
+  "id": "L810",
+  "deck": "L",
+  "year": 987,
+  "region": "Europe",
+  "name": "Hugh Capet becomes king of France",
+  "tags": "",
+  "value": 3,
+  "blurb": "Hugh Capet was chosen king of the Franks; his descendants went on to rule France for centuries.",
+  "src": "Hugh Capet",
+  "checks": [
+   "987"
+  ]
+ },
+ {
+  "id": "L811",
+  "deck": "L",
+  "year": 918,
+  "region": "Asia",
+  "name": "The kingdom of Goryeo",
+  "tags": "",
+  "value": 3,
+  "blurb": "Wang Geon founded the kingdom of Goryeo, the name that gives us the English word Korea.",
+  "src": "Goryeo",
+  "checks": [
+   "918"
+  ]
+ },
+ {
+  "id": "L812",
+  "deck": "L",
+  "year": 615,
+  "region": "Latin America",
+  "name": "Pakal becomes king of Palenque",
+  "tags": "",
+  "value": 5,
+  "blurb": "Pakal took the throne of the Maya city of Palenque as a boy and ruled for 68 years.",
+  "src": "K'inich Janaab' Pakal",
+  "checks": [
+   "615",
+   "683"
+  ]
+ },
+ {
+  "id": "L813",
+  "deck": "L",
+  "year": 969,
+  "region": "Africa",
+  "name": "The Fatimids found Cairo",
+  "tags": "",
+  "value": 5,
+  "blurb": "The Fatimid Caliphate took Egypt and founded the new city of Cairo as its capital.",
+  "src": "Fatimid Caliphate",
+  "checks": [
+   "969",
+   "cairo"
+  ]
+ },
+ {
+  "id": "L814",
+  "deck": "L",
+  "year": 862,
+  "region": "Europe",
+  "name": "Rurik comes to Novgorod",
+  "tags": "",
+  "value": 3,
+  "blurb": "The old chronicles say the Varangian Rurik came to rule Novgorod, founding a long line of princes.",
+  "src": "Rurik",
+  "checks": [
+   "862"
+  ]
+ },
+ {
+  "id": "W801",
+  "deck": "W",
+  "year": 732,
+  "region": "Europe",
+  "name": "The Battle of Tours",
+  "tags": "",
+  "value": 5,
+  "blurb": "Charles Martel's Frankish army halted an Umayyad advance into Gaul near Tours.",
+  "src": "Battle of Tours",
+  "checks": [
+   "732"
+  ]
+ },
+ {
+  "id": "W802",
+  "deck": "W",
+  "year": 751,
+  "region": "Asia",
+  "name": "The Battle of Talas",
+  "tags": "",
+  "value": 5,
+  "blurb": "Abbasid and Tang armies met in Central Asia; a later story says captured papermakers carried paper west.",
+  "src": "Battle of Talas",
+  "checks": [
+   "751"
+  ]
+ },
+ {
+  "id": "W803",
+  "deck": "W",
+  "year": 778,
+  "region": "Europe",
+  "name": "The Battle of Roncevaux Pass",
+  "tags": "",
+  "value": 3,
+  "blurb": "A clash in the Pyrenees that, centuries later, inspired the Song of Roland.",
+  "src": "Battle of Roncevaux Pass",
+  "checks": [
+   "778",
+   "song of roland"
+  ]
+ },
+ {
+  "id": "W804",
+  "deck": "W",
+  "year": 878,
+  "region": "Europe",
+  "name": "Alfred and Guthrum make peace",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "After his victory at Edington, Alfred agreed a peace with the Viking leader Guthrum.",
+  "src": "Treaty of Wedmore",
+  "checks": [
+   "878"
+  ]
+ },
+ {
+  "id": "W805",
+  "deck": "W",
+  "year": 843,
+  "region": "Europe",
+  "name": "The Treaty of Verdun",
+  "tags": "treaty",
+  "value": 5,
+  "blurb": "Charlemagne's grandsons, the sons of Louis the Pious, split his empire into three kingdoms.",
+  "src": "Treaty of Verdun",
+  "checks": [
+   "843"
+  ]
+ },
+ {
+  "id": "W806",
+  "deck": "W",
+  "year": 793,
+  "region": "Europe",
+  "name": "The Viking Age begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "A raid on the island monastery of Lindisfarne is often taken as the start of the Viking Age.",
+  "src": "Viking Age",
+  "checks": [
+   "793",
+   "lindisfarne"
+  ]
+ },
+ {
+  "id": "W807",
+  "deck": "W",
+  "year": 717,
+  "region": "Europe",
+  "name": "The great siege of Constantinople",
+  "tags": "",
+  "value": 3,
+  "blurb": "Constantinople's walls, and its famous Greek fire, held out through a siege of about a year.",
+  "src": "Siege of Constantinople (717–718)",
+  "checks": [
+   "717",
+   "greek fire"
+  ]
+ },
+ {
+  "id": "W808",
+  "deck": "W",
+  "year": 636,
+  "region": "Middle East",
+  "name": "The Battle of the Yarmuk",
+  "tags": "",
+  "value": 3,
+  "blurb": "The Rashidun army defeated the Byzantines, opening the Levant to the early Islamic caliphate.",
+  "src": "Battle of the Yarmuk",
+  "checks": [
+   "636"
+  ]
+ },
+ {
+  "id": "W809",
+  "deck": "W",
+  "year": 955,
+  "region": "Europe",
+  "name": "The Battle of Lechfeld",
+  "tags": "",
+  "value": 3,
+  "blurb": "Otto I's army defeated Hungarian horsemen, ending decades of their raids into western Europe.",
+  "src": "Battle of Lechfeld",
+  "checks": [
+   "955"
+  ]
+ },
+ {
+  "id": "W810",
+  "deck": "W",
+  "year": 755,
+  "region": "Asia",
+  "name": "The An Lushan Rebellion",
+  "tags": "",
+  "value": 5,
+  "blurb": "A general's revolt shook the Tang dynasty for eight years and changed the course of Chinese history.",
+  "src": "An Lushan rebellion",
+  "checks": [
+   "755",
+   "763"
+  ]
+ },
+ {
+  "id": "W811",
+  "deck": "W",
+  "year": 562,
+  "region": "Latin America",
+  "name": "Caracol defeats Tikal",
+  "tags": "",
+  "value": 3,
+  "blurb": "The Maya city of Caracol defeated mighty Tikal, beginning a long pause in Tikal's monument building.",
+  "src": "Caracol",
+  "checks": [
+   "562",
+   "tikal"
+  ]
+ },
+ {
+  "id": "W812",
+  "deck": "W",
+  "year": 911,
+  "region": "Europe",
+  "name": "The Treaty of Saint-Clair-sur-Epte",
+  "tags": "treaty",
+  "value": 3,
+  "blurb": "The Frankish king granted land to the Viking leader Rollo, the beginnings of Normandy.",
+  "src": "Treaty of Saint-Clair-sur-Epte",
+  "checks": [
+   "911",
+   "rollo"
+  ]
+ },
+ {
+  "id": "S801",
+  "deck": "S",
+  "year": 628,
+  "region": "Asia",
+  "name": "Brahmagupta's rules for zero",
+  "tags": "discovery book",
+  "value": 8,
+  "blurb": "The Indian mathematician Brahmagupta wrote the first known rules for calculating with zero.",
+  "src": "Brahmagupta",
+  "checks": [
+   "628",
+   "zero"
+  ]
+ },
+ {
+  "id": "S802",
+  "deck": "S",
+  "year": 820,
+  "region": "Middle East",
+  "name": "Al-Khwarizmi's algebra",
+  "tags": "discovery book",
+  "value": 8,
+  "blurb": "Al-Khwarizmi's book on solving equations gave algebra its name; the word algorithm comes from his own name.",
+  "src": "Al-Khwarizmi",
+  "checks": [
+   "820"
+  ]
+ },
+ {
+  "id": "S803",
+  "deck": "S",
+  "year": 868,
+  "region": "Asia",
+  "name": "The oldest dated printed book",
+  "tags": "book first record",
+  "value": 8,
+  "blurb": "A printed Diamond Sutra found at Dunhuang carries a date in 868, the oldest dated printed book known.",
+  "src": "Diamond Sutra",
+  "checks": [
+   "868"
+  ]
+ },
+ {
+  "id": "S804",
+  "deck": "S",
+  "year": 964,
+  "region": "Space",
+  "name": "Al-Sufi sees the Andromeda Galaxy",
+  "tags": "space discovery",
+  "value": 5,
+  "blurb": "Al-Sufi's Book of Fixed Stars gave the first known description of the Andromeda Galaxy, a small cloud in the sky.",
+  "src": "Abd al-Rahman al-Sufi",
+  "checks": [
+   "964",
+   "andromeda"
+  ]
+ },
+ {
+  "id": "S805",
+  "deck": "S",
+  "year": 850,
+  "region": "Middle East",
+  "name": "The Banu Musa's ingenious devices",
+  "tags": "invention book",
+  "value": 5,
+  "blurb": "Three brothers in Baghdad described about a hundred clever machines, from trick vessels to self-working fountains.",
+  "src": "Book of Ingenious Devices",
+  "checks": [
+   "850"
+  ]
+ },
+ {
+  "id": "S806",
+  "deck": "S",
+  "year": 725,
+  "region": "Europe",
+  "name": "Bede's Reckoning of Time",
+  "tags": "book",
+  "value": 3,
+  "blurb": "The monk Bede explained how calendars and the tides work.",
+  "src": "The Reckoning of Time",
+  "checks": [
+   "725"
+  ]
+ },
+ {
+  "id": "S807",
+  "deck": "S",
+  "year": 725,
+  "region": "Asia",
+  "name": "Yi Xing's water-powered star globe",
+  "tags": "invention space",
+  "value": 5,
+  "blurb": "The monk and astronomer Yi Xing built a water-driven armillary sphere with an early escapement.",
+  "src": "Yi Xing",
+  "checks": [
+   "725",
+   "escapement"
+  ]
+ },
+ {
+  "id": "S808",
+  "deck": "S",
+  "year": 875,
+  "region": "Europe",
+  "name": "Abbas ibn Firnas tries to fly",
+  "tags": "invention first",
+  "value": 3,
+  "blurb": "In Córdoba, the inventor Abbas ibn Firnas is said to have flown a good distance wearing feathered wings.",
+  "src": "Abbas ibn Firnas",
+  "checks": [
+   "875"
+  ]
+ },
+ {
+  "id": "S809",
+  "deck": "S",
+  "year": 700,
+  "region": "Asia",
+  "name": "The Dunhuang Star Chart",
+  "tags": "space record",
+  "value": 3,
+  "blurb": "Drawn on paper in Tang China, it is one of the oldest complete star maps known.",
+  "src": "Dunhuang Star Chart",
+  "checks": [
+   "700"
+  ]
+ },
+ {
+  "id": "S810",
+  "deck": "S",
+  "year": 651,
+  "region": "Europe",
+  "name": "The Hôtel-Dieu of Paris",
+  "tags": "medicine first",
+  "value": 3,
+  "blurb": "Traditionally dated to 651, the hospital beside the cathedral on the Île de la Cité is the oldest in Paris.",
+  "src": "Hôtel-Dieu de Paris",
+  "checks": [
+   "651"
+  ]
+ },
+ {
+  "id": "S811",
+  "deck": "S",
+  "year": 794,
+  "region": "Middle East",
+  "name": "Paper is made in Baghdad",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Paper mills opened in Baghdad, and paper spread across the Islamic world and on toward Europe.",
+  "src": "History of paper",
+  "checks": [
+   "794",
+   "baghdad"
+  ]
+ },
+ {
+  "id": "P801",
+  "deck": "P",
+  "year": 600,
+  "region": "Asia",
+  "name": "Chaturanga, the ancestor of chess",
+  "tags": "first",
+  "value": 5,
+  "blurb": "In India, a battle game called chaturanga set out the pieces that would grow into chess.",
+  "src": "Chaturanga",
+  "checks": [
+   "india"
+  ]
+ },
+ {
+  "id": "P802",
+  "deck": "P",
+  "year": 644,
+  "region": "Asia",
+  "name": "Kemari, the courtly kickball",
+  "tags": "soccer",
+  "value": 3,
+  "blurb": "Japanese courtiers played kemari, keeping a ball in the air without using their arms; one early record may date to 644.",
+  "src": "Kemari",
+  "checks": [
+   "644"
+  ]
+ },
+ {
+  "id": "P803",
+  "deck": "P",
+  "year": 760,
+  "region": "Asia",
+  "name": "Lu Yu's Classic of Tea",
+  "tags": "book first",
+  "value": 5,
+  "blurb": "Lu Yu wrote the first known book about tea.",
+  "src": "The Classic of Tea",
+  "checks": [
+   "760"
+  ]
+ },
+ {
+  "id": "P804",
+  "deck": "P",
+  "year": 868,
+  "region": "Asia",
+  "name": "Playing cards in Tang China",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Playing cards seem to have begun in Tang China; a princess is recorded playing a 'leaf game' in 868.",
+  "src": "Playing card",
+  "checks": [
+   "tang",
+   "868"
+  ]
+ },
+ {
+  "id": "P805",
+  "deck": "P",
+  "year": 900,
+  "region": "Latin America",
+  "name": "The Great Ball Court of Chichen Itza",
+  "tags": "",
+  "value": 3,
+  "blurb": "Players in the Maya city of Chichen Itza competed on the largest ball court in ancient Mesoamerica.",
+  "src": "Chichen Itza",
+  "checks": [
+   "ball court"
+  ]
+ },
+ {
+  "id": "P806",
+  "deck": "P",
+  "year": 815,
+  "region": "Asia",
+  "name": "Tea is served to Japan's emperor",
+  "tags": "",
+  "value": 3,
+  "blurb": "The monk Eichū, back from China, served tea to Emperor Saga, an early step toward Japan's tea ceremony.",
+  "src": "Japanese tea ceremony",
+  "checks": [
+   "815",
+   "eichū"
+  ]
+ },
+ {
+  "id": "A801",
+  "deck": "A",
+  "year": 537,
+  "region": "Europe",
+  "name": "Hagia Sophia",
+  "tags": "building",
+  "value": 8,
+  "blurb": "Justinian's great church in Constantinople, crowned by a vast dome, was finished in about five years.",
+  "src": "Hagia Sophia",
+  "checks": [
+   "537"
+  ]
+ },
+ {
+  "id": "A802",
+  "deck": "A",
+  "year": 691,
+  "region": "Middle East",
+  "name": "The Dome of the Rock",
+  "tags": "building",
+  "value": 8,
+  "blurb": "Its golden dome in Jerusalem is one of the oldest surviving works of Islamic architecture.",
+  "src": "Dome of the Rock",
+  "checks": [
+   "691"
+  ]
+ },
+ {
+  "id": "A803",
+  "deck": "A",
+  "year": 715,
+  "region": "Europe",
+  "name": "The Lindisfarne Gospels",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Monks on Holy Island made a gospel book of dazzling patterned pages.",
+  "src": "Lindisfarne Gospels",
+  "checks": [
+   "715"
+  ]
+ },
+ {
+  "id": "A804",
+  "deck": "A",
+  "year": 800,
+  "region": "Europe",
+  "name": "The Book of Kells",
+  "tags": "book",
+  "value": 8,
+  "blurb": "Irish monks illuminated the gospels with spirals, animals and glowing color.",
+  "src": "Book of Kells",
+  "checks": [
+   "800"
+  ]
+ },
+ {
+  "id": "A805",
+  "deck": "A",
+  "year": 825,
+  "region": "Asia",
+  "name": "Borobudur",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "On Java, builders stacked terraces of carved stories into the largest Buddhist temple in the world.",
+  "src": "Borobudur",
+  "checks": [
+   "825"
+  ]
+ },
+ {
+  "id": "A806",
+  "deck": "A",
+  "year": 759,
+  "region": "Asia",
+  "name": "The Man'yōshū",
+  "tags": "book",
+  "value": 5,
+  "blurb": "The oldest collection of Japanese poetry gathered more than 4,500 poems.",
+  "src": "Man'yōshū",
+  "checks": [
+   "759"
+  ]
+ },
+ {
+  "id": "A807",
+  "deck": "A",
+  "year": 785,
+  "region": "Europe",
+  "name": "The Great Mosque of Córdoba",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Its forest of red-and-white striped arches was begun in Córdoba in 785.",
+  "src": "Mosque–Cathedral of Córdoba",
+  "checks": [
+   "785"
+  ]
+ },
+ {
+  "id": "A808",
+  "deck": "A",
+  "year": 670,
+  "region": "Africa",
+  "name": "The Great Mosque of Kairouan",
+  "tags": "building",
+  "value": 5,
+  "blurb": "One of the oldest mosques in North Africa, in what is now Tunisia.",
+  "src": "Great Mosque of Kairouan",
+  "checks": [
+   "670"
+  ]
+ },
+ {
+  "id": "A809",
+  "deck": "A",
+  "year": 796,
+  "region": "Europe",
+  "name": "Charlemagne's chapel at Aachen",
+  "tags": "building",
+  "value": 3,
+  "blurb": "Charlemagne's octagonal palace chapel became the heart of Aachen Cathedral.",
+  "src": "Aachen Cathedral",
+  "checks": [
+   "796"
+  ]
+ },
+ {
+  "id": "A810",
+  "deck": "A",
+  "year": 732,
+  "region": "Latin America",
+  "name": "Tikal's Temple of the Great Jaguar",
+  "tags": "building",
+  "value": 5,
+  "blurb": "A steep Maya pyramid raised over the tomb of Tikal's king Jasaw Chan K'awiil.",
+  "src": "Tikal Temple I",
+  "checks": [
+   "732"
+  ]
+ },
+ {
+  "id": "A811",
+  "deck": "A",
+  "year": 607,
+  "region": "Asia",
+  "name": "Hōryū-ji temple",
+  "tags": "building record",
+  "value": 5,
+  "blurb": "This Buddhist temple near Nara holds some of the oldest wooden buildings in the world.",
+  "src": "Hōryū-ji",
+  "checks": [
+   "607"
+  ]
+ },
+ {
+  "id": "A812",
+  "deck": "A",
+  "year": 900,
+  "region": "Africa",
+  "name": "The Igbo-Ukwu bronzes",
+  "tags": "",
+  "value": 5,
+  "blurb": "In what is now Nigeria, artists cast bronzes of astonishing detail more than a thousand years ago.",
+  "src": "Igbo-Ukwu",
+  "checks": [
+   "bronze"
+  ]
+ },
+ {
+  "id": "A813",
+  "deck": "A",
+  "year": 803,
+  "region": "Asia",
+  "name": "The Leshan Giant Buddha",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "Carved into a cliff where three rivers meet, it took about 90 years and is the tallest stone Buddha in the world.",
+  "src": "Leshan Giant Buddha",
+  "checks": [
+   "713",
+   "803"
+  ]
+ },
+ {
+  "id": "A814",
+  "deck": "A",
+  "year": 790,
+  "region": "Latin America",
+  "name": "The Bonampak murals",
+  "tags": "",
+  "value": 3,
+  "blurb": "Bright Maya murals show court life, music and ceremonies in rich detail.",
+  "src": "Bonampak",
+  "checks": [
+   "790"
+  ]
+ },
+ {
+  "id": "A815",
+  "deck": "A",
+  "year": 848,
+  "region": "Middle East",
+  "name": "Samarra's spiral minaret",
+  "tags": "building",
+  "value": 3,
+  "blurb": "The Great Mosque of Samarra's minaret winds upward in a great spiral ramp.",
+  "src": "Great Mosque of Samarra",
+  "checks": [
+   "848"
+  ]
+ },
+ {
+  "id": "A816",
+  "deck": "A",
+  "year": 850,
+  "region": "North America",
+  "name": "Pueblo Bonito at Chaco Canyon",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Ancestral Puebloans began building this great house of hundreds of rooms in what is now New Mexico.",
+  "src": "Pueblo Bonito",
+  "checks": [
+   "828"
+  ]
+ },
+ {
+  "id": "A817",
+  "deck": "A",
+  "year": 756,
+  "region": "Asia",
+  "name": "The Kailasa temple at Ellora",
+  "tags": "building",
+  "value": 5,
+  "blurb": "A whole temple carved downward from a single cliff of rock in western India.",
+  "src": "Kailasa temple, Ellora",
+  "checks": [
+   "krishna i"
+  ]
+ },
+ {
+  "id": "A818",
+  "deck": "A",
+  "year": 975,
+  "region": "Europe",
+  "name": "Beowulf is written down",
+  "tags": "book",
+  "value": 5,
+  "blurb": "The Old English poem of the hero Beowulf survives in a single manuscript copied around the year 1000.",
+  "src": "Beowulf",
+  "checks": [
+   "old english"
+  ]
+ },
+ {
+  "id": "E801",
+  "deck": "E",
+  "year": 629,
+  "region": "Asia",
+  "name": "Xuanzang's journey to India",
+  "tags": "voyage",
+  "value": 8,
+  "blurb": "The monk Xuanzang travelled from China to India to gather Buddhist texts, returning about 16 years later.",
+  "src": "Xuanzang",
+  "checks": [
+   "629"
+  ]
+ },
+ {
+  "id": "E802",
+  "deck": "E",
+  "year": 874,
+  "region": "Europe",
+  "name": "The settlement of Iceland",
+  "tags": "voyage first",
+  "value": 5,
+  "blurb": "Norse settlers made new homes in Iceland; tradition names Ingólfr Arnarson as the first.",
+  "src": "Settlement of Iceland",
+  "checks": [
+   "874"
+  ]
+ },
+ {
+  "id": "E803",
+  "deck": "E",
+  "year": 985,
+  "region": "North America",
+  "name": "Erik the Red settles Greenland",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "Erik the Red led settlers to Greenland, giving the island its welcoming name.",
+  "src": "Erik the Red",
+  "checks": [
+   "985",
+   "greenland"
+  ]
+ },
+ {
+  "id": "E804",
+  "deck": "E",
+  "year": 986,
+  "region": "North America",
+  "name": "Bjarni sights a new land",
+  "tags": "voyage first",
+  "value": 3,
+  "blurb": "Blown off course on the way to Greenland, Bjarni Herjólfsson became the first European known to sight North America.",
+  "src": "Bjarni Herjólfsson",
+  "checks": [
+   "986"
+  ]
+ },
+ {
+  "id": "E805",
+  "deck": "E",
+  "year": 605,
+  "region": "Asia",
+  "name": "The Grand Canal links north and south",
+  "tags": "trade record",
+  "value": 5,
+  "blurb": "Sui emperors joined older waterways into the Grand Canal, the longest canal in the world.",
+  "src": "Grand Canal (China)",
+  "checks": [
+   "605",
+   "sui"
+  ]
+ },
+ {
+  "id": "E806",
+  "deck": "E",
+  "year": 870,
+  "region": "Europe",
+  "name": "The Radhanite merchants",
+  "tags": "trade",
+  "value": 3,
+  "blurb": "Jewish merchants called the Radhanites traded along routes linking Europe, the Middle East, India and China.",
+  "src": "Radhanite",
+  "checks": [
+   "ibn khordadbeh"
+  ]
+ },
+ {
+  "id": "E807",
+  "deck": "E",
+  "year": 921,
+  "region": "Europe",
+  "name": "Ibn Fadlan travels to the Volga",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "An Abbasid envoy travelled to the Volga and wrote lively notes about the Rus traders he met.",
+  "src": "Ahmad ibn Fadlan",
+  "checks": [
+   "921"
+  ]
+ },
+ {
+  "id": "E808",
+  "deck": "E",
+  "year": 838,
+  "region": "Asia",
+  "name": "Ennin's travel diary",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "The Japanese monk Ennin kept a detailed diary of nine years travelling in Tang China.",
+  "src": "Ennin",
+  "checks": [
+   "838"
+  ]
+ },
+ {
+  "id": "E809",
+  "deck": "E",
+  "year": 851,
+  "region": "Asia",
+  "name": "Sulaiman the merchant sails to China",
+  "tags": "voyage trade",
+  "value": 3,
+  "blurb": "An account of a merchant named Sulaiman describes the sea route from the Persian Gulf to the ports of China.",
+  "src": "Sulaiman al-Tajir",
+  "checks": [
+   "851"
+  ]
+ },
+ {
+  "id": "E810",
+  "deck": "E",
+  "year": 830,
+  "region": "Asia",
+  "name": "The Belitung shipwreck",
+  "tags": "trade",
+  "value": 5,
+  "blurb": "An Arab-style ship sank off Indonesia carrying tens of thousands of Tang ceramics; divers found it in 1998.",
+  "src": "Belitung shipwreck",
+  "checks": [
+   "830",
+   "1998"
+  ]
+ },
+ {
+  "id": "E811",
+  "deck": "E",
+  "year": 742,
+  "region": "Asia",
+  "name": "Chang'an, city of the Silk Road",
+  "tags": "trade record",
+  "value": 5,
+  "blurb": "The Tang capital at the eastern end of the Silk Road was one of the largest cities in the world.",
+  "src": "Chang'an",
+  "checks": [
+   "742"
+  ]
+ },
+ {
+  "id": "I801",
+  "deck": "I",
+  "year": 610,
+  "region": "Middle East",
+  "name": "The beginnings of Islam",
+  "tags": "",
+  "value": 8,
+  "blurb": "Muslims believe the Prophet Muhammad received his first revelation in a cave near Mecca in 610.",
+  "src": "Muhammad",
+  "checks": [
+   "610"
+  ]
+ },
+ {
+  "id": "I802",
+  "deck": "I",
+  "year": 622,
+  "region": "Middle East",
+  "name": "The Hijra starts a calendar",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Muhammad's move from Mecca to Medina in 622 marks year one of the Islamic calendar.",
+  "src": "Hijrah",
+  "checks": [
+   "622"
+  ]
+ },
+ {
+  "id": "I803",
+  "deck": "I",
+  "year": 552,
+  "region": "Asia",
+  "name": "Buddhism arrives in Japan",
+  "tags": "",
+  "value": 5,
+  "blurb": "Envoys from the Korean kingdom of Baekje brought Buddhist images and texts to Japan's court.",
+  "src": "Buddhism in Japan",
+  "checks": [
+   "552",
+   "baekje"
+  ]
+ },
+ {
+  "id": "I804",
+  "deck": "I",
+  "year": 529,
+  "region": "Europe",
+  "name": "Benedict founds Monte Cassino",
+  "tags": "",
+  "value": 5,
+  "blurb": "Benedict founded a monastery whose Rule of prayer and work spread across Europe.",
+  "src": "Monte Cassino",
+  "checks": [
+   "529"
+  ]
+ },
+ {
+  "id": "I805",
+  "deck": "I",
+  "year": 563,
+  "region": "Europe",
+  "name": "Columba sails to Iona",
+  "tags": "",
+  "value": 3,
+  "blurb": "The Irish monk Columba founded a monastery on the island of Iona, a lamp of learning for Scotland.",
+  "src": "Columba",
+  "checks": [
+   "563"
+  ]
+ },
+ {
+  "id": "I806",
+  "deck": "I",
+  "year": 597,
+  "region": "Europe",
+  "name": "Augustine arrives in Kent",
+  "tags": "",
+  "value": 3,
+  "blurb": "Pope Gregory sent Augustine to England, where he founded the church at Canterbury.",
+  "src": "Gregorian mission",
+  "checks": [
+   "597"
+  ]
+ },
+ {
+  "id": "I807",
+  "deck": "I",
+  "year": 859,
+  "region": "Africa",
+  "name": "Fatima al-Fihri founds al-Qarawiyyin",
+  "tags": "women first record",
+  "value": 8,
+  "blurb": "Founded by Fatima al-Fihri in Fez, it is often called the oldest continuously operating university.",
+  "src": "University of al-Qarawiyyin",
+  "checks": [
+   "859"
+  ]
+ },
+ {
+  "id": "I808",
+  "deck": "I",
+  "year": 970,
+  "region": "Africa",
+  "name": "Al-Azhar opens in Cairo",
+  "tags": "",
+  "value": 5,
+  "blurb": "Founded as a mosque school under the Fatimids, al-Azhar became one of the world's great centers of learning.",
+  "src": "Al-Azhar University",
+  "checks": [
+   "970"
+  ]
+ },
+ {
+  "id": "I809",
+  "deck": "I",
+  "year": 863,
+  "region": "Europe",
+  "name": "Cyril and Methodius make an alphabet",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Two brothers on a mission to Moravia devised the Glagolitic alphabet for Slavic languages.",
+  "src": "Saints Cyril and Methodius",
+  "checks": [
+   "863",
+   "glagolitic"
+  ]
+ },
+ {
+  "id": "I810",
+  "deck": "I",
+  "year": 830,
+  "region": "Middle East",
+  "name": "Baghdad's House of Wisdom",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Scholars in Baghdad translated and studied books from Greek, Persian and Indian traditions.",
+  "src": "House of Wisdom",
+  "checks": [
+   "baghdad"
+  ]
+ },
+ {
+  "id": "I811",
+  "deck": "I",
+  "year": 712,
+  "region": "Asia",
+  "name": "The Kojiki",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Japan's oldest surviving chronicle gathers myths, legends and songs of the islands.",
+  "src": "Kojiki",
+  "checks": [
+   "712"
+  ]
+ },
+ {
+  "id": "I812",
+  "deck": "I",
+  "year": 779,
+  "region": "Asia",
+  "name": "Samye, Tibet's first monastery",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Samye was built as the first Buddhist monastery in Tibet.",
+  "src": "Samye",
+  "checks": [
+   "779"
+  ]
+ }
+]

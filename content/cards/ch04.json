@@ -1,0 +1,992 @@
+[
+ {
+  "id": "L401",
+  "deck": "L",
+  "year": 1776,
+  "region": "North America",
+  "name": "The Declaration of Independence",
+  "tags": "independence rights revolution",
+  "value": 8,
+  "blurb": "The Continental Congress adopted it in Philadelphia on July 4.",
+  "src": "United States Declaration of Independence",
+  "checks": [
+   "July 4, 1776"
+  ]
+ },
+ {
+  "id": "L402",
+  "deck": "L",
+  "year": 1787,
+  "region": "North America",
+  "name": "The U.S. Constitution is signed",
+  "tags": "law",
+  "value": 5,
+  "blurb": "Delegates in Philadelphia signed it on September 17 after a long summer of debate.",
+  "src": "Constitution of the United States",
+  "checks": [
+   "September 17, 1787"
+  ]
+ },
+ {
+  "id": "L403",
+  "deck": "L",
+  "year": 1789,
+  "region": "North America",
+  "name": "Washington becomes the first president",
+  "tags": "president first",
+  "value": 5,
+  "blurb": "George Washington took the oath of office in New York City on April 30.",
+  "src": "First inauguration of George Washington",
+  "checks": [
+   "April 30, 1789"
+  ]
+ },
+ {
+  "id": "L404",
+  "deck": "L",
+  "year": 1789,
+  "region": "Europe",
+  "name": "The storming of the Bastille",
+  "tags": "revolution",
+  "value": 8,
+  "blurb": "Parisians stormed the royal fortress-prison on July 14, a symbol of the French Revolution.",
+  "src": "Storming of the Bastille",
+  "checks": [
+   "14 July 1789"
+  ]
+ },
+ {
+  "id": "L405",
+  "deck": "L",
+  "year": 1789,
+  "region": "Europe",
+  "name": "The Declaration of the Rights of Man",
+  "tags": "rights",
+  "value": 5,
+  "blurb": "France's National Assembly set out the rights of all citizens on August 26.",
+  "src": "Declaration of the Rights of Man and of the Citizen",
+  "checks": [
+   "26 August 1789"
+  ]
+ },
+ {
+  "id": "L406",
+  "deck": "L",
+  "year": 1791,
+  "region": "Europe",
+  "name": "Olympe de Gouges's Declaration of the Rights of Woman",
+  "tags": "women rights",
+  "value": 3,
+  "blurb": "Her declaration answered the revolution's rights of man with the rights of women.",
+  "src": "Declaration of the Rights of Woman and of the Female Citizen",
+  "checks": [
+   "Gouges"
+  ]
+ },
+ {
+  "id": "L407",
+  "deck": "L",
+  "year": 1804,
+  "region": "Latin America",
+  "name": "Haiti declares independence",
+  "tags": "independence revolution first",
+  "value": 8,
+  "blurb": "After a revolt of enslaved people, Haiti became independent on January 1, the first nation founded by formerly enslaved people.",
+  "src": "Haitian Declaration of Independence",
+  "checks": [
+   "1 January 1804"
+  ]
+ },
+ {
+  "id": "L408",
+  "deck": "L",
+  "year": 1804,
+  "region": "Europe",
+  "name": "Napoleon is crowned emperor",
+  "tags": "",
+  "value": 5,
+  "blurb": "At Notre-Dame in Paris on December 2, Napoleon placed the crown on his own head.",
+  "src": "Coronation of Napoleon",
+  "checks": [
+   "2 December 1804"
+  ]
+ },
+ {
+  "id": "L409",
+  "deck": "L",
+  "year": 1810,
+  "region": "Latin America",
+  "name": "The Cry of Dolores",
+  "tags": "independence speech",
+  "value": 5,
+  "blurb": "Father Miguel Hidalgo's call on September 16 began Mexico's fight for independence.",
+  "src": "Cry of Dolores",
+  "checks": [
+   "16 September 1810"
+  ]
+ },
+ {
+  "id": "L410",
+  "deck": "L",
+  "year": 1810,
+  "region": "Latin America",
+  "name": "Argentina's May Revolution",
+  "tags": "revolution independence",
+  "value": 3,
+  "blurb": "Buenos Aires formed its own government in May, a first step toward independence.",
+  "src": "May Revolution",
+  "checks": [
+   "1810"
+  ]
+ },
+ {
+  "id": "L411",
+  "deck": "L",
+  "year": 1762,
+  "region": "Europe",
+  "name": "Catherine the Great takes the throne",
+  "tags": "women",
+  "value": 5,
+  "blurb": "Catherine II became empress of Russia and ruled for 34 years.",
+  "src": "Catherine the Great",
+  "checks": [
+   "1762",
+   "1796"
+  ]
+ },
+ {
+  "id": "L412",
+  "deck": "L",
+  "year": 1782,
+  "region": "Asia",
+  "name": "Bangkok becomes the capital of Siam",
+  "tags": "",
+  "value": 3,
+  "blurb": "King Rama I founded the Chakri dynasty and moved the capital across the river to Bangkok.",
+  "src": "Rama I",
+  "checks": [
+   "1782",
+   "Chakri"
+  ]
+ },
+ {
+  "id": "L413",
+  "deck": "L",
+  "year": 1810,
+  "region": "Oceania",
+  "name": "Kamehameha unites Hawaii",
+  "tags": "",
+  "value": 5,
+  "blurb": "Kamehameha I brought all the Hawaiian Islands under one kingdom.",
+  "src": "Kamehameha I",
+  "checks": [
+   "1810"
+  ]
+ },
+ {
+  "id": "L414",
+  "deck": "L",
+  "year": 1804,
+  "region": "Africa",
+  "name": "The Sokoto Caliphate is founded",
+  "tags": "",
+  "value": 3,
+  "blurb": "The scholar Usman dan Fodio founded one of the largest states in Africa, in what is now northern Nigeria.",
+  "src": "Sokoto Caliphate",
+  "checks": [
+   "1804",
+   "Usman dan Fodio"
+  ]
+ },
+ {
+  "id": "W401",
+  "deck": "W",
+  "year": 1756,
+  "region": "Global",
+  "name": "The Seven Years' War begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "Fought across Europe, the Americas, Africa and Asia, it was one of the first truly global wars.",
+  "src": "Seven Years' War",
+  "checks": [
+   "1756"
+  ]
+ },
+ {
+  "id": "W402",
+  "deck": "W",
+  "year": 1763,
+  "region": "Global",
+  "name": "The Treaty of Paris (1763)",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "It ended the Seven Years' War and redrew maps from Canada to India.",
+  "src": "Treaty of Paris (1763)",
+  "checks": [
+   "10 February 1763"
+  ]
+ },
+ {
+  "id": "W403",
+  "deck": "W",
+  "year": 1775,
+  "region": "North America",
+  "name": "Lexington and Concord",
+  "tags": "",
+  "value": 5,
+  "blurb": "The first battles of the American Revolutionary War were fought in Massachusetts on April 19.",
+  "src": "Battles of Lexington and Concord",
+  "checks": [
+   "April 19, 1775"
+  ]
+ },
+ {
+  "id": "W404",
+  "deck": "W",
+  "year": 1781,
+  "region": "North America",
+  "name": "Surrender at Yorktown",
+  "tags": "peace",
+  "value": 5,
+  "blurb": "Cornwallis's army surrendered to American and French forces in Virginia on October 19.",
+  "src": "Siege of Yorktown",
+  "checks": [
+   "October 19, 1781"
+  ]
+ },
+ {
+  "id": "W405",
+  "deck": "W",
+  "year": 1783,
+  "region": "Global",
+  "name": "The Treaty of Paris (1783)",
+  "tags": "treaty peace independence",
+  "value": 5,
+  "blurb": "Britain recognized the independence of the United States.",
+  "src": "Treaty of Paris (1783)",
+  "checks": [
+   "3 September 1783"
+  ]
+ },
+ {
+  "id": "W406",
+  "deck": "W",
+  "year": 1798,
+  "region": "Africa",
+  "name": "The Battle of the Pyramids",
+  "tags": "",
+  "value": 3,
+  "blurb": "Napoleon's army defeated Egypt's Mamluk cavalry near Cairo on July 21.",
+  "src": "Battle of the Pyramids",
+  "checks": [
+   "21 July 1798"
+  ]
+ },
+ {
+  "id": "W407",
+  "deck": "W",
+  "year": 1805,
+  "region": "Europe",
+  "name": "The Battle of Trafalgar",
+  "tags": "",
+  "value": 8,
+  "blurb": "Nelson's fleet defeated France and Spain off the coast of Spain on October 21, though Nelson was killed.",
+  "src": "Battle of Trafalgar",
+  "checks": [
+   "21 October 1805"
+  ]
+ },
+ {
+  "id": "W408",
+  "deck": "W",
+  "year": 1805,
+  "region": "Europe",
+  "name": "The Battle of Austerlitz",
+  "tags": "",
+  "value": 5,
+  "blurb": "Napoleon won his most famous victory, over Austria and Russia, on December 2.",
+  "src": "Battle of Austerlitz",
+  "checks": [
+   "2 December 1805"
+  ]
+ },
+ {
+  "id": "W409",
+  "deck": "W",
+  "year": 1812,
+  "region": "Europe",
+  "name": "Napoleon's retreat from Moscow",
+  "tags": "",
+  "value": 5,
+  "blurb": "Battles, hunger, disease and finally winter destroyed most of the huge army Napoleon led into Russia.",
+  "src": "French invasion of Russia",
+  "checks": [
+   "1812"
+  ]
+ },
+ {
+  "id": "W410",
+  "deck": "W",
+  "year": 1814,
+  "region": "North America",
+  "name": "The Treaty of Ghent",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "Signed on Christmas Eve, it ended the War of 1812 between Britain and the United States.",
+  "src": "Treaty of Ghent",
+  "checks": [
+   "December 24, 1814"
+  ]
+ },
+ {
+  "id": "W411",
+  "deck": "W",
+  "year": 1757,
+  "region": "Asia",
+  "name": "The Battle of Plassey",
+  "tags": "",
+  "value": 3,
+  "blurb": "A British East India Company victory in Bengal on June 23 began Britain's rule in India.",
+  "src": "Battle of Plassey",
+  "checks": [
+   "23 June 1757"
+  ]
+ },
+ {
+  "id": "W412",
+  "deck": "W",
+  "year": 1791,
+  "region": "Latin America",
+  "name": "The Haitian Revolution begins",
+  "tags": "revolution",
+  "value": 5,
+  "blurb": "Enslaved people in Saint-Domingue rose up in August, beginning a revolution that lasted until 1804.",
+  "src": "Haitian Revolution",
+  "checks": [
+   "1791"
+  ]
+ },
+ {
+  "id": "S401",
+  "deck": "S",
+  "year": 1752,
+  "region": "North America",
+  "name": "Franklin's kite experiment",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Benjamin Franklin is said to have flown a kite in a storm to show that lightning is electricity.",
+  "src": "Kite experiment",
+  "checks": [
+   "1752"
+  ]
+ },
+ {
+  "id": "S402",
+  "deck": "S",
+  "year": 1769,
+  "region": "Europe",
+  "name": "Watt's steam engine",
+  "tags": "invention",
+  "value": 8,
+  "blurb": "James Watt patented a far more efficient steam engine, powering the Industrial Revolution.",
+  "src": "Watt steam engine",
+  "checks": [
+   "1769"
+  ]
+ },
+ {
+  "id": "S403",
+  "deck": "S",
+  "year": 1774,
+  "region": "Europe",
+  "name": "Oxygen is discovered",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Joseph Priestley isolated the gas, which Antoine Lavoisier later named oxygen.",
+  "src": "Oxygen",
+  "checks": [
+   "1774",
+   "Priestley"
+  ]
+ },
+ {
+  "id": "S404",
+  "deck": "S",
+  "year": 1781,
+  "region": "Space",
+  "name": "Uranus is discovered",
+  "tags": "space discovery first",
+  "value": 5,
+  "blurb": "William Herschel spotted the first planet found with a telescope, from his garden in Bath.",
+  "src": "Uranus",
+  "checks": [
+   "1781",
+   "Herschel"
+  ]
+ },
+ {
+  "id": "S405",
+  "deck": "S",
+  "year": 1783,
+  "region": "Europe",
+  "name": "The first crewed balloon flight",
+  "tags": "flight first",
+  "value": 8,
+  "blurb": "Two passengers rose over Paris in a Montgolfier hot-air balloon on November 21.",
+  "src": "Montgolfier brothers",
+  "checks": [
+   "21 November 1783"
+  ]
+ },
+ {
+  "id": "S406",
+  "deck": "S",
+  "year": 1796,
+  "region": "Europe",
+  "name": "Jenner's smallpox vaccine",
+  "tags": "medicine first",
+  "value": 8,
+  "blurb": "Edward Jenner used cowpox to protect a boy named James Phipps from smallpox.",
+  "src": "Edward Jenner",
+  "checks": [
+   "1796",
+   "Phipps"
+  ]
+ },
+ {
+  "id": "S407",
+  "deck": "S",
+  "year": 1793,
+  "region": "North America",
+  "name": "The cotton gin",
+  "tags": "invention",
+  "value": 3,
+  "blurb": "Eli Whitney's machine pulled seeds from cotton far faster than by hand.",
+  "src": "Cotton gin",
+  "checks": [
+   "1793"
+  ]
+ },
+ {
+  "id": "S408",
+  "deck": "S",
+  "year": 1800,
+  "region": "Europe",
+  "name": "Volta's battery",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "Alessandro Volta stacked metal discs to make the first electric battery.",
+  "src": "Voltaic pile",
+  "checks": [
+   "1800"
+  ]
+ },
+ {
+  "id": "S409",
+  "deck": "S",
+  "year": 1804,
+  "region": "Europe",
+  "name": "The first steam locomotive",
+  "tags": "railway invention first",
+  "value": 5,
+  "blurb": "Richard Trevithick's engine hauled iron and passengers along a Welsh tramway.",
+  "src": "Richard Trevithick",
+  "checks": [
+   "1804"
+  ]
+ },
+ {
+  "id": "S410",
+  "deck": "S",
+  "year": 1753,
+  "region": "Europe",
+  "name": "Linnaeus names the plants",
+  "tags": "discovery",
+  "value": 3,
+  "blurb": "Carl Linnaeus's book gave plants the two-part Latin names scientists still use.",
+  "src": "Species Plantarum",
+  "checks": [
+   "1753"
+  ]
+ },
+ {
+  "id": "S411",
+  "deck": "S",
+  "year": 1761,
+  "region": "Global",
+  "name": "The transit of Venus",
+  "tags": "space",
+  "value": 3,
+  "blurb": "Astronomers around the world timed Venus crossing the Sun to measure the solar system.",
+  "src": "Transit of Venus",
+  "checks": [
+   "1761"
+  ]
+ },
+ {
+  "id": "S412",
+  "deck": "S",
+  "year": 1804,
+  "region": "Asia",
+  "name": "General anesthesia in Japan",
+  "tags": "medicine first",
+  "value": 3,
+  "blurb": "Surgeon Hanaoka Seishū operated using a herbal anesthetic he had developed.",
+  "src": "Hanaoka Seishū",
+  "checks": [
+   "1804"
+  ]
+ },
+ {
+  "id": "P401",
+  "deck": "P",
+  "year": 1780,
+  "region": "Europe",
+  "name": "The first Derby",
+  "tags": "racing first",
+  "value": 3,
+  "blurb": "The Derby horse race was first run at Epsom, near London.",
+  "src": "Epsom Derby",
+  "checks": [
+   "1780"
+  ]
+ },
+ {
+  "id": "P402",
+  "deck": "P",
+  "year": 1768,
+  "region": "Europe",
+  "name": "Astley's circus",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Philip Astley's trick-riding shows in London grew into what we now call the circus.",
+  "src": "Philip Astley",
+  "checks": [
+   "1768"
+  ]
+ },
+ {
+  "id": "P403",
+  "deck": "P",
+  "year": 1787,
+  "region": "Europe",
+  "name": "Marylebone Cricket Club is founded",
+  "tags": "cricket first",
+  "value": 3,
+  "blurb": "The club at Lord's in London became the keeper of cricket's laws.",
+  "src": "Marylebone Cricket Club",
+  "checks": [
+   "1787"
+  ]
+ },
+ {
+  "id": "P404",
+  "deck": "P",
+  "year": 1797,
+  "region": "Europe",
+  "name": "The first parachute jump",
+  "tags": "first record",
+  "value": 5,
+  "blurb": "André-Jacques Garnerin jumped from a balloon over Paris with a silk parachute.",
+  "src": "André-Jacques Garnerin",
+  "checks": [
+   "1797"
+  ]
+ },
+ {
+  "id": "P405",
+  "deck": "P",
+  "year": 1789,
+  "region": "Asia",
+  "name": "The first licensed yokozuna",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Sumo wrestlers Tanikaze and Onogawa were among the first granted the title of yokozuna, the highest rank.",
+  "src": "Yokozuna",
+  "checks": [
+   "1789",
+   "Tanikaze"
+  ]
+ },
+ {
+  "id": "P406",
+  "deck": "P",
+  "year": 1791,
+  "region": "North America",
+  "name": "The first mention of baseball",
+  "tags": "baseball first",
+  "value": 3,
+  "blurb": "A Pittsfield, Massachusetts, bylaw banned playing \"baseball\" near the new meeting house.",
+  "src": "Pittsfield, Massachusetts",
+  "checks": [
+   "1791",
+   "baseball"
+  ]
+ },
+ {
+  "id": "P407",
+  "deck": "P",
+  "year": 1810,
+  "region": "Europe",
+  "name": "The first Oktoberfest",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Munich celebrated a royal wedding with horse races on October 12.",
+  "src": "Oktoberfest",
+  "checks": [
+   "1810"
+  ]
+ },
+ {
+  "id": "P408",
+  "deck": "P",
+  "year": 1810,
+  "region": "Europe",
+  "name": "Tom Molineaux's title fight",
+  "tags": "boxing",
+  "value": 3,
+  "blurb": "The American boxer, born into slavery, fought England's champion Tom Cribb in a famous bout.",
+  "src": "Tom Molineaux",
+  "checks": [
+   "1810",
+   "Cribb"
+  ]
+ },
+ {
+  "id": "P409",
+  "deck": "P",
+  "year": 1769,
+  "region": "Oceania",
+  "name": "Surfing is described",
+  "tags": "first",
+  "value": 3,
+  "blurb": "On James Cook's first voyage, Joseph Banks described islanders riding waves on boards in Tahiti.",
+  "src": "History of surfing",
+  "checks": [
+   "1769"
+  ]
+ },
+ {
+  "id": "A401",
+  "deck": "A",
+  "year": 1759,
+  "region": "Europe",
+  "name": "Candide is published",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Voltaire's comic novel mocked the idea that this is the best of all possible worlds.",
+  "src": "Candide",
+  "checks": [
+   "1759"
+  ]
+ },
+ {
+  "id": "A402",
+  "deck": "A",
+  "year": 1762,
+  "region": "Europe",
+  "name": "Young Mozart plays for the empress",
+  "tags": "music",
+  "value": 5,
+  "blurb": "Six-year-old Wolfgang Amadeus Mozart played at the imperial court in Vienna.",
+  "src": "Wolfgang Amadeus Mozart",
+  "checks": [
+   "1762"
+  ]
+ },
+ {
+  "id": "A403",
+  "deck": "A",
+  "year": 1786,
+  "region": "Europe",
+  "name": "The Marriage of Figaro premieres",
+  "tags": "music",
+  "value": 5,
+  "blurb": "Mozart's comic opera opened in Vienna on May 1.",
+  "src": "The Marriage of Figaro",
+  "checks": [
+   "1 May 1786"
+  ]
+ },
+ {
+  "id": "A404",
+  "deck": "A",
+  "year": 1791,
+  "region": "Asia",
+  "name": "Dream of the Red Chamber is printed",
+  "tags": "book",
+  "value": 5,
+  "blurb": "One of China's great classic novels appeared in its first printed edition.",
+  "src": "Dream of the Red Chamber",
+  "checks": [
+   "1791"
+  ]
+ },
+ {
+  "id": "A405",
+  "deck": "A",
+  "year": 1800,
+  "region": "North America",
+  "name": "The Library of Congress is founded",
+  "tags": "book first",
+  "value": 3,
+  "blurb": "It began with 740 books in the U.S. Capitol.",
+  "src": "Library of Congress",
+  "checks": [
+   "1800",
+   "740"
+  ]
+ },
+ {
+  "id": "A406",
+  "deck": "A",
+  "year": 1808,
+  "region": "Europe",
+  "name": "Beethoven's Fifth premieres",
+  "tags": "music",
+  "value": 8,
+  "blurb": "Its famous four-note opening was first heard in Vienna on December 22.",
+  "src": "Symphony No. 5 (Beethoven)",
+  "checks": [
+   "22 December 1808"
+  ]
+ },
+ {
+  "id": "A407",
+  "deck": "A",
+  "year": 1813,
+  "region": "Europe",
+  "name": "Pride and Prejudice is published",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Jane Austen's novel of the Bennet sisters appeared on January 28.",
+  "src": "Pride and Prejudice",
+  "checks": [
+   "28 January 1813"
+  ]
+ },
+ {
+  "id": "A408",
+  "deck": "A",
+  "year": 1812,
+  "region": "Europe",
+  "name": "Grimms' Fairy Tales",
+  "tags": "book",
+  "value": 5,
+  "blurb": "The Brothers Grimm published their first collection of folk tales.",
+  "src": "Grimms' Fairy Tales",
+  "checks": [
+   "1812"
+  ]
+ },
+ {
+  "id": "A409",
+  "deck": "A",
+  "year": 1793,
+  "region": "Europe",
+  "name": "The Louvre opens as a museum",
+  "tags": "building first",
+  "value": 5,
+  "blurb": "The former royal palace in Paris opened to the public as an art museum.",
+  "src": "Louvre",
+  "checks": [
+   "1793"
+  ]
+ },
+ {
+  "id": "A410",
+  "deck": "A",
+  "year": 1800,
+  "region": "North America",
+  "name": "The White House is first lived in",
+  "tags": "building",
+  "value": 3,
+  "blurb": "President John Adams moved into the new house in Washington on November 1.",
+  "src": "White House",
+  "checks": [
+   "1800"
+  ]
+ },
+ {
+  "id": "A411",
+  "deck": "A",
+  "year": 1814,
+  "region": "Asia",
+  "name": "The Hokusai Manga",
+  "tags": "painting",
+  "value": 3,
+  "blurb": "Hokusai published the first volume of his famous sketchbooks.",
+  "src": "Hokusai Manga",
+  "checks": [
+   "1814"
+  ]
+ },
+ {
+  "id": "E401",
+  "deck": "E",
+  "year": 1768,
+  "region": "Oceania",
+  "name": "Cook's first voyage",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "James Cook sailed to Tahiti to watch the transit of Venus, then charted New Zealand.",
+  "src": "First voyage of James Cook",
+  "checks": [
+   "1768"
+  ]
+ },
+ {
+  "id": "E402",
+  "deck": "E",
+  "year": 1770,
+  "region": "Oceania",
+  "name": "Cook reaches eastern Australia",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "HMS Endeavour anchored at Botany Bay in April.",
+  "src": "Botany Bay",
+  "checks": [
+   "1770"
+  ]
+ },
+ {
+  "id": "E403",
+  "deck": "E",
+  "year": 1773,
+  "region": "Polar",
+  "name": "Crossing the Antarctic Circle",
+  "tags": "voyage first",
+  "value": 3,
+  "blurb": "James Cook's ship Resolution became the first known to cross the Antarctic Circle, on January 17.",
+  "src": "Second voyage of James Cook",
+  "checks": [
+   "1773"
+  ]
+ },
+ {
+  "id": "E404",
+  "deck": "E",
+  "year": 1778,
+  "region": "Oceania",
+  "name": "Cook reaches Hawaii",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "James Cook became the first known European to visit the Hawaiian Islands.",
+  "src": "Third voyage of James Cook",
+  "checks": [
+   "1778"
+  ]
+ },
+ {
+  "id": "E405",
+  "deck": "E",
+  "year": 1788,
+  "region": "Oceania",
+  "name": "The First Fleet arrives",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "Eleven ships from Britain reached Sydney Cove on January 26.",
+  "src": "First Fleet",
+  "checks": [
+   "26 January 1788"
+  ]
+ },
+ {
+  "id": "E406",
+  "deck": "E",
+  "year": 1784,
+  "region": "Asia",
+  "name": "The Empress of China sails to Canton",
+  "tags": "trade first",
+  "value": 3,
+  "blurb": "The first American ship to trade with China reached Canton.",
+  "src": "Empress of China (1783)",
+  "checks": [
+   "1784"
+  ]
+ },
+ {
+  "id": "E407",
+  "deck": "E",
+  "year": 1793,
+  "region": "North America",
+  "name": "Mackenzie crosses the continent",
+  "tags": "voyage first",
+  "value": 3,
+  "blurb": "Alexander Mackenzie reached the Pacific overland, the first known crossing of North America north of Mexico.",
+  "src": "Alexander Mackenzie (explorer)",
+  "checks": [
+   "1793"
+  ]
+ },
+ {
+  "id": "E408",
+  "deck": "E",
+  "year": 1799,
+  "region": "Latin America",
+  "name": "Humboldt explores the Americas",
+  "tags": "voyage discovery",
+  "value": 5,
+  "blurb": "Alexander von Humboldt began a five-year journey through South and Central America.",
+  "src": "Alexander von Humboldt",
+  "checks": [
+   "1799"
+  ]
+ },
+ {
+  "id": "E409",
+  "deck": "E",
+  "year": 1803,
+  "region": "North America",
+  "name": "The Louisiana Purchase",
+  "tags": "trade",
+  "value": 5,
+  "blurb": "The United States bought a vast territory from France, doubling its size.",
+  "src": "Louisiana Purchase",
+  "checks": [
+   "1803"
+  ]
+ },
+ {
+  "id": "E410",
+  "deck": "E",
+  "year": 1804,
+  "region": "North America",
+  "name": "Lewis and Clark set out",
+  "tags": "voyage",
+  "value": 8,
+  "blurb": "The Corps of Discovery set out from Camp Dubois, near St. Louis, in May to explore the American West.",
+  "src": "Lewis and Clark Expedition",
+  "checks": [
+   "1804"
+  ]
+ },
+ {
+  "id": "E411",
+  "deck": "E",
+  "year": 1796,
+  "region": "Africa",
+  "name": "Mungo Park reaches the Niger",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "The Scottish explorer reached the Niger River at Ségou.",
+  "src": "Mungo Park (explorer)",
+  "checks": [
+   "1796"
+  ]
+ },
+ {
+  "id": "E412",
+  "deck": "E",
+  "year": 1761,
+  "region": "Middle East",
+  "name": "Niebuhr's Arabian expedition",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "Carsten Niebuhr's Danish expedition explored Arabia; he was its only member to return.",
+  "src": "Carsten Niebuhr",
+  "checks": [
+   "1761"
+  ]
+ }
+]

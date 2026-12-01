@@ -1,0 +1,1234 @@
+[
+ {
+  "id": "L20",
+  "deck": "L",
+  "year": 1901,
+  "region": "Oceania",
+  "name": "Australia becomes a nation",
+  "tags": "",
+  "value": 5,
+  "blurb": "Six British colonies joined to form the Commonwealth of Australia on January 1.",
+  "src": "Federation of Australia",
+  "checks": [
+   "1 January 1901"
+  ]
+ },
+ {
+  "id": "L21",
+  "deck": "L",
+  "year": 1903,
+  "region": "Europe",
+  "name": "Women's Social and Political Union founded",
+  "tags": "women rights",
+  "value": 3,
+  "blurb": "Emmeline Pankhurst and her daughters formed it in Manchester to win women the vote.",
+  "src": "Women's Social and Political Union",
+  "checks": [
+   "1903"
+  ]
+ },
+ {
+  "id": "L22",
+  "deck": "L",
+  "year": 1910,
+  "region": "Latin America",
+  "name": "The Mexican Revolution begins",
+  "tags": "revolution",
+  "value": 5,
+  "blurb": "Francisco Madero called for an uprising against the dictator Porfirio Díaz on November 20.",
+  "src": "Mexican Revolution",
+  "checks": [
+   "20 November 1910"
+  ]
+ },
+ {
+  "id": "L23",
+  "deck": "L",
+  "year": 1911,
+  "region": "Asia",
+  "name": "China's Xinhai Revolution",
+  "tags": "revolution",
+  "value": 5,
+  "blurb": "An uprising on October 10 began the revolution that ended over 2,000 years of imperial rule.",
+  "src": "1911 Revolution",
+  "checks": [
+   "10 October 1911"
+  ]
+ },
+ {
+  "id": "L24",
+  "deck": "L",
+  "year": 1912,
+  "region": "Africa",
+  "name": "The African National Congress is founded",
+  "tags": "rights",
+  "value": 3,
+  "blurb": "Founded in Bloemfontein, it began a long campaign for the rights of Black South Africans.",
+  "src": "African National Congress",
+  "checks": [
+   "8 January 1912"
+  ]
+ },
+ {
+  "id": "L25",
+  "deck": "L",
+  "year": 1917,
+  "region": "Europe",
+  "name": "The Russian Revolution",
+  "tags": "revolution",
+  "value": 8,
+  "blurb": "Revolutions in 1917 toppled the tsar and then brought the Bolsheviks to power.",
+  "src": "Russian Revolution",
+  "checks": [
+   "1917"
+  ]
+ },
+ {
+  "id": "L26",
+  "deck": "L",
+  "year": 1918,
+  "region": "Europe",
+  "name": "British women win the vote",
+  "tags": "women rights election",
+  "value": 5,
+  "blurb": "A new law gave the vote to women over 30 who met a property test.",
+  "src": "Representation of the People Act 1918",
+  "checks": [
+   "30"
+  ]
+ },
+ {
+  "id": "L27",
+  "deck": "L",
+  "year": 1920,
+  "region": "North America",
+  "name": "The 19th Amendment",
+  "tags": "women rights election",
+  "value": 8,
+  "blurb": "American women won the right to vote when the amendment was ratified in August.",
+  "src": "Nineteenth Amendment to the United States Constitution",
+  "checks": [
+   "August 18, 1920"
+  ]
+ },
+ {
+  "id": "L28",
+  "deck": "L",
+  "year": 1922,
+  "region": "Europe",
+  "name": "The Irish Free State is born",
+  "tags": "independence",
+  "value": 5,
+  "blurb": "After years of struggle, most of Ireland became self-governing on December 6.",
+  "src": "Irish Free State",
+  "checks": [
+   "6 December 1922"
+  ]
+ },
+ {
+  "id": "L29",
+  "deck": "L",
+  "year": 1923,
+  "region": "Middle East",
+  "name": "The Republic of Turkey is proclaimed",
+  "tags": "president",
+  "value": 5,
+  "blurb": "Mustafa Kemal Atatürk became its first president on October 29.",
+  "src": "Mustafa Kemal Atatürk",
+  "checks": [
+   "29 October 1923"
+  ]
+ },
+ {
+  "id": "L30",
+  "deck": "L",
+  "year": 1929,
+  "region": "Europe",
+  "name": "Vatican City is created",
+  "tags": "treaty",
+  "value": 3,
+  "blurb": "The Lateran Treaty created the world's smallest country on February 11.",
+  "src": "Lateran Treaty",
+  "checks": [
+   "11 February 1929"
+  ]
+ },
+ {
+  "id": "L31",
+  "deck": "L",
+  "year": 1930,
+  "region": "Asia",
+  "name": "Gandhi's Salt March",
+  "tags": "rights independence",
+  "value": 8,
+  "blurb": "Gandhi walked about 240 miles to the sea to make salt in defiance of British law.",
+  "src": "Salt March",
+  "checks": [
+   "240"
+  ]
+ },
+ {
+  "id": "L32",
+  "deck": "L",
+  "year": 1930,
+  "region": "Africa",
+  "name": "Haile Selassie is crowned",
+  "tags": "",
+  "value": 3,
+  "blurb": "Ethiopia crowned its new emperor in Addis Ababa on November 2.",
+  "src": "Haile Selassie",
+  "checks": [
+   "2 November 1930"
+  ]
+ },
+ {
+  "id": "L33",
+  "deck": "L",
+  "year": 1932,
+  "region": "Middle East",
+  "name": "Saudi Arabia is founded",
+  "tags": "",
+  "value": 3,
+  "blurb": "Ibn Saud united his lands as the Kingdom of Saudi Arabia on September 23.",
+  "src": "Saudi Arabia",
+  "checks": [
+   "23 September 1932"
+  ]
+ },
+ {
+  "id": "L34",
+  "deck": "L",
+  "year": 1933,
+  "region": "North America",
+  "name": "Roosevelt's first fireside chat",
+  "tags": "president speech radio",
+  "value": 5,
+  "blurb": "Franklin Roosevelt calmed a frightened nation over the radio during a banking crisis.",
+  "src": "Fireside chats",
+  "checks": [
+   "March 12, 1933"
+  ]
+ },
+ {
+  "id": "L35",
+  "deck": "L",
+  "year": 1940,
+  "region": "Europe",
+  "name": "\"We shall fight on the beaches\"",
+  "tags": "speech",
+  "value": 5,
+  "blurb": "Winston Churchill's speech on June 4 rallied Britain after Dunkirk.",
+  "src": "We shall fight on the beaches",
+  "checks": [
+   "4 June 1940"
+  ]
+ },
+ {
+  "id": "W20",
+  "deck": "W",
+  "year": 1905,
+  "region": "Asia",
+  "name": "The Battle of Tsushima",
+  "tags": "",
+  "value": 3,
+  "blurb": "Japan's navy destroyed Russia's fleet, deciding the Russo-Japanese War.",
+  "src": "Battle of Tsushima",
+  "checks": [
+   "1905"
+  ]
+ },
+ {
+  "id": "W21",
+  "deck": "W",
+  "year": 1907,
+  "region": "Global",
+  "name": "The Second Hague Peace Conference",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "Nations from around the world met in The Hague again to write rules for war and to settle disputes peacefully.",
+  "src": "Hague Conventions of 1899 and 1907",
+  "checks": [
+   "44"
+  ]
+ },
+ {
+  "id": "W22",
+  "deck": "W",
+  "year": 1914,
+  "region": "Europe",
+  "name": "World War I begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "Austria-Hungary declared war on Serbia on July 28, and most of Europe followed.",
+  "src": "World War I",
+  "checks": [
+   "28 July 1914"
+  ]
+ },
+ {
+  "id": "W23",
+  "deck": "W",
+  "year": 1914,
+  "region": "Europe",
+  "name": "The Christmas Truce",
+  "tags": "peace",
+  "value": 5,
+  "blurb": "Soldiers on the Western Front climbed out of their trenches to swap gifts and sing carols.",
+  "src": "Christmas truce",
+  "checks": [
+   "1914"
+  ]
+ },
+ {
+  "id": "W24",
+  "deck": "W",
+  "year": 1917,
+  "region": "Middle East",
+  "name": "The capture of Aqaba",
+  "tags": "",
+  "value": 3,
+  "blurb": "Arab forces with T. E. Lawrence took the port in a surprise attack from the desert.",
+  "src": "Battle of Aqaba",
+  "checks": [
+   "6 July 1917"
+  ]
+ },
+ {
+  "id": "W25",
+  "deck": "W",
+  "year": 1918,
+  "region": "Europe",
+  "name": "The Armistice",
+  "tags": "peace",
+  "value": 8,
+  "blurb": "The armistice took effect at 11 a.m. on November 11, ending the fighting of World War I.",
+  "src": "Armistice of 11 November 1918",
+  "checks": [
+   "11"
+  ]
+ },
+ {
+  "id": "W26",
+  "deck": "W",
+  "year": 1918,
+  "region": "Africa",
+  "name": "The war's last surrender",
+  "tags": "peace",
+  "value": 3,
+  "blurb": "The last German force in Africa surrendered on November 25, two weeks after the Armistice.",
+  "src": "East African campaign (World War I)",
+  "checks": [
+   "25 November 1918"
+  ]
+ },
+ {
+  "id": "W27",
+  "deck": "W",
+  "year": 1919,
+  "region": "Europe",
+  "name": "The Treaty of Versailles",
+  "tags": "treaty peace",
+  "value": 5,
+  "blurb": "Signed on June 28, five years to the day after the shots at Sarajevo.",
+  "src": "Treaty of Versailles",
+  "checks": [
+   "28 June 1919"
+  ]
+ },
+ {
+  "id": "W28",
+  "deck": "W",
+  "year": 1920,
+  "region": "Global",
+  "name": "The League of Nations meets",
+  "tags": "peace first",
+  "value": 5,
+  "blurb": "The first world body for keeping the peace held its first assembly in Geneva.",
+  "src": "League of Nations",
+  "checks": [
+   "1920"
+  ]
+ },
+ {
+  "id": "W29",
+  "deck": "W",
+  "year": 1922,
+  "region": "Global",
+  "name": "The Washington Naval Treaty",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "The great naval powers agreed to limit the size of their battleship fleets.",
+  "src": "Washington Naval Treaty",
+  "checks": [
+   "6 February 1922"
+  ]
+ },
+ {
+  "id": "W30",
+  "deck": "W",
+  "year": 1928,
+  "region": "Global",
+  "name": "The Kellogg–Briand Pact",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "Nations signed a promise in Paris to give up war as a way of settling disputes.",
+  "src": "Kellogg–Briand Pact",
+  "checks": [
+   "27 August 1928"
+  ]
+ },
+ {
+  "id": "W31",
+  "deck": "W",
+  "year": 1935,
+  "region": "Latin America",
+  "name": "The Chaco War ends",
+  "tags": "peace",
+  "value": 3,
+  "blurb": "A ceasefire in June ended nearly three years of war between Bolivia and Paraguay.",
+  "src": "Chaco War",
+  "checks": [
+   "1935"
+  ]
+ },
+ {
+  "id": "W32",
+  "deck": "W",
+  "year": 1939,
+  "region": "Europe",
+  "name": "World War II begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "Germany invaded Poland on September 1, and Britain and France declared war two days later.",
+  "src": "Invasion of Poland",
+  "checks": [
+   "1 September 1939"
+  ]
+ },
+ {
+  "id": "W33",
+  "deck": "W",
+  "year": 1940,
+  "region": "Europe",
+  "name": "The evacuation of Dunkirk",
+  "tags": "",
+  "value": 5,
+  "blurb": "Hundreds of small civilian boats helped rescue over 330,000 soldiers from the beaches.",
+  "src": "Dunkirk evacuation",
+  "checks": [
+   "338,226"
+  ]
+ },
+ {
+  "id": "W34",
+  "deck": "W",
+  "year": 1941,
+  "region": "Global",
+  "name": "The Atlantic Charter",
+  "tags": "peace",
+  "value": 3,
+  "blurb": "Roosevelt and Churchill met at sea and set out shared goals for the world after the war.",
+  "src": "Atlantic Charter",
+  "checks": [
+   "14 August 1941"
+  ]
+ },
+ {
+  "id": "W35",
+  "deck": "W",
+  "year": 1942,
+  "region": "Africa",
+  "name": "The Battle of El Alamein",
+  "tags": "",
+  "value": 5,
+  "blurb": "A British-led victory in Egypt turned the tide of the war in North Africa.",
+  "src": "Second Battle of El Alamein",
+  "checks": [
+   "1942"
+  ]
+ },
+ {
+  "id": "W36",
+  "deck": "W",
+  "year": 1944,
+  "region": "Europe",
+  "name": "D-Day",
+  "tags": "",
+  "value": 8,
+  "blurb": "About 156,000 Allied troops landed on the beaches of Normandy on June 6.",
+  "src": "Normandy landings",
+  "checks": [
+   "156,000"
+  ]
+ },
+ {
+  "id": "S24",
+  "deck": "S",
+  "year": 1901,
+  "region": "North America",
+  "name": "The first transatlantic radio signal",
+  "tags": "radio first invention",
+  "value": 5,
+  "blurb": "Guglielmo Marconi reported hearing a faint signal in Newfoundland, sent from Cornwall, England.",
+  "src": "Guglielmo Marconi",
+  "checks": [
+   "12 December 1901"
+  ]
+ },
+ {
+  "id": "S25",
+  "deck": "S",
+  "year": 1903,
+  "region": "North America",
+  "name": "The Wright brothers' first flight",
+  "tags": "flight first invention",
+  "value": 8,
+  "blurb": "At Kitty Hawk, the first powered airplane flew for 12 seconds.",
+  "src": "Wright Flyer",
+  "checks": [
+   "17 December 1903"
+  ]
+ },
+ {
+  "id": "S26",
+  "deck": "S",
+  "year": 1903,
+  "region": "Europe",
+  "name": "Marie Curie wins the Nobel Prize",
+  "tags": "women first discovery",
+  "value": 5,
+  "blurb": "She became the first woman to win a Nobel Prize, for research on radioactivity.",
+  "src": "Marie Curie",
+  "checks": [
+   "1903"
+  ]
+ },
+ {
+  "id": "S27",
+  "deck": "S",
+  "year": 1905,
+  "region": "Europe",
+  "name": "Einstein's miracle year",
+  "tags": "discovery",
+  "value": 8,
+  "blurb": "A patent clerk in Bern published four papers, including special relativity and E = mc².",
+  "src": "Annus mirabilis papers",
+  "checks": [
+   "1905"
+  ]
+ },
+ {
+  "id": "S28",
+  "deck": "S",
+  "year": 1908,
+  "region": "North America",
+  "name": "The Model T",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Ford's simple, affordable car put America on wheels.",
+  "src": "Ford Model T",
+  "checks": [
+   "October 1, 1908"
+  ]
+ },
+ {
+  "id": "S29",
+  "deck": "S",
+  "year": 1909,
+  "region": "Latin America",
+  "name": "Chagas disease is discovered",
+  "tags": "medicine discovery",
+  "value": 3,
+  "blurb": "Brazil's Carlos Chagas identified a new disease, the parasite behind it and the insect that spreads it.",
+  "src": "Carlos Chagas",
+  "checks": [
+   "1909"
+  ]
+ },
+ {
+  "id": "S30",
+  "deck": "S",
+  "year": 1921,
+  "region": "North America",
+  "name": "Insulin is discovered",
+  "tags": "medicine discovery",
+  "value": 8,
+  "blurb": "Frederick Banting and Charles Best in Toronto found a treatment for diabetes.",
+  "src": "Frederick Banting",
+  "checks": [
+   "1921"
+  ]
+ },
+ {
+  "id": "S31",
+  "deck": "S",
+  "year": 1925,
+  "region": "Africa",
+  "name": "The Taung Child",
+  "tags": "discovery",
+  "value": 3,
+  "blurb": "Raymond Dart described an ancient child's skull found in South Africa, a human ancestor.",
+  "src": "Taung Child",
+  "checks": [
+   "1925"
+  ]
+ },
+ {
+  "id": "S32",
+  "deck": "S",
+  "year": 1926,
+  "region": "Europe",
+  "name": "Television is demonstrated",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "John Logie Baird showed flickering moving pictures to an audience in London.",
+  "src": "John Logie Baird",
+  "checks": [
+   "26 January 1926"
+  ]
+ },
+ {
+  "id": "S33",
+  "deck": "S",
+  "year": 1926,
+  "region": "North America",
+  "name": "The first liquid-fueled rocket",
+  "tags": "space first invention",
+  "value": 5,
+  "blurb": "Robert Goddard's rocket flew for 2.5 seconds from a Massachusetts farm.",
+  "src": "Robert H. Goddard",
+  "checks": [
+   "March 16, 1926"
+  ]
+ },
+ {
+  "id": "S34",
+  "deck": "S",
+  "year": 1928,
+  "region": "Asia",
+  "name": "The Raman effect",
+  "tags": "discovery",
+  "value": 3,
+  "blurb": "C. V. Raman found that scattered light can change its wavelength, and later won a Nobel Prize.",
+  "src": "Raman scattering",
+  "checks": [
+   "1928"
+  ]
+ },
+ {
+  "id": "S35",
+  "deck": "S",
+  "year": 1928,
+  "region": "Europe",
+  "name": "Penicillin is discovered",
+  "tags": "medicine discovery",
+  "value": 8,
+  "blurb": "Alexander Fleming noticed mold killing bacteria on a dish in his London lab.",
+  "src": "History of penicillin",
+  "checks": [
+   "1928"
+  ]
+ },
+ {
+  "id": "S36",
+  "deck": "S",
+  "year": 1928,
+  "region": "Oceania",
+  "name": "The Flying Doctor",
+  "tags": "medicine flight first",
+  "value": 3,
+  "blurb": "Australia's flying doctor service made its first flight on May 17 from Cloncurry, Queensland.",
+  "src": "Royal Flying Doctor Service",
+  "checks": [
+   "15 May 1928"
+  ]
+ },
+ {
+  "id": "S37",
+  "deck": "S",
+  "year": 1929,
+  "region": "North America",
+  "name": "The expanding universe",
+  "tags": "space discovery",
+  "value": 5,
+  "blurb": "Edwin Hubble showed that distant galaxies are moving away from us.",
+  "src": "Hubble's law",
+  "checks": [
+   "1929"
+  ]
+ },
+ {
+  "id": "S38",
+  "deck": "S",
+  "year": 1930,
+  "region": "North America",
+  "name": "Pluto is discovered",
+  "tags": "space discovery",
+  "value": 3,
+  "blurb": "Clyde Tombaugh, age 24, spotted it on photographic plates in Arizona.",
+  "src": "Clyde Tombaugh",
+  "checks": [
+   "February 18, 1930"
+  ]
+ },
+ {
+  "id": "S39",
+  "deck": "S",
+  "year": 1938,
+  "region": "Europe",
+  "name": "Nuclear fission is discovered",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Otto Hahn and Fritz Strassmann split the atom; Lise Meitner explained how.",
+  "src": "Nuclear fission",
+  "checks": [
+   "1938"
+  ]
+ },
+ {
+  "id": "S40",
+  "deck": "S",
+  "year": 1944,
+  "region": "Europe",
+  "name": "Colossus",
+  "tags": "computer first",
+  "value": 5,
+  "blurb": "At Bletchley Park, the first programmable electronic computer helped break codes.",
+  "src": "Colossus computer",
+  "checks": [
+   "1944"
+  ]
+ },
+ {
+  "id": "P25",
+  "deck": "P",
+  "year": 1903,
+  "region": "Europe",
+  "name": "The first Tour de France",
+  "tags": "cycling first",
+  "value": 5,
+  "blurb": "Maurice Garin won the first race, about 2,400 kilometers in six stages.",
+  "src": "1903 Tour de France",
+  "checks": [
+   "Garin"
+  ]
+ },
+ {
+  "id": "P26",
+  "deck": "P",
+  "year": 1903,
+  "region": "North America",
+  "name": "The first World Series",
+  "tags": "baseball first",
+  "value": 5,
+  "blurb": "The Boston Americans beat the Pittsburgh Pirates five games to three.",
+  "src": "1903 World Series",
+  "checks": [
+   "Pittsburgh"
+  ]
+ },
+ {
+  "id": "P27",
+  "deck": "P",
+  "year": 1912,
+  "region": "Europe",
+  "name": "Houdini's Water Torture Cell",
+  "tags": "",
+  "value": 3,
+  "blurb": "Harry Houdini hung upside down in a locked tank of water in Berlin, and escaped.",
+  "src": "Harry Houdini",
+  "checks": [
+   "Water Torture"
+  ]
+ },
+ {
+  "id": "P28",
+  "deck": "P",
+  "year": 1913,
+  "region": "Asia",
+  "name": "The Far Eastern Championship Games",
+  "tags": "first",
+  "value": 3,
+  "blurb": "The Philippines, China and Japan met in Manila for the first of these Asian games.",
+  "src": "Far Eastern Championship Games",
+  "checks": [
+   "Manila"
+  ]
+ },
+ {
+  "id": "P29",
+  "deck": "P",
+  "year": 1923,
+  "region": "Europe",
+  "name": "The first 24 Hours of Le Mans",
+  "tags": "racing first",
+  "value": 3,
+  "blurb": "Drivers raced through the night in France for the first time on May 26 and 27.",
+  "src": "1923 24 Hours of Le Mans",
+  "checks": [
+   "1923"
+  ]
+ },
+ {
+  "id": "P30",
+  "deck": "P",
+  "year": 1924,
+  "region": "Europe",
+  "name": "The first Winter Olympics",
+  "tags": "olympics first",
+  "value": 5,
+  "blurb": "Skiers and skaters gathered in Chamonix, France.",
+  "src": "1924 Winter Olympics",
+  "checks": [
+   "Chamonix"
+  ]
+ },
+ {
+  "id": "P31",
+  "deck": "P",
+  "year": 1926,
+  "region": "Europe",
+  "name": "Gertrude Ederle swims the Channel",
+  "tags": "women first record",
+  "value": 5,
+  "blurb": "She became the first woman to swim it, beating the men's record by about two hours.",
+  "src": "Gertrude Ederle",
+  "checks": [
+   "August 6, 1926"
+  ]
+ },
+ {
+  "id": "P32",
+  "deck": "P",
+  "year": 1927,
+  "region": "North America",
+  "name": "Babe Ruth's 60 home runs",
+  "tags": "baseball record",
+  "value": 8,
+  "blurb": "He hit his record 60th of the season on September 30.",
+  "src": "Babe Ruth",
+  "checks": [
+   "60"
+  ]
+ },
+ {
+  "id": "P33",
+  "deck": "P",
+  "year": 1928,
+  "region": "Europe",
+  "name": "The first Olympic flame",
+  "tags": "olympics first",
+  "value": 3,
+  "blurb": "At the Amsterdam Games, a flame burned above the stadium for the first time.",
+  "src": "1928 Summer Olympics",
+  "checks": [
+   "flame"
+  ]
+ },
+ {
+  "id": "P34",
+  "deck": "P",
+  "year": 1930,
+  "region": "Latin America",
+  "name": "The first FIFA World Cup",
+  "tags": "soccer first",
+  "value": 8,
+  "blurb": "Host Uruguay beat Argentina 4–2 in the final in Montevideo.",
+  "src": "1930 FIFA World Cup final",
+  "checks": [
+   "4–2"
+  ]
+ },
+ {
+  "id": "P35",
+  "deck": "P",
+  "year": 1930,
+  "region": "Oceania",
+  "name": "Phar Lap wins the Melbourne Cup",
+  "tags": "racing",
+  "value": 3,
+  "blurb": "The giant chestnut horse won the race that stops a nation.",
+  "src": "Phar Lap",
+  "checks": [
+   "1930"
+  ]
+ },
+ {
+  "id": "P36",
+  "deck": "P",
+  "year": 1932,
+  "region": "North America",
+  "name": "The Los Angeles Olympics",
+  "tags": "olympics",
+  "value": 3,
+  "blurb": "The Games introduced the victory podium and the first Olympic Village.",
+  "src": "1932 Summer Olympics",
+  "checks": [
+   "podium"
+  ]
+ },
+ {
+  "id": "P37",
+  "deck": "P",
+  "year": 1936,
+  "region": "Europe",
+  "name": "Jesse Owens's four golds",
+  "tags": "olympics record running",
+  "value": 8,
+  "blurb": "In Berlin, the American sprinter won four gold medals.",
+  "src": "Jesse Owens",
+  "checks": [
+   "four"
+  ]
+ },
+ {
+  "id": "P38",
+  "deck": "P",
+  "year": 1938,
+  "region": "North America",
+  "name": "Seabiscuit beats War Admiral",
+  "tags": "racing",
+  "value": 5,
+  "blurb": "The underdog racehorse won their famous match race at Pimlico on November 1.",
+  "src": "Seabiscuit",
+  "checks": [
+   "November 1, 1938"
+  ]
+ },
+ {
+  "id": "P39",
+  "deck": "P",
+  "year": 1939,
+  "region": "North America",
+  "name": "The New York World's Fair",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "\"The World of Tomorrow\" showed off television, a robot and a model city of the future.",
+  "src": "1939 New York World's Fair",
+  "checks": [
+   "April 30, 1939"
+  ]
+ },
+ {
+  "id": "A16",
+  "deck": "A",
+  "year": 1902,
+  "region": "Europe",
+  "name": "A Trip to the Moon",
+  "tags": "film",
+  "value": 5,
+  "blurb": "Georges Méliès's short film landed a rocket in the eye of the Moon.",
+  "src": "A Trip to the Moon",
+  "checks": [
+   "1902"
+  ]
+ },
+ {
+  "id": "A17",
+  "deck": "A",
+  "year": 1907,
+  "region": "Europe",
+  "name": "Picasso paints Les Demoiselles d'Avignon",
+  "tags": "painting",
+  "value": 5,
+  "blurb": "Its sharp, broken figures helped launch Cubism.",
+  "src": "Les Demoiselles d'Avignon",
+  "checks": [
+   "1907"
+  ]
+ },
+ {
+  "id": "A18",
+  "deck": "A",
+  "year": 1913,
+  "region": "Europe",
+  "name": "The Rite of Spring premieres",
+  "tags": "music",
+  "value": 5,
+  "blurb": "Stravinsky's ballet caused an uproar in a Paris theater on May 29.",
+  "src": "The Rite of Spring",
+  "checks": [
+   "29 May 1913"
+  ]
+ },
+ {
+  "id": "A19",
+  "deck": "A",
+  "year": 1913,
+  "region": "Asia",
+  "name": "Tagore wins the Nobel Prize",
+  "tags": "book first",
+  "value": 5,
+  "blurb": "Rabindranath Tagore became the first non-European to win the Nobel Prize in Literature.",
+  "src": "Rabindranath Tagore",
+  "checks": [
+   "1913"
+  ]
+ },
+ {
+  "id": "A20",
+  "deck": "A",
+  "year": 1922,
+  "region": "Africa",
+  "name": "Tutankhamun's tomb is found",
+  "tags": "discovery",
+  "value": 8,
+  "blurb": "Howard Carter found the young pharaoh's tomb, nearly untouched, in Egypt's Valley of the Kings.",
+  "src": "Discovery of the tomb of Tutankhamun",
+  "checks": [
+   "4 November 1922"
+  ]
+ },
+ {
+  "id": "A21",
+  "deck": "A",
+  "year": 1925,
+  "region": "North America",
+  "name": "The Great Gatsby is published",
+  "tags": "book",
+  "value": 5,
+  "blurb": "F. Scott Fitzgerald's novel of Jazz Age parties came out on April 10.",
+  "src": "The Great Gatsby",
+  "checks": [
+   "April 10, 1925"
+  ]
+ },
+ {
+  "id": "A22",
+  "deck": "A",
+  "year": 1927,
+  "region": "North America",
+  "name": "The Jazz Singer",
+  "tags": "film music first",
+  "value": 8,
+  "blurb": "The first feature-length film with synchronized talking scenes opened on October 6.",
+  "src": "The Jazz Singer",
+  "checks": [
+   "October 6, 1927"
+  ]
+ },
+ {
+  "id": "A23",
+  "deck": "A",
+  "year": 1928,
+  "region": "North America",
+  "name": "\"West End Blues\"",
+  "tags": "music",
+  "value": 3,
+  "blurb": "Louis Armstrong's trumpet opening became one of jazz's most famous recordings.",
+  "src": "West End Blues",
+  "checks": [
+   "June 28, 1928"
+  ]
+ },
+ {
+  "id": "A24",
+  "deck": "A",
+  "year": 1928,
+  "region": "North America",
+  "name": "Steamboat Willie",
+  "tags": "film",
+  "value": 5,
+  "blurb": "Mickey Mouse made his public debut in a cartoon with synchronized sound.",
+  "src": "Steamboat Willie",
+  "checks": [
+   "November 18, 1928"
+  ]
+ },
+ {
+  "id": "A25",
+  "deck": "A",
+  "year": 1929,
+  "region": "North America",
+  "name": "The first Academy Awards",
+  "tags": "film first",
+  "value": 3,
+  "blurb": "The ceremony at a Hollywood hotel on May 16 lasted about 15 minutes.",
+  "src": "1st Academy Awards",
+  "checks": [
+   "May 16, 1929"
+  ]
+ },
+ {
+  "id": "A26",
+  "deck": "A",
+  "year": 1931,
+  "region": "North America",
+  "name": "The Empire State Building opens",
+  "tags": "building record",
+  "value": 5,
+  "blurb": "Built in about 13 months, it was the tallest building in the world for nearly 40 years.",
+  "src": "Empire State Building",
+  "checks": [
+   "May 1, 1931"
+  ]
+ },
+ {
+  "id": "A27",
+  "deck": "A",
+  "year": 1931,
+  "region": "Latin America",
+  "name": "Christ the Redeemer is completed",
+  "tags": "building",
+  "value": 5,
+  "blurb": "The great statue was dedicated above Rio de Janeiro on October 12.",
+  "src": "Christ the Redeemer (statue)",
+  "checks": [
+   "12 October 1931"
+  ]
+ },
+ {
+  "id": "A28",
+  "deck": "A",
+  "year": 1932,
+  "region": "Oceania",
+  "name": "The Sydney Harbour Bridge opens",
+  "tags": "building",
+  "value": 3,
+  "blurb": "The \"Coathanger\" opened on March 19, and crowds walked across it.",
+  "src": "Sydney Harbour Bridge",
+  "checks": [
+   "19 March 1932"
+  ]
+ },
+ {
+  "id": "A29",
+  "deck": "A",
+  "year": 1937,
+  "region": "Europe",
+  "name": "Picasso's Guernica",
+  "tags": "painting",
+  "value": 5,
+  "blurb": "His huge black-and-white protest against the bombing of a Basque town was shown in Paris.",
+  "src": "Guernica (Picasso)",
+  "checks": [
+   "1937"
+  ]
+ },
+ {
+  "id": "A30",
+  "deck": "A",
+  "year": 1939,
+  "region": "North America",
+  "name": "The Wizard of Oz premieres",
+  "tags": "film",
+  "value": 5,
+  "blurb": "Dorothy followed the yellow brick road in Technicolor.",
+  "src": "The Wizard of Oz (1939 film)",
+  "checks": [
+   "1939"
+  ]
+ },
+ {
+  "id": "E14",
+  "deck": "E",
+  "year": 1906,
+  "region": "Polar",
+  "name": "The Northwest Passage",
+  "tags": "voyage first",
+  "value": 5,
+  "blurb": "Roald Amundsen's small ship Gjøa completed the first voyage through it.",
+  "src": "Gjøa",
+  "checks": [
+   "1906"
+  ]
+ },
+ {
+  "id": "E15",
+  "deck": "E",
+  "year": 1911,
+  "region": "Polar",
+  "name": "Amundsen reaches the South Pole",
+  "tags": "first",
+  "value": 8,
+  "blurb": "Roald Amundsen's team arrived on December 14, five weeks before Scott.",
+  "src": "Amundsen's South Pole expedition",
+  "checks": [
+   "14 December 1911"
+  ]
+ },
+ {
+  "id": "E16",
+  "deck": "E",
+  "year": 1911,
+  "region": "Latin America",
+  "name": "Machu Picchu reaches the world",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Hiram Bingham's visit brought the Inca citadel in Peru to international attention.",
+  "src": "Machu Picchu",
+  "checks": [
+   "Bingham"
+  ]
+ },
+ {
+  "id": "E17",
+  "deck": "E",
+  "year": 1914,
+  "region": "Latin America",
+  "name": "The Panama Canal opens",
+  "tags": "trade",
+  "value": 8,
+  "blurb": "Ships could cross between the Atlantic and the Pacific without rounding South America.",
+  "src": "Panama Canal",
+  "checks": [
+   "15 August 1914"
+  ]
+ },
+ {
+  "id": "E18",
+  "deck": "E",
+  "year": 1916,
+  "region": "Polar",
+  "name": "Shackleton's men are saved",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "After the Endurance was crushed by ice, every one of its crew survived.",
+  "src": "Imperial Trans-Antarctic Expedition",
+  "checks": [
+   "1916"
+  ]
+ },
+ {
+  "id": "E19",
+  "deck": "E",
+  "year": 1916,
+  "region": "Asia",
+  "name": "The Trans-Siberian Railway is completed",
+  "tags": "railway trade record",
+  "value": 3,
+  "blurb": "The world's longest railway linked Moscow to the Pacific.",
+  "src": "Trans-Siberian Railway",
+  "checks": [
+   "1916"
+  ]
+ },
+ {
+  "id": "E20",
+  "deck": "E",
+  "year": 1927,
+  "region": "Europe",
+  "name": "Lindbergh flies the Atlantic alone",
+  "tags": "flight first voyage",
+  "value": 8,
+  "blurb": "Charles Lindbergh landed in Paris after 33½ hours in the air.",
+  "src": "Charles Lindbergh",
+  "checks": [
+   "33"
+  ]
+ },
+ {
+  "id": "E21",
+  "deck": "E",
+  "year": 1932,
+  "region": "Europe",
+  "name": "Earhart flies the Atlantic solo",
+  "tags": "flight first women",
+  "value": 5,
+  "blurb": "Amelia Earhart became the first woman to fly solo across the Atlantic, landing in Northern Ireland.",
+  "src": "Amelia Earhart",
+  "checks": [
+   "Northern Ireland"
+  ]
+ }
+]

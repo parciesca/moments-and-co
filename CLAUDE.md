@@ -1,0 +1,26 @@
+# Moments & Co. — instructions for Claude
+
+A cozy, phone-first shop game. The player keeps a shop outside time and sells "echoes" of history fragments (cards) to travelers. Ten chapters go back in time (Chapter 1 = 1945 to today ... Chapter 10 = 3000 to 500 BCE). Each chapter: a new street through the window, new regulars (family lines met backward through time), an Archivist owl who wants 3 echoes from one decade, and a memory that unlocks a power.
+
+The full design lives in a Claude Doc: https://claude.ai/artifact/KKm5qPovxHS3oMr47ri55e (read it with the Docs tools if you have them). `notes/` has the working log and briefs. If a brief in `notes/` covers your task, follow it.
+
+## Layout
+- `index.html`, `css/game.css`, `js/*.js`: the game. Classic scripts on a global `window.MC`, loaded in this order: `cards.js`, `chapter1.js`, `chapters23.js`, `chapter4.js` (later chapters: one file each, added before `rules.js`), `rules.js` (state and rules), `scene.js` (SVG stage, puppets, tweens), `ui.js` (screens, scrolling, input).
+- Era data: `MC.ERA1`..`MC.ERA4` (`scene`, `hats`, `goal`, `local`, `memory`, `regulars`, `events`, `merchant`, `merchantLook`, `archivist`, arrive texts). `rules.js` builds `ERAS` from them.
+- `content/cards/chNN.json`: card source for all ten chapters, already fact-checked (`factcheck.json` holds the per-card notes). Tags are space-separated words. BCE years are negative.
+- `tools/`: `build_cards.py N` writes `js/cards.js` for chapters 1..N; `sim.js` (balance, must end `errors 0`); `audit_lines.js` (prints generated shopper lines to read); `test_chapters.py` (plays a full day in each chapter in Chrome, screenshots to `tools/out/`); `test_scroll.py W H` (scroll choreography); `measure.py`.
+
+## Build, test, publish
+1. `python3 tools/build_cards.py <last chapter in the game>`
+2. `node tools/sim.js` and `node tools/audit_lines.js`: days to memory should stay around 5 to 8 per chapter, with errors 0. Read a sample of shopper lines for anything that doesn't connect.
+3. `cd tools && python3 test_chapters.py` (slow; run in the background or in parts) and `python3 test_scroll.py 375 560`. Look at the screenshots. Phone sizes to check: 375x560, 390x750; tablet 820x1180.
+4. Publish the playable build to the Claude artifact `b8960fe1-be0a-4085-973d-9ecb4364df53` with `mcp__claude-artifacts__publish_files` (get `base_version` from `get_artifact`; files served as `index.html`, `css/game.css`, `js/<name>.js`). Add any new js file to the list.
+5. Commit and push to `main` with a short message saying what changed for the player.
+
+## Rules of the road
+- Phone first. The smallest target is 375x560 (a small iPhone with browser bars). Nothing should jump under the player's finger.
+- Never break saves. The save key is `moments-and-co-anim-v1`; add fields with defaults in `migrate()` and keep old save codes loadable.
+- The stall holds at most 8 wares, and only the market adds slots. Each chapter's memory unlocks one power; the player brings 2 powers a day through Chapter 5 and 3 from Chapter 6.
+- Writing: warm, plain and short. Regulars speak in 1 to 3 sentences. Random shoppers' job titles are gender-neutral. A shopper's wish follows their request and fits their own era.
+- History: every card has a Wikipedia source title and was checked. Hard history (slavery, conquest, colonization, war) is told honestly; regulars' stories stay personal and hopeful without pretending it away. Religions and beliefs are described factually and respectfully.
+- Keep personal details about the people this game is for out of the repo, apart from the end credits.

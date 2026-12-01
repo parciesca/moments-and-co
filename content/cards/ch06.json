@@ -1,0 +1,1069 @@
+[
+ {
+  "id": "L601",
+  "deck": "L",
+  "year": 1469,
+  "region": "Europe",
+  "name": "Ferdinand and Isabella marry",
+  "tags": "",
+  "value": 3,
+  "blurb": "Their marriage led, ten years later, to the joining of Aragon and Castile, the start of a united Spain.",
+  "src": "Ferdinand II of Aragon",
+  "checks": [
+   "1469"
+  ]
+ },
+ {
+  "id": "L602",
+  "deck": "L",
+  "year": 1485,
+  "region": "Europe",
+  "name": "The Tudor dynasty begins",
+  "tags": "",
+  "value": 3,
+  "blurb": "Henry VII's victory at Bosworth Field began the Tudor dynasty in England.",
+  "src": "House of Tudor",
+  "checks": [
+   "1485"
+  ]
+ },
+ {
+  "id": "L603",
+  "deck": "L",
+  "year": 1509,
+  "region": "Europe",
+  "name": "Henry VIII becomes king",
+  "tags": "",
+  "value": 3,
+  "blurb": "Henry VIII began a reign remembered for his six marriages and his break with Rome.",
+  "src": "Henry VIII",
+  "checks": [
+   "1509"
+  ]
+ },
+ {
+  "id": "L604",
+  "deck": "L",
+  "year": 1520,
+  "region": "Middle East",
+  "name": "Suleiman the Magnificent",
+  "tags": "",
+  "value": 5,
+  "blurb": "Suleiman ruled the Ottoman Empire at the height of its power for 46 years.",
+  "src": "Suleiman the Magnificent",
+  "checks": [
+   "1520",
+   "46"
+  ]
+ },
+ {
+  "id": "L605",
+  "deck": "L",
+  "year": 1556,
+  "region": "Asia",
+  "name": "Akbar becomes Mughal emperor",
+  "tags": "",
+  "value": 5,
+  "blurb": "Akbar the Great expanded the empire and welcomed scholars of many faiths to his court.",
+  "src": "Akbar",
+  "checks": [
+   "1556"
+  ]
+ },
+ {
+  "id": "L606",
+  "deck": "L",
+  "year": 1558,
+  "region": "Europe",
+  "name": "Elizabeth I becomes queen",
+  "tags": "women",
+  "value": 8,
+  "blurb": "Elizabeth I began a 44-year reign remembered as a golden age.",
+  "src": "Elizabeth I",
+  "checks": [
+   "1558",
+   "44"
+  ]
+ },
+ {
+  "id": "L607",
+  "deck": "L",
+  "year": 1581,
+  "region": "Europe",
+  "name": "The Dutch declare independence",
+  "tags": "independence",
+  "value": 5,
+  "blurb": "The Act of Abjuration rejected Spanish rule over the northern Netherlands.",
+  "src": "Act of Abjuration",
+  "checks": [
+   "1581"
+  ]
+ },
+ {
+  "id": "L608",
+  "deck": "L",
+  "year": 1493,
+  "region": "Africa",
+  "name": "Askia the Great rules Songhai",
+  "tags": "",
+  "value": 3,
+  "blurb": "Askia Muhammad led the Songhai Empire of West Africa to its height.",
+  "src": "Askia Muhammad I",
+  "checks": [
+   "1493"
+  ]
+ },
+ {
+  "id": "L609",
+  "deck": "L",
+  "year": 1509,
+  "region": "Africa",
+  "name": "Afonso I becomes king of Kongo",
+  "tags": "",
+  "value": 3,
+  "blurb": "Afonso I ruled the Kingdom of Kongo for over three decades.",
+  "src": "Afonso I of Kongo",
+  "checks": [
+   "1509"
+  ]
+ },
+ {
+  "id": "L610",
+  "deck": "L",
+  "year": 1502,
+  "region": "Latin America",
+  "name": "Moctezuma II becomes emperor",
+  "tags": "",
+  "value": 5,
+  "blurb": "Moctezuma II became ruler of the Aztec Empire at its height.",
+  "src": "Moctezuma II",
+  "checks": [
+   "1502"
+  ]
+ },
+ {
+  "id": "L611",
+  "deck": "L",
+  "year": 1590,
+  "region": "Asia",
+  "name": "Hideyoshi unifies Japan",
+  "tags": "",
+  "value": 5,
+  "blurb": "After his victory at Odawara, Toyotomi Hideyoshi brought Japan's warring states under one rule.",
+  "src": "Toyotomi Hideyoshi",
+  "checks": [
+   "1590"
+  ]
+ },
+ {
+  "id": "L612",
+  "deck": "L",
+  "year": 1598,
+  "region": "Europe",
+  "name": "The Edict of Nantes",
+  "tags": "rights law",
+  "value": 5,
+  "blurb": "France's King Henry IV granted Protestants freedom of conscience and the right to worship in many towns.",
+  "src": "Edict of Nantes",
+  "checks": [
+   "1598"
+  ]
+ },
+ {
+  "id": "W601",
+  "deck": "W",
+  "year": 1453,
+  "region": "Europe",
+  "name": "The fall of Constantinople",
+  "tags": "",
+  "value": 8,
+  "blurb": "Ottoman forces under Mehmed II captured the Byzantine capital on May 29.",
+  "src": "Fall of Constantinople",
+  "checks": [
+   "29 May 1453"
+  ]
+ },
+ {
+  "id": "W602",
+  "deck": "W",
+  "year": 1453,
+  "region": "Europe",
+  "name": "The Hundred Years' War ends",
+  "tags": "peace",
+  "value": 5,
+  "blurb": "The French victory at Castillon was the last battle of the long war between England and France.",
+  "src": "Hundred Years' War",
+  "checks": [
+   "1453"
+  ]
+ },
+ {
+  "id": "W603",
+  "deck": "W",
+  "year": 1455,
+  "region": "Europe",
+  "name": "The Wars of the Roses begin",
+  "tags": "",
+  "value": 3,
+  "blurb": "The houses of Lancaster and York began fighting for the English throne.",
+  "src": "Wars of the Roses",
+  "checks": [
+   "1455"
+  ]
+ },
+ {
+  "id": "W604",
+  "deck": "W",
+  "year": 1492,
+  "region": "Europe",
+  "name": "The fall of Granada",
+  "tags": "",
+  "value": 3,
+  "blurb": "Granada, the last Muslim kingdom in Spain, surrendered on January 2.",
+  "src": "Fall of Granada",
+  "checks": [
+   "2 January 1492"
+  ]
+ },
+ {
+  "id": "W605",
+  "deck": "W",
+  "year": 1494,
+  "region": "Global",
+  "name": "The Treaty of Tordesillas",
+  "tags": "treaty",
+  "value": 5,
+  "blurb": "Spain and Portugal divided newly reached lands outside Europe along a line in the Atlantic.",
+  "src": "Treaty of Tordesillas",
+  "checks": [
+   "1494"
+  ]
+ },
+ {
+  "id": "W606",
+  "deck": "W",
+  "year": 1521,
+  "region": "Latin America",
+  "name": "The fall of Tenochtitlan",
+  "tags": "",
+  "value": 5,
+  "blurb": "Spanish forces and their Indigenous allies captured the Aztec capital on August 13.",
+  "src": "Fall of Tenochtitlan",
+  "checks": [
+   "13 August 1521"
+  ]
+ },
+ {
+  "id": "W607",
+  "deck": "W",
+  "year": 1532,
+  "region": "Latin America",
+  "name": "Atahualpa is captured",
+  "tags": "",
+  "value": 3,
+  "blurb": "At Cajamarca, Spanish conquistadors seized the Inca emperor.",
+  "src": "Battle of Cajamarca",
+  "checks": [
+   "1532"
+  ]
+ },
+ {
+  "id": "W608",
+  "deck": "W",
+  "year": 1555,
+  "region": "Europe",
+  "name": "The Peace of Augsburg",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "It let each German ruler choose the Lutheran or Catholic faith for their lands.",
+  "src": "Peace of Augsburg",
+  "checks": [
+   "1555"
+  ]
+ },
+ {
+  "id": "W609",
+  "deck": "W",
+  "year": 1571,
+  "region": "Europe",
+  "name": "The Battle of Lepanto",
+  "tags": "",
+  "value": 3,
+  "blurb": "A Holy League fleet defeated the Ottoman navy off Greece on October 7.",
+  "src": "Battle of Lepanto",
+  "checks": [
+   "7 October 1571"
+  ]
+ },
+ {
+  "id": "W610",
+  "deck": "W",
+  "year": 1588,
+  "region": "Europe",
+  "name": "The Spanish Armada",
+  "tags": "",
+  "value": 5,
+  "blurb": "Spain's great fleet failed to invade England, scattered by battle and storms.",
+  "src": "Spanish Armada",
+  "checks": [
+   "1588"
+  ]
+ },
+ {
+  "id": "W611",
+  "deck": "W",
+  "year": 1592,
+  "region": "Asia",
+  "name": "Admiral Yi's turtle ships",
+  "tags": "",
+  "value": 5,
+  "blurb": "Korea's Admiral Yi Sun-sin used armored turtle ships against invading Japanese fleets.",
+  "src": "Yi Sun-sin",
+  "checks": [
+   "1592"
+  ]
+ },
+ {
+  "id": "W612",
+  "deck": "W",
+  "year": 1526,
+  "region": "Asia",
+  "name": "The First Battle of Panipat",
+  "tags": "",
+  "value": 3,
+  "blurb": "Babur's victory founded the Mughal Empire in India.",
+  "src": "First Battle of Panipat",
+  "checks": [
+   "1526"
+  ]
+ },
+ {
+  "id": "S601",
+  "deck": "S",
+  "year": 1543,
+  "region": "Europe",
+  "name": "Copernicus moves the Sun to the center",
+  "tags": "space discovery",
+  "value": 8,
+  "blurb": "Nicolaus Copernicus's book placed the Sun, not the Earth, at the center of the universe.",
+  "src": "De revolutionibus orbium coelestium",
+  "checks": [
+   "1543"
+  ]
+ },
+ {
+  "id": "S602",
+  "deck": "S",
+  "year": 1543,
+  "region": "Europe",
+  "name": "Vesalius maps the human body",
+  "tags": "medicine discovery",
+  "value": 5,
+  "blurb": "Andreas Vesalius's illustrated anatomy book corrected centuries of errors.",
+  "src": "De humani corporis fabrica",
+  "checks": [
+   "1543"
+  ]
+ },
+ {
+  "id": "S603",
+  "deck": "S",
+  "year": 1572,
+  "region": "Space",
+  "name": "Tycho's new star",
+  "tags": "space discovery",
+  "value": 3,
+  "blurb": "Tycho Brahe observed a supernova and showed that the heavens can change.",
+  "src": "SN 1572",
+  "checks": [
+   "1572"
+  ]
+ },
+ {
+  "id": "S604",
+  "deck": "S",
+  "year": 1582,
+  "region": "Europe",
+  "name": "The Gregorian calendar",
+  "tags": "",
+  "value": 5,
+  "blurb": "Pope Gregory XIII's new calendar skipped ten days in October to catch up with the seasons.",
+  "src": "Gregorian calendar",
+  "checks": [
+   "1582"
+  ]
+ },
+ {
+  "id": "S605",
+  "deck": "S",
+  "year": 1578,
+  "region": "Asia",
+  "name": "Li Shizhen's Compendium of Materia Medica",
+  "tags": "medicine book",
+  "value": 5,
+  "blurb": "Li Shizhen described nearly 1,900 medicines in a huge Chinese encyclopedia.",
+  "src": "Bencao Gangmu",
+  "checks": [
+   "1578"
+  ]
+ },
+ {
+  "id": "S606",
+  "deck": "S",
+  "year": 1577,
+  "region": "Middle East",
+  "name": "Taqi al-Din's observatory",
+  "tags": "space",
+  "value": 3,
+  "blurb": "Astronomer Taqi al-Din opened a great observatory in Istanbul.",
+  "src": "Constantinople observatory of Taqi ad-Din",
+  "checks": [
+   "1577"
+  ]
+ },
+ {
+  "id": "S607",
+  "deck": "S",
+  "year": 1552,
+  "region": "Latin America",
+  "name": "The Badianus Manuscript",
+  "tags": "medicine book",
+  "value": 3,
+  "blurb": "Two Aztec scholars wrote down the healing uses of Mexican plants.",
+  "src": "Libellus de Medicinalibus Indorum Herbis",
+  "checks": [
+   "1552"
+  ]
+ },
+ {
+  "id": "S608",
+  "deck": "S",
+  "year": 1569,
+  "region": "Europe",
+  "name": "The Mercator map",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Gerardus Mercator's world map let sailors plot straight-line courses.",
+  "src": "Mercator 1569 world map",
+  "checks": [
+   "1569"
+  ]
+ },
+ {
+  "id": "S609",
+  "deck": "S",
+  "year": 1545,
+  "region": "Europe",
+  "name": "Paré's gentler surgery",
+  "tags": "medicine",
+  "value": 3,
+  "blurb": "Surgeon Ambroise Paré stopped treating wounds with boiling oil and wrote about better methods.",
+  "src": "Ambroise Paré",
+  "checks": [
+   "1545"
+  ]
+ },
+ {
+  "id": "S610",
+  "deck": "S",
+  "year": 1585,
+  "region": "Europe",
+  "name": "Decimal fractions",
+  "tags": "discovery",
+  "value": 3,
+  "blurb": "Simon Stevin's short book explained how to write fractions as decimals.",
+  "src": "Simon Stevin",
+  "checks": [
+   "1585"
+  ]
+ },
+ {
+  "id": "S611",
+  "deck": "S",
+  "year": 1546,
+  "region": "Europe",
+  "name": "Fracastoro's theory of contagion",
+  "tags": "medicine discovery",
+  "value": 3,
+  "blurb": "Girolamo Fracastoro suggested that tiny \"seeds\" spread disease.",
+  "src": "Girolamo Fracastoro",
+  "checks": [
+   "1546"
+  ]
+ },
+ {
+  "id": "S612",
+  "deck": "S",
+  "year": 1455,
+  "region": "Europe",
+  "name": "Gutenberg's printing press",
+  "tags": "invention first",
+  "value": 8,
+  "blurb": "Johannes Gutenberg printed the Bible with movable metal type in Mainz.",
+  "src": "Gutenberg Bible",
+  "checks": [
+   "1455"
+  ]
+ },
+ {
+  "id": "P601",
+  "deck": "P",
+  "year": 1457,
+  "region": "Europe",
+  "name": "Golf is banned in Scotland",
+  "tags": "first",
+  "value": 3,
+  "blurb": "King James II of Scotland banned golf because it distracted men from archery practice.",
+  "src": "Golf",
+  "checks": [
+   "1457"
+  ]
+ },
+ {
+  "id": "P602",
+  "deck": "P",
+  "year": 1530,
+  "region": "Europe",
+  "name": "Florence's famous football match",
+  "tags": "soccer",
+  "value": 5,
+  "blurb": "Florentines played their rough ball game in defiance of an army besieging the city.",
+  "src": "Calcio Fiorentino",
+  "checks": [
+   "1530"
+  ]
+ },
+ {
+  "id": "P603",
+  "deck": "P",
+  "year": 1528,
+  "region": "Latin America",
+  "name": "Aztec ballplayers in Spain",
+  "tags": "",
+  "value": 3,
+  "blurb": "Aztec ballplayers performed for the Spanish court after Cortés brought them to Europe.",
+  "src": "Mesoamerican ballgame",
+  "checks": [
+   "1528"
+  ]
+ },
+ {
+  "id": "P604",
+  "deck": "P",
+  "year": 1539,
+  "region": "Europe",
+  "name": "Chester Racecourse opens",
+  "tags": "racing first",
+  "value": 3,
+  "blurb": "England's oldest racecourse still in use held its first races.",
+  "src": "Chester Racecourse",
+  "checks": [
+   "1539"
+  ]
+ },
+ {
+  "id": "P605",
+  "deck": "P",
+  "year": 1520,
+  "region": "Europe",
+  "name": "The Field of the Cloth of Gold",
+  "tags": "",
+  "value": 5,
+  "blurb": "Henry VIII and Francis I of France met near Calais for weeks of tournaments and feasting.",
+  "src": "Field of the Cloth of Gold",
+  "checks": [
+   "1520"
+  ]
+ },
+ {
+  "id": "P606",
+  "deck": "P",
+  "year": 1598,
+  "region": "Europe",
+  "name": "The first mention of cricket",
+  "tags": "cricket first",
+  "value": 3,
+  "blurb": "A court record in Guildford recalled boys playing \"creckett\" decades earlier.",
+  "src": "History of cricket",
+  "checks": [
+   "1597"
+  ]
+ },
+ {
+  "id": "P607",
+  "deck": "P",
+  "year": 1587,
+  "region": "Asia",
+  "name": "The Grand Kitano Tea Gathering",
+  "tags": "",
+  "value": 3,
+  "blurb": "Toyotomi Hideyoshi invited everyone, rich or poor, to a giant tea gathering in Kyoto.",
+  "src": "Grand Kitano Tea Ceremony",
+  "checks": [
+   "1587"
+  ]
+ },
+ {
+  "id": "A601",
+  "deck": "A",
+  "year": 1486,
+  "region": "Europe",
+  "name": "The Birth of Venus",
+  "tags": "painting",
+  "value": 5,
+  "blurb": "Sandro Botticelli painted the goddess Venus arriving on a seashell.",
+  "src": "The Birth of Venus",
+  "checks": [
+   "1486"
+  ]
+ },
+ {
+  "id": "A602",
+  "deck": "A",
+  "year": 1490,
+  "region": "Europe",
+  "name": "Vitruvian Man",
+  "tags": "painting",
+  "value": 5,
+  "blurb": "Leonardo da Vinci's drawing showed the ideal proportions of the human body.",
+  "src": "Vitruvian Man",
+  "checks": [
+   "1490"
+  ]
+ },
+ {
+  "id": "A603",
+  "deck": "A",
+  "year": 1503,
+  "region": "Europe",
+  "name": "The Mona Lisa is begun",
+  "tags": "painting",
+  "value": 8,
+  "blurb": "Leonardo da Vinci began his portrait of Lisa Gherardini in Florence.",
+  "src": "Mona Lisa",
+  "checks": [
+   "1503"
+  ]
+ },
+ {
+  "id": "A604",
+  "deck": "A",
+  "year": 1504,
+  "region": "Europe",
+  "name": "Michelangelo's David",
+  "tags": "",
+  "value": 8,
+  "blurb": "The 17-foot marble statue was unveiled in Florence.",
+  "src": "David (Michelangelo)",
+  "checks": [
+   "1504"
+  ]
+ },
+ {
+  "id": "A605",
+  "deck": "A",
+  "year": 1512,
+  "region": "Europe",
+  "name": "The Sistine Chapel ceiling",
+  "tags": "painting",
+  "value": 8,
+  "blurb": "Michelangelo finished painting the chapel ceiling after four years of work.",
+  "src": "Sistine Chapel ceiling",
+  "checks": [
+   "1512"
+  ]
+ },
+ {
+  "id": "A606",
+  "deck": "A",
+  "year": 1597,
+  "region": "Europe",
+  "name": "Romeo and Juliet is printed",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Shakespeare's tragedy of young lovers was first printed in 1597.",
+  "src": "Romeo and Juliet",
+  "checks": [
+   "1597"
+  ]
+ },
+ {
+  "id": "A607",
+  "deck": "A",
+  "year": 1592,
+  "region": "Asia",
+  "name": "Journey to the West",
+  "tags": "book",
+  "value": 5,
+  "blurb": "The tale of the Monkey King's travels became one of China's great classic novels.",
+  "src": "Journey to the West",
+  "checks": [
+   "1592"
+  ]
+ },
+ {
+  "id": "A608",
+  "deck": "A",
+  "year": 1459,
+  "region": "Europe",
+  "name": "Topkapı Palace is begun",
+  "tags": "building",
+  "value": 3,
+  "blurb": "Mehmed II began the great palace of the Ottoman sultans in Istanbul.",
+  "src": "Topkapı Palace",
+  "checks": [
+   "1459"
+  ]
+ },
+ {
+  "id": "A609",
+  "deck": "A",
+  "year": 1450,
+  "region": "Latin America",
+  "name": "Machu Picchu is built",
+  "tags": "building",
+  "value": 8,
+  "blurb": "The Inca built the mountaintop estate in the Andes around 1450.",
+  "src": "Machu Picchu",
+  "checks": [
+   "1450"
+  ]
+ },
+ {
+  "id": "A610",
+  "deck": "A",
+  "year": 1572,
+  "region": "Asia",
+  "name": "Humayun's Tomb is completed",
+  "tags": "building",
+  "value": 3,
+  "blurb": "The garden tomb in Delhi inspired later Mughal buildings, including the Taj Mahal.",
+  "src": "Humayun's tomb",
+  "checks": [
+   "1570"
+  ]
+ },
+ {
+  "id": "A611",
+  "deck": "A",
+  "year": 1550,
+  "region": "Europe",
+  "name": "Vasari's Lives of the Artists",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Giorgio Vasari wrote biographies of the great painters and sculptors, beginning the study of art history.",
+  "src": "Lives of the Most Excellent Painters, Sculptors, and Architects",
+  "checks": [
+   "1550"
+  ]
+ },
+ {
+  "id": "E601",
+  "deck": "E",
+  "year": 1488,
+  "region": "Africa",
+  "name": "Dias rounds the Cape of Good Hope",
+  "tags": "voyage first",
+  "value": 5,
+  "blurb": "Bartolomeu Dias sailed around Africa's southern tip.",
+  "src": "Bartolomeu Dias",
+  "checks": [
+   "1488"
+  ]
+ },
+ {
+  "id": "E602",
+  "deck": "E",
+  "year": 1492,
+  "region": "Latin America",
+  "name": "Columbus reaches the Americas",
+  "tags": "voyage",
+  "value": 8,
+  "blurb": "Christopher Columbus landed in the Bahamas on October 12.",
+  "src": "Voyages of Christopher Columbus",
+  "checks": [
+   "1492"
+  ]
+ },
+ {
+  "id": "E603",
+  "deck": "E",
+  "year": 1498,
+  "region": "Asia",
+  "name": "Vasco da Gama reaches India",
+  "tags": "voyage trade first",
+  "value": 8,
+  "blurb": "He sailed around Africa to Calicut, opening a sea route from Europe to India.",
+  "src": "Vasco da Gama",
+  "checks": [
+   "1498"
+  ]
+ },
+ {
+  "id": "E604",
+  "deck": "E",
+  "year": 1500,
+  "region": "Latin America",
+  "name": "Cabral reaches Brazil",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "Pedro Álvares Cabral's fleet landed on the coast of Brazil.",
+  "src": "Pedro Álvares Cabral",
+  "checks": [
+   "1500"
+  ]
+ },
+ {
+  "id": "E605",
+  "deck": "E",
+  "year": 1513,
+  "region": "Latin America",
+  "name": "Balboa sees the Pacific",
+  "tags": "voyage first",
+  "value": 3,
+  "blurb": "Vasco Núñez de Balboa crossed Panama and became the first European to see the Pacific from the Americas.",
+  "src": "Vasco Núñez de Balboa",
+  "checks": [
+   "1513"
+  ]
+ },
+ {
+  "id": "E606",
+  "deck": "E",
+  "year": 1522,
+  "region": "Global",
+  "name": "The first voyage around the world",
+  "tags": "voyage first record",
+  "value": 8,
+  "blurb": "Magellan's expedition returned to Spain with 18 survivors after three years; Magellan died on the way.",
+  "src": "Magellan expedition",
+  "checks": [
+   "1522",
+   "18"
+  ]
+ },
+ {
+  "id": "E607",
+  "deck": "E",
+  "year": 1497,
+  "region": "North America",
+  "name": "Cabot reaches Newfoundland",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "John Cabot sailed from England to the coast of North America.",
+  "src": "John Cabot",
+  "checks": [
+   "1497"
+  ]
+ },
+ {
+  "id": "E608",
+  "deck": "E",
+  "year": 1535,
+  "region": "North America",
+  "name": "Cartier sails up the St. Lawrence",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "Jacques Cartier reached the village of Hochelaga, now Montreal.",
+  "src": "Jacques Cartier",
+  "checks": [
+   "1535"
+  ]
+ },
+ {
+  "id": "E609",
+  "deck": "E",
+  "year": 1565,
+  "region": "Global",
+  "name": "The Manila galleons",
+  "tags": "trade first",
+  "value": 5,
+  "blurb": "Spanish ships began crossing the Pacific between Manila and Acapulco, linking Asia and the Americas.",
+  "src": "Manila galleon",
+  "checks": [
+   "1565"
+  ]
+ },
+ {
+  "id": "E610",
+  "deck": "E",
+  "year": 1545,
+  "region": "Latin America",
+  "name": "Silver at Potosí",
+  "tags": "trade",
+  "value": 5,
+  "blurb": "Silver from a mountain in the Andes poured into trade routes that spanned the globe.",
+  "src": "Potosí",
+  "checks": [
+   "1545"
+  ]
+ },
+ {
+  "id": "E611",
+  "deck": "E",
+  "year": 1543,
+  "region": "Asia",
+  "name": "Portuguese traders reach Japan",
+  "tags": "voyage first",
+  "value": 3,
+  "blurb": "Portuguese traders landed on Tanegashima and brought the first European firearms to Japan.",
+  "src": "Tanegashima",
+  "checks": [
+   "1543"
+  ]
+ },
+ {
+  "id": "E612",
+  "deck": "E",
+  "year": 1595,
+  "region": "Asia",
+  "name": "The first Dutch voyage to the East Indies",
+  "tags": "trade voyage",
+  "value": 3,
+  "blurb": "Dutch ships set out for Java, beginning Dutch trade in Asia.",
+  "src": "First Dutch Expedition to Indonesia",
+  "checks": [
+   "1595"
+  ]
+ },
+ {
+  "id": "E613",
+  "deck": "E",
+  "year": 1455,
+  "region": "Europe",
+  "name": "Istanbul's Grand Bazaar",
+  "tags": "trade building",
+  "value": 3,
+  "blurb": "Mehmed II began the covered market, one of the oldest and largest in the world.",
+  "src": "Grand Bazaar, Istanbul",
+  "checks": [
+   "1455"
+  ]
+ },
+ {
+  "id": "I601",
+  "deck": "I",
+  "year": 1517,
+  "region": "Europe",
+  "name": "Luther's Ninety-five Theses",
+  "tags": "",
+  "value": 8,
+  "blurb": "Martin Luther's challenge to the Church began the Protestant Reformation.",
+  "src": "Ninety-five Theses",
+  "checks": [
+   "1517"
+  ]
+ },
+ {
+  "id": "I602",
+  "deck": "I",
+  "year": 1516,
+  "region": "Europe",
+  "name": "Utopia is published",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Thomas More imagined an ideal island society.",
+  "src": "Utopia (book)",
+  "checks": [
+   "1516"
+  ]
+ },
+ {
+  "id": "I603",
+  "deck": "I",
+  "year": 1513,
+  "region": "Europe",
+  "name": "Machiavelli's The Prince",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Niccolò Machiavelli wrote a frank guide to gaining and keeping power.",
+  "src": "The Prince",
+  "checks": [
+   "1513"
+  ]
+ },
+ {
+  "id": "I604",
+  "deck": "I",
+  "year": 1496,
+  "region": "Asia",
+  "name": "Guru Nanak's calling",
+  "tags": "",
+  "value": 5,
+  "blurb": "Guru Nanak began teaching the path that became Sikhism.",
+  "src": "Guru Nanak",
+  "checks": [
+   "1499"
+  ]
+ },
+ {
+  "id": "I605",
+  "deck": "I",
+  "year": 1580,
+  "region": "Europe",
+  "name": "Montaigne's Essays",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Michel de Montaigne invented the personal essay.",
+  "src": "Essays (Montaigne)",
+  "checks": [
+   "1580"
+  ]
+ },
+ {
+  "id": "I606",
+  "deck": "I",
+  "year": 1550,
+  "region": "Latin America",
+  "name": "The Valladolid debate",
+  "tags": "rights",
+  "value": 3,
+  "blurb": "Bartolomé de las Casas argued in Spain for the rights of the Indigenous peoples of the Americas.",
+  "src": "Valladolid debate",
+  "checks": [
+   "1550"
+  ]
+ },
+ {
+  "id": "I607",
+  "deck": "I",
+  "year": 1582,
+  "region": "Asia",
+  "name": "Matteo Ricci reaches China",
+  "tags": "",
+  "value": 3,
+  "blurb": "The Jesuit scholar began decades of exchange between Chinese and European learning.",
+  "src": "Matteo Ricci",
+  "checks": [
+   "1582"
+  ]
+ },
+ {
+  "id": "I608",
+  "deck": "I",
+  "year": 1575,
+  "region": "Asia",
+  "name": "Akbar's house of debate",
+  "tags": "",
+  "value": 3,
+  "blurb": "Akbar built the Ibadat Khana, where scholars of many faiths debated.",
+  "src": "Ibadat Khana",
+  "checks": [
+   "1575"
+  ]
+ },
+ {
+  "id": "I609",
+  "deck": "I",
+  "year": 1534,
+  "region": "Europe",
+  "name": "The Act of Supremacy",
+  "tags": "law",
+  "value": 3,
+  "blurb": "Henry VIII made himself head of the Church of England.",
+  "src": "Acts of Supremacy",
+  "checks": [
+   "1534"
+  ]
+ }
+]

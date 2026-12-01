@@ -1,0 +1,1136 @@
+[
+ {
+  "id": "L36",
+  "deck": "L",
+  "year": 1821,
+  "region": "Latin America",
+  "name": "Mexico wins independence",
+  "tags": "independence",
+  "value": 5,
+  "blurb": "The Army of the Three Guarantees entered Mexico City on September 27, ending Spanish rule.",
+  "src": "Mexican War of Independence",
+  "checks": [
+   "Three Guarantees"
+  ]
+ },
+ {
+  "id": "L37",
+  "deck": "L",
+  "year": 1822,
+  "region": "Latin America",
+  "name": "Brazil declares independence",
+  "tags": "independence",
+  "value": 5,
+  "blurb": "Prince Pedro declared Brazil independent from Portugal on September 7.",
+  "src": "Independence of Brazil",
+  "checks": [
+   "7 September 1822"
+  ]
+ },
+ {
+  "id": "L38",
+  "deck": "L",
+  "year": 1832,
+  "region": "Europe",
+  "name": "The Great Reform Act",
+  "tags": "election law",
+  "value": 3,
+  "blurb": "Britain redrew its voting map and gave the vote to more middle-class men.",
+  "src": "Reform Act 1832",
+  "checks": [
+   "1832"
+  ]
+ },
+ {
+  "id": "L39",
+  "deck": "L",
+  "year": 1834,
+  "region": "Global",
+  "name": "Britain abolishes slavery",
+  "tags": "rights law",
+  "value": 5,
+  "blurb": "The Slavery Abolition Act took effect on August 1, 1834, though freed people in most colonies were held as unpaid 'apprentices' for several more years.",
+  "src": "Slavery Abolition Act 1833",
+  "checks": [
+   "1 August 1834"
+  ]
+ },
+ {
+  "id": "L40",
+  "deck": "L",
+  "year": 1848,
+  "region": "North America",
+  "name": "The Seneca Falls Convention",
+  "tags": "women rights first",
+  "value": 5,
+  "blurb": "The first women's rights convention in the U.S. met in New York State on July 19 and 20.",
+  "src": "Seneca Falls Convention",
+  "checks": [
+   "July 19"
+  ]
+ },
+ {
+  "id": "L41",
+  "deck": "L",
+  "year": 1848,
+  "region": "Europe",
+  "name": "The Revolutions of 1848",
+  "tags": "revolution",
+  "value": 5,
+  "blurb": "Uprisings for democracy and national unity spread across dozens of European states.",
+  "src": "Revolutions of 1848",
+  "checks": [
+   "1848"
+  ]
+ },
+ {
+  "id": "L42",
+  "deck": "L",
+  "year": 1858,
+  "region": "North America",
+  "name": "The Lincoln–Douglas debates",
+  "tags": "speech election",
+  "value": 5,
+  "blurb": "Abraham Lincoln and Stephen Douglas debated slavery in seven Illinois towns while running for the Senate.",
+  "src": "Lincoln–Douglas debates",
+  "checks": [
+   "seven"
+  ]
+ },
+ {
+  "id": "L43",
+  "deck": "L",
+  "year": 1861,
+  "region": "Europe",
+  "name": "Russia frees the serfs",
+  "tags": "rights law",
+  "value": 5,
+  "blurb": "Tsar Alexander II's decree freed some 23 million serfs.",
+  "src": "Emancipation reform of 1861",
+  "checks": [
+   "23 million"
+  ]
+ },
+ {
+  "id": "L44",
+  "deck": "L",
+  "year": 1863,
+  "region": "North America",
+  "name": "The Gettysburg Address",
+  "tags": "president speech",
+  "value": 8,
+  "blurb": "Abraham Lincoln's speech of fewer than 300 words became one of the most famous in history.",
+  "src": "Gettysburg Address",
+  "checks": [
+   "November 19, 1863"
+  ]
+ },
+ {
+  "id": "L45",
+  "deck": "L",
+  "year": 1865,
+  "region": "North America",
+  "name": "The 13th Amendment",
+  "tags": "rights law",
+  "value": 8,
+  "blurb": "Ratified in December, it abolished slavery throughout the United States.",
+  "src": "Thirteenth Amendment to the United States Constitution",
+  "checks": [
+   "December 6, 1865"
+  ]
+ },
+ {
+  "id": "L46",
+  "deck": "L",
+  "year": 1868,
+  "region": "Asia",
+  "name": "The Meiji Restoration",
+  "tags": "revolution",
+  "value": 5,
+  "blurb": "Power returned to Japan's emperor, launching rapid modernization.",
+  "src": "Meiji Restoration",
+  "checks": [
+   "1868"
+  ]
+ },
+ {
+  "id": "L47",
+  "deck": "L",
+  "year": 1871,
+  "region": "Europe",
+  "name": "Germany is unified",
+  "tags": "",
+  "value": 5,
+  "blurb": "The German Empire was proclaimed in the Hall of Mirrors at Versailles on January 18.",
+  "src": "Proclamation of the German Empire",
+  "checks": [
+   "18 January 1871"
+  ]
+ },
+ {
+  "id": "L48",
+  "deck": "L",
+  "year": 1885,
+  "region": "Asia",
+  "name": "The Indian National Congress is founded",
+  "tags": "independence rights",
+  "value": 3,
+  "blurb": "It first met in Bombay on December 28 and later led the movement for independence.",
+  "src": "Indian National Congress",
+  "checks": [
+   "28 December 1885"
+  ]
+ },
+ {
+  "id": "L49",
+  "deck": "L",
+  "year": 1888,
+  "region": "Latin America",
+  "name": "Brazil abolishes slavery",
+  "tags": "rights law",
+  "value": 5,
+  "blurb": "Princess Isabel signed the Golden Law on May 13, freeing all enslaved people in Brazil.",
+  "src": "Lei Áurea",
+  "checks": [
+   "13 May 1888"
+  ]
+ },
+ {
+  "id": "L50",
+  "deck": "L",
+  "year": 1893,
+  "region": "Oceania",
+  "name": "New Zealand women win the vote",
+  "tags": "women election rights first",
+  "value": 8,
+  "blurb": "New Zealand became the first self-governing country to give women the vote, on September 19.",
+  "src": "Women's suffrage in New Zealand",
+  "checks": [
+   "19 September 1893"
+  ]
+ },
+ {
+  "id": "W37",
+  "deck": "W",
+  "year": 1815,
+  "region": "Europe",
+  "name": "The Battle of Waterloo",
+  "tags": "",
+  "value": 8,
+  "blurb": "Wellington and Blücher defeated Napoleon in Belgium on June 18.",
+  "src": "Battle of Waterloo",
+  "checks": [
+   "18 June 1815"
+  ]
+ },
+ {
+  "id": "W38",
+  "deck": "W",
+  "year": 1815,
+  "region": "Europe",
+  "name": "The Congress of Vienna",
+  "tags": "treaty peace",
+  "value": 5,
+  "blurb": "European powers redrew the map after Napoleon and kept a long peace.",
+  "src": "Congress of Vienna",
+  "checks": [
+   "1815"
+  ]
+ },
+ {
+  "id": "W39",
+  "deck": "W",
+  "year": 1819,
+  "region": "Latin America",
+  "name": "The Battle of Boyacá",
+  "tags": "independence",
+  "value": 3,
+  "blurb": "Simón Bolívar's victory on August 7 opened the way to independence for what is now Colombia.",
+  "src": "Battle of Boyacá",
+  "checks": [
+   "7 August 1819"
+  ]
+ },
+ {
+  "id": "W40",
+  "deck": "W",
+  "year": 1842,
+  "region": "Asia",
+  "name": "The Treaty of Nanking",
+  "tags": "treaty",
+  "value": 3,
+  "blurb": "It ended the First Opium War and gave Hong Kong Island to Britain.",
+  "src": "Treaty of Nanking",
+  "checks": [
+   "Hong Kong"
+  ]
+ },
+ {
+  "id": "W41",
+  "deck": "W",
+  "year": 1854,
+  "region": "Europe",
+  "name": "The Charge of the Light Brigade",
+  "tags": "",
+  "value": 3,
+  "blurb": "A mistaken order sent British cavalry into Russian guns at Balaclava in the Crimean War.",
+  "src": "Charge of the Light Brigade",
+  "checks": [
+   "25 October 1854"
+  ]
+ },
+ {
+  "id": "W42",
+  "deck": "W",
+  "year": 1856,
+  "region": "Europe",
+  "name": "The Treaty of Paris",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "Signed on March 30, it ended the Crimean War.",
+  "src": "Treaty of Paris (1856)",
+  "checks": [
+   "30 March 1856"
+  ]
+ },
+ {
+  "id": "W43",
+  "deck": "W",
+  "year": 1861,
+  "region": "North America",
+  "name": "The American Civil War begins",
+  "tags": "",
+  "value": 5,
+  "blurb": "Confederate guns fired on Fort Sumter in South Carolina on April 12.",
+  "src": "Battle of Fort Sumter",
+  "checks": [
+   "April 12, 1861"
+  ]
+ },
+ {
+  "id": "W44",
+  "deck": "W",
+  "year": 1863,
+  "region": "Global",
+  "name": "The Red Cross is founded",
+  "tags": "peace first",
+  "value": 5,
+  "blurb": "A committee in Geneva, inspired by Henry Dunant, began what became the International Red Cross.",
+  "src": "International Committee of the Red Cross",
+  "checks": [
+   "Dunant"
+  ]
+ },
+ {
+  "id": "W45",
+  "deck": "W",
+  "year": 1864,
+  "region": "Global",
+  "name": "The first Geneva Convention",
+  "tags": "treaty peace first",
+  "value": 5,
+  "blurb": "Nations agreed to protect wounded soldiers and the medics who treat them.",
+  "src": "First Geneva Convention",
+  "checks": [
+   "22 August 1864"
+  ]
+ },
+ {
+  "id": "W46",
+  "deck": "W",
+  "year": 1865,
+  "region": "North America",
+  "name": "Surrender at Appomattox",
+  "tags": "peace",
+  "value": 8,
+  "blurb": "Robert E. Lee surrendered to Ulysses S. Grant on April 9, ending the Civil War's main fighting.",
+  "src": "Battle of Appomattox Court House",
+  "checks": [
+   "April 9, 1865"
+  ]
+ },
+ {
+  "id": "W47",
+  "deck": "W",
+  "year": 1870,
+  "region": "Latin America",
+  "name": "The Paraguayan War ends",
+  "tags": "peace",
+  "value": 3,
+  "blurb": "The war between Paraguay and the alliance of Brazil, Argentina and Uruguay ended on March 1.",
+  "src": "Paraguayan War",
+  "checks": [
+   "1 March 1870"
+  ]
+ },
+ {
+  "id": "W48",
+  "deck": "W",
+  "year": 1870,
+  "region": "Europe",
+  "name": "The Battle of Sedan",
+  "tags": "",
+  "value": 3,
+  "blurb": "Prussian-led forces captured the French emperor Napoleon III on September 2.",
+  "src": "Battle of Sedan",
+  "checks": [
+   "Napoleon III"
+  ]
+ },
+ {
+  "id": "W49",
+  "deck": "W",
+  "year": 1896,
+  "region": "Africa",
+  "name": "The Battle of Adwa",
+  "tags": "independence",
+  "value": 8,
+  "blurb": "Ethiopia defeated an invading Italian army on March 1, keeping its independence.",
+  "src": "Battle of Adwa",
+  "checks": [
+   "1 March 1896"
+  ]
+ },
+ {
+  "id": "W50",
+  "deck": "W",
+  "year": 1899,
+  "region": "Global",
+  "name": "The First Hague Peace Conference",
+  "tags": "treaty peace first",
+  "value": 3,
+  "blurb": "Twenty-six nations met in The Hague to set rules for war and for settling disputes.",
+  "src": "Hague Conventions of 1899 and 1907",
+  "checks": [
+   "26"
+  ]
+ },
+ {
+  "id": "S41",
+  "deck": "S",
+  "year": 1816,
+  "region": "Europe",
+  "name": "The stethoscope",
+  "tags": "medicine invention",
+  "value": 3,
+  "blurb": "René Laennec rolled up paper to listen to a patient's heart, then built a wooden tube.",
+  "src": "Stethoscope",
+  "checks": [
+   "Laennec"
+  ]
+ },
+ {
+  "id": "S42",
+  "deck": "S",
+  "year": 1827,
+  "region": "Europe",
+  "name": "The oldest surviving photograph",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "Nicéphore Niépce captured the view from his window in France, with an exposure of hours or even days.",
+  "src": "View from the Window at Le Gras",
+  "checks": [
+   "1827"
+  ]
+ },
+ {
+  "id": "S43",
+  "deck": "S",
+  "year": 1831,
+  "region": "Europe",
+  "name": "Faraday's electromagnetic induction",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Michael Faraday showed that a moving magnet can create an electric current.",
+  "src": "Electromagnetic induction",
+  "checks": [
+   "1831"
+  ]
+ },
+ {
+  "id": "S44",
+  "deck": "S",
+  "year": 1844,
+  "region": "North America",
+  "name": "Morse's telegraph",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "Samuel Morse sent \"What hath God wrought\" from Washington to Baltimore on May 24.",
+  "src": "What hath God wrought",
+  "checks": [
+   "May 24, 1844"
+  ]
+ },
+ {
+  "id": "S45",
+  "deck": "S",
+  "year": 1846,
+  "region": "North America",
+  "name": "Ether anesthesia",
+  "tags": "medicine first",
+  "value": 5,
+  "blurb": "A public operation in Boston on October 16 showed that surgery could be painless.",
+  "src": "Ether Dome",
+  "checks": [
+   "October 16, 1846"
+  ]
+ },
+ {
+  "id": "S46",
+  "deck": "S",
+  "year": 1854,
+  "region": "Europe",
+  "name": "John Snow's cholera map",
+  "tags": "medicine discovery",
+  "value": 5,
+  "blurb": "Mapping deaths around a London water pump, Snow showed that cholera spread through water.",
+  "src": "1854 Broad Street cholera outbreak",
+  "checks": [
+   "Snow"
+  ]
+ },
+ {
+  "id": "S47",
+  "deck": "S",
+  "year": 1858,
+  "region": "Global",
+  "name": "The first transatlantic telegraph cable",
+  "tags": "invention first",
+  "value": 3,
+  "blurb": "Queen Victoria and President Buchanan traded messages, though the cable failed within weeks.",
+  "src": "Transatlantic telegraph cable",
+  "checks": [
+   "Buchanan"
+  ]
+ },
+ {
+  "id": "S48",
+  "deck": "S",
+  "year": 1859,
+  "region": "Europe",
+  "name": "On the Origin of Species",
+  "tags": "discovery",
+  "value": 8,
+  "blurb": "Charles Darwin published his theory of evolution by natural selection on November 24.",
+  "src": "On the Origin of Species",
+  "checks": [
+   "24 November 1859"
+  ]
+ },
+ {
+  "id": "S49",
+  "deck": "S",
+  "year": 1869,
+  "region": "Europe",
+  "name": "The periodic table",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Dmitri Mendeleev arranged the elements by their properties, and used gaps in his table to predict elements not yet found.",
+  "src": "History of the periodic table",
+  "checks": [
+   "1869"
+  ]
+ },
+ {
+  "id": "S50",
+  "deck": "S",
+  "year": 1876,
+  "region": "North America",
+  "name": "The first telephone call",
+  "tags": "invention first",
+  "value": 8,
+  "blurb": "Alexander Graham Bell said, \"Mr. Watson, come here,\" on March 10.",
+  "src": "Alexander Graham Bell",
+  "checks": [
+   "March 10, 1876"
+  ]
+ },
+ {
+  "id": "S51",
+  "deck": "S",
+  "year": 1879,
+  "region": "North America",
+  "name": "Edison's light bulb",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Thomas Edison's team made a carbon-filament bulb that glowed for many hours.",
+  "src": "Incandescent light bulb",
+  "checks": [
+   "1879"
+  ]
+ },
+ {
+  "id": "S52",
+  "deck": "S",
+  "year": 1881,
+  "region": "Latin America",
+  "name": "Mosquitoes and yellow fever",
+  "tags": "medicine discovery",
+  "value": 3,
+  "blurb": "Cuban doctor Carlos Finlay proposed that mosquitoes spread yellow fever.",
+  "src": "Carlos Finlay",
+  "checks": [
+   "1881"
+  ]
+ },
+ {
+  "id": "S53",
+  "deck": "S",
+  "year": 1885,
+  "region": "Europe",
+  "name": "Pasteur's rabies vaccine",
+  "tags": "medicine first",
+  "value": 5,
+  "blurb": "Louis Pasteur saved nine-year-old Joseph Meister, who had been bitten by a rabid dog.",
+  "src": "Joseph Meister",
+  "checks": [
+   "1885"
+  ]
+ },
+ {
+  "id": "S54",
+  "deck": "S",
+  "year": 1894,
+  "region": "Asia",
+  "name": "The plague bacterium is found",
+  "tags": "medicine discovery",
+  "value": 3,
+  "blurb": "During an outbreak in Hong Kong, Kitasato Shibasaburō and Alexandre Yersin, working separately, both reported the bacterium behind plague.",
+  "src": "Kitasato Shibasaburō",
+  "checks": [
+   "1894"
+  ]
+ },
+ {
+  "id": "S55",
+  "deck": "S",
+  "year": 1895,
+  "region": "Europe",
+  "name": "X-rays are discovered",
+  "tags": "discovery medicine",
+  "value": 8,
+  "blurb": "Wilhelm Röntgen's famous early X-ray image showed the bones of his wife's hand.",
+  "src": "Wilhelm Röntgen",
+  "checks": [
+   "8 November 1895"
+  ]
+ },
+ {
+  "id": "P40",
+  "deck": "P",
+  "year": 1829,
+  "region": "Europe",
+  "name": "The first Boat Race",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Oxford beat Cambridge in their first rowing race, at Henley-on-Thames.",
+  "src": "The Boat Race 1829",
+  "checks": [
+   "Henley"
+  ]
+ },
+ {
+  "id": "P41",
+  "deck": "P",
+  "year": 1851,
+  "region": "Europe",
+  "name": "The first America's Cup",
+  "tags": "first",
+  "value": 5,
+  "blurb": "The schooner America beat the British fleet in a race around the Isle of Wight.",
+  "src": "America's Cup",
+  "checks": [
+   "Isle of Wight"
+  ]
+ },
+ {
+  "id": "P42",
+  "deck": "P",
+  "year": 1858,
+  "region": "Oceania",
+  "name": "The first Australian rules match",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Two Melbourne schools played a game that grew into Australian football.",
+  "src": "Origins of Australian rules football",
+  "checks": [
+   "Scotch College"
+  ]
+ },
+ {
+  "id": "P43",
+  "deck": "P",
+  "year": 1859,
+  "region": "North America",
+  "name": "Blondin crosses Niagara Falls",
+  "tags": "record",
+  "value": 5,
+  "blurb": "Charles Blondin walked a tightrope over the Niagara Gorge on June 30.",
+  "src": "Charles Blondin",
+  "checks": [
+   "30 June 1859"
+  ]
+ },
+ {
+  "id": "P44",
+  "deck": "P",
+  "year": 1863,
+  "region": "Europe",
+  "name": "The Football Association is founded",
+  "tags": "soccer first",
+  "value": 5,
+  "blurb": "Clubs meeting in a London tavern agreed on the first common rules of soccer.",
+  "src": "The Football Association",
+  "checks": [
+   "26 October 1863"
+  ]
+ },
+ {
+  "id": "P45",
+  "deck": "P",
+  "year": 1869,
+  "region": "North America",
+  "name": "The first college football game",
+  "tags": "football first",
+  "value": 3,
+  "blurb": "Rutgers beat Princeton 6–4 in New Jersey on November 6.",
+  "src": "1869 Princeton vs. Rutgers football game",
+  "checks": [
+   "6–4"
+  ]
+ },
+ {
+  "id": "P46",
+  "deck": "P",
+  "year": 1877,
+  "region": "Europe",
+  "name": "The first Wimbledon",
+  "tags": "tennis first",
+  "value": 3,
+  "blurb": "Spencer Gore won the first lawn tennis championship in London.",
+  "src": "1877 Wimbledon Championship",
+  "checks": [
+   "Spencer Gore"
+  ]
+ },
+ {
+  "id": "P47",
+  "deck": "P",
+  "year": 1877,
+  "region": "Oceania",
+  "name": "The first Test cricket match",
+  "tags": "cricket first",
+  "value": 5,
+  "blurb": "Australia beat England in Melbourne in March.",
+  "src": "Test cricket",
+  "checks": [
+   "1877"
+  ]
+ },
+ {
+  "id": "P48",
+  "deck": "P",
+  "year": 1882,
+  "region": "Asia",
+  "name": "Judo is founded",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Kanō Jigorō opened the Kodokan in Tokyo to teach his new martial art.",
+  "src": "Kodokan Judo Institute",
+  "checks": [
+   "1882"
+  ]
+ },
+ {
+  "id": "P49",
+  "deck": "P",
+  "year": 1891,
+  "region": "North America",
+  "name": "Basketball is invented",
+  "tags": "first",
+  "value": 5,
+  "blurb": "James Naismith nailed peach baskets to a gym balcony in Springfield, Massachusetts.",
+  "src": "James Naismith",
+  "checks": [
+   "peach"
+  ]
+ },
+ {
+  "id": "P50",
+  "deck": "P",
+  "year": 1896,
+  "region": "Europe",
+  "name": "The first modern Olympics",
+  "tags": "olympics first",
+  "value": 8,
+  "blurb": "Athletes from 14 nations met in Athens in April.",
+  "src": "1896 Summer Olympics",
+  "checks": [
+   "14"
+  ]
+ },
+ {
+  "id": "A31",
+  "deck": "A",
+  "year": 1818,
+  "region": "Europe",
+  "name": "Frankenstein is published",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Mary Shelley's novel, begun when she was 18, was published anonymously in London.",
+  "src": "Frankenstein",
+  "checks": [
+   "anonymously"
+  ]
+ },
+ {
+  "id": "A32",
+  "deck": "A",
+  "year": 1824,
+  "region": "Europe",
+  "name": "Beethoven's Ninth premieres",
+  "tags": "music",
+  "value": 8,
+  "blurb": "The deaf composer had to be turned around to see the audience applauding in Vienna.",
+  "src": "Symphony No. 9 (Beethoven)",
+  "checks": [
+   "7 May 1824"
+  ]
+ },
+ {
+  "id": "A33",
+  "deck": "A",
+  "year": 1831,
+  "region": "Asia",
+  "name": "Hokusai's Great Wave",
+  "tags": "painting",
+  "value": 5,
+  "blurb": "The woodblock print of a towering wave off Kanagawa became one of Japan's most famous images.",
+  "src": "The Great Wave off Kanagawa",
+  "checks": [
+   "1831"
+  ]
+ },
+ {
+  "id": "A34",
+  "deck": "A",
+  "year": 1843,
+  "region": "Europe",
+  "name": "A Christmas Carol is published",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Charles Dickens's story of Scrooge sold out its first printing by Christmas Eve.",
+  "src": "A Christmas Carol",
+  "checks": [
+   "19 December 1843"
+  ]
+ },
+ {
+  "id": "A35",
+  "deck": "A",
+  "year": 1851,
+  "region": "North America",
+  "name": "Moby-Dick is published",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Herman Melville's whaling novel sold poorly at first, then became a classic.",
+  "src": "Moby-Dick",
+  "checks": [
+   "1851"
+  ]
+ },
+ {
+  "id": "A36",
+  "deck": "A",
+  "year": 1851,
+  "region": "Europe",
+  "name": "The Great Exhibition opens",
+  "tags": "building first",
+  "value": 8,
+  "blurb": "Queen Victoria opened the exhibition on May 1 in the Crystal Palace, a vast hall of iron and glass in Hyde Park.",
+  "src": "Great Exhibition",
+  "checks": [
+   "1 May"
+  ]
+ },
+ {
+  "id": "A37",
+  "deck": "A",
+  "year": 1853,
+  "region": "Europe",
+  "name": "La traviata premieres",
+  "tags": "music",
+  "value": 3,
+  "blurb": "Verdi's opera opened in Venice on March 6, and Verdi himself called the night a fiasco.",
+  "src": "La traviata",
+  "checks": [
+   "6 March 1853"
+  ]
+ },
+ {
+  "id": "A38",
+  "deck": "A",
+  "year": 1859,
+  "region": "Europe",
+  "name": "Big Ben rings out",
+  "tags": "building",
+  "value": 3,
+  "blurb": "The great bell in the new clock tower at Westminster began striking the hours.",
+  "src": "Big Ben",
+  "checks": [
+   "1859"
+  ]
+ },
+ {
+  "id": "A39",
+  "deck": "A",
+  "year": 1865,
+  "region": "Europe",
+  "name": "Alice's Adventures in Wonderland",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Lewis Carroll's story of Alice down the rabbit hole was published in November.",
+  "src": "Alice's Adventures in Wonderland",
+  "checks": [
+   "1865|november"
+  ]
+ },
+ {
+  "id": "A40",
+  "deck": "A",
+  "year": 1874,
+  "region": "Europe",
+  "name": "The first Impressionist exhibition",
+  "tags": "painting first",
+  "value": 5,
+  "blurb": "Monet, Renoir, Degas and friends showed their work in Paris, and a critic mocked them as \"Impressionists.\"",
+  "src": "Impressionism",
+  "checks": [
+   "1874"
+  ]
+ },
+ {
+  "id": "A41",
+  "deck": "A",
+  "year": 1886,
+  "region": "North America",
+  "name": "The Statue of Liberty is dedicated",
+  "tags": "building",
+  "value": 8,
+  "blurb": "A gift from France, it was unveiled in New York Harbor on October 28.",
+  "src": "Statue of Liberty",
+  "checks": [
+   "October 28, 1886"
+  ]
+ },
+ {
+  "id": "A42",
+  "deck": "A",
+  "year": 1889,
+  "region": "Europe",
+  "name": "The Eiffel Tower opens",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "Built for the Paris world's fair, it became the tallest structure in the world.",
+  "src": "Eiffel Tower",
+  "checks": [
+   "1889"
+  ]
+ },
+ {
+  "id": "A43",
+  "deck": "A",
+  "year": 1895,
+  "region": "Europe",
+  "name": "The first film screening",
+  "tags": "film first",
+  "value": 5,
+  "blurb": "The Lumière brothers showed ten short films to a paying audience in Paris on December 28.",
+  "src": "Auguste and Louis Lumière",
+  "checks": [
+   "28 December 1895"
+  ]
+ },
+ {
+  "id": "E01",
+  "deck": "E",
+  "year": 1820,
+  "region": "Polar",
+  "name": "Antarctica is first sighted",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Russian and British expeditions sighted the frozen continent within days of each other.",
+  "src": "Discovery of Antarctica",
+  "checks": [
+   "1820"
+  ]
+ },
+ {
+  "id": "E02",
+  "deck": "E",
+  "year": 1825,
+  "region": "Europe",
+  "name": "The first public steam railway",
+  "tags": "railway trade first",
+  "value": 5,
+  "blurb": "The Stockton and Darlington Railway opened in England on September 27.",
+  "src": "Stockton and Darlington Railway",
+  "checks": [
+   "27 September 1825"
+  ]
+ },
+ {
+  "id": "E03",
+  "deck": "E",
+  "year": 1835,
+  "region": "Latin America",
+  "name": "Darwin reaches the Galápagos",
+  "tags": "voyage discovery",
+  "value": 5,
+  "blurb": "HMS Beagle reached the islands, where Darwin collected birds and heard that the giant tortoises differed from island to island.",
+  "src": "Second voyage of HMS Beagle",
+  "checks": [
+   "1835"
+  ]
+ },
+ {
+  "id": "E04",
+  "deck": "E",
+  "year": 1848,
+  "region": "North America",
+  "name": "The California Gold Rush",
+  "tags": "trade",
+  "value": 5,
+  "blurb": "Gold found at Sutter's Mill in January drew some 300,000 people to California.",
+  "src": "California gold rush",
+  "checks": [
+   "300,000"
+  ]
+ },
+ {
+  "id": "E05",
+  "deck": "E",
+  "year": 1853,
+  "region": "Asia",
+  "name": "Perry's Black Ships",
+  "tags": "trade voyage",
+  "value": 5,
+  "blurb": "U.S. warships arrived in Edo Bay and pressed Japan to open to foreign trade.",
+  "src": "Perry Expedition",
+  "checks": [
+   "1853"
+  ]
+ },
+ {
+  "id": "E06",
+  "deck": "E",
+  "year": 1855,
+  "region": "Africa",
+  "name": "Livingstone sees Victoria Falls",
+  "tags": "voyage discovery",
+  "value": 5,
+  "blurb": "David Livingstone named the great falls on the Zambezi after his queen.",
+  "src": "Victoria Falls",
+  "checks": [
+   "Livingstone"
+  ]
+ },
+ {
+  "id": "E07",
+  "deck": "E",
+  "year": 1860,
+  "region": "North America",
+  "name": "The Pony Express",
+  "tags": "trade first",
+  "value": 3,
+  "blurb": "Relay riders carried mail nearly 2,000 miles from Missouri to California in about ten days.",
+  "src": "Pony Express",
+  "checks": [
+   "10 days"
+  ]
+ },
+ {
+  "id": "E08",
+  "deck": "E",
+  "year": 1869,
+  "region": "Africa",
+  "name": "The Suez Canal opens",
+  "tags": "trade",
+  "value": 8,
+  "blurb": "The canal joined the Mediterranean and the Red Sea on November 17, cutting weeks off voyages to Asia.",
+  "src": "Suez Canal",
+  "checks": [
+   "17 November 1869"
+  ]
+ },
+ {
+  "id": "E09",
+  "deck": "E",
+  "year": 1869,
+  "region": "North America",
+  "name": "The golden spike",
+  "tags": "railway trade first",
+  "value": 5,
+  "blurb": "America's first transcontinental railroad was completed in Utah on May 10.",
+  "src": "Golden spike",
+  "checks": [
+   "May 10, 1869"
+  ]
+ },
+ {
+  "id": "E10",
+  "deck": "E",
+  "year": 1871,
+  "region": "Africa",
+  "name": "Stanley finds Livingstone",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "Henry Morton Stanley found the missing explorer at Ujiji, near Lake Tanganyika.",
+  "src": "Henry Morton Stanley",
+  "checks": [
+   "Ujiji"
+  ]
+ },
+ {
+  "id": "E11",
+  "deck": "E",
+  "year": 1872,
+  "region": "Oceania",
+  "name": "Australia's Overland Telegraph",
+  "tags": "trade invention",
+  "value": 3,
+  "blurb": "Finished in 1872, a line from Adelaide to Darwin joined Australia's cities to the undersea cable and the world's telegraph network.",
+  "src": "Australian Overland Telegraph Line",
+  "checks": [
+   "1872"
+  ]
+ },
+ {
+  "id": "E12",
+  "deck": "E",
+  "year": 1888,
+  "region": "Polar",
+  "name": "Nansen crosses Greenland",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Fridtjof Nansen's team made the first crossing of Greenland's ice cap, on skis.",
+  "src": "Fridtjof Nansen",
+  "checks": [
+   "Greenland"
+  ]
+ },
+ {
+  "id": "E13",
+  "deck": "E",
+  "year": 1890,
+  "region": "Global",
+  "name": "Nellie Bly circles the globe",
+  "tags": "voyage record women",
+  "value": 5,
+  "blurb": "The reporter went around the world in 72 days, beating the fictional record of 80.",
+  "src": "Nellie Bly",
+  "checks": [
+   "72 days"
+  ]
+ }
+]

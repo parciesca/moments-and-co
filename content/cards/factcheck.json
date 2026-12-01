@@ -1,0 +1,4332 @@
+{
+ "L04": {
+  "status": "confirmed",
+  "note": "Ghana independent on 6 March 1957",
+  "when": "2026-11-30"
+ },
+ "L09": {
+  "status": "confirmed",
+  "note": "quote from the 1961 inaugural address",
+  "when": "2026-11-30"
+ },
+ "L15": {
+  "status": "confirmed",
+  "note": "first female British prime minister",
+  "when": "2026-11-30"
+ },
+ "L16": {
+  "status": "confirmed",
+  "note": "Gorbachev resigned 25 December 1991; 15 independent states",
+  "when": "2026-11-30"
+ },
+ "W02": {
+  "status": "fixed",
+  "note": "page: 2 September was not the formal end of the war; blurb now says it ended the fighting",
+  "when": "2026-11-30"
+ },
+ "W03": {
+  "status": "confirmed",
+  "note": "signed by 50 of the 51 original members",
+  "when": "2026-11-30"
+ },
+ "W04": {
+  "status": "confirmed",
+  "note": "airlift over fifteen months, nearly two-thirds coal",
+  "when": "2026-11-30"
+ },
+ "W08": {
+  "status": "confirmed",
+  "note": "13-day confrontation, 16-28 October 1962",
+  "when": "2026-11-30"
+ },
+ "W09": {
+  "status": "fixed",
+  "note": "hotline was text only; blurb now says send messages",
+  "when": "2026-11-30"
+ },
+ "W10": {
+  "status": "confirmed",
+  "note": "banned all tests except underground; US, UK, USSR",
+  "when": "2026-11-30"
+ },
+ "W11": {
+  "status": "confirmed",
+  "note": "bars nuclear weapons in orbit and claiming the Moon",
+  "when": "2026-11-30"
+ },
+ "W12": {
+  "status": "confirmed",
+  "note": "ended the Vietnam War (duration not stated on page)",
+  "when": "2026-11-30"
+ },
+ "W13": {
+  "status": "confirmed",
+  "note": "ten-week war in the South Atlantic in 1982",
+  "when": "2026-11-30"
+ },
+ "W14": {
+  "status": "confirmed",
+  "note": "eliminated intermediate-range missiles, signed 8 Dec 1987",
+  "when": "2026-11-30"
+ },
+ "W15": {
+  "status": "confirmed",
+  "note": "UN-brokered ceasefire, 20 August 1988",
+  "when": "2026-11-30"
+ },
+ "W16": {
+  "status": "confirmed",
+  "note": "West Berliners climbed on top of the Wall",
+  "when": "2026-11-30"
+ },
+ "W17": {
+  "status": "confirmed",
+  "note": "officially reunited 3 October 1990",
+  "when": "2026-11-30"
+ },
+ "W18": {
+  "status": "confirmed",
+  "note": "prohibits stationing nuclear explosive devices; nuclear-powered ships banned",
+  "when": "2026-11-30"
+ },
+ "W19": {
+  "status": "fixed",
+  "note": "page: ended most of the violence of the Troubles; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "S01": {
+  "status": "fixed",
+  "note": "page: more than 30 short tons, 100 ft long; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "S02": {
+  "status": "confirmed",
+  "note": "first working point-contact transistor 1947 at Bell Labs",
+  "when": "2026-11-30"
+ },
+ "S03": {
+  "status": "confirmed",
+  "note": "first jetliner flight with fare-paying passengers, London-Johannesburg, 2 May 1952",
+  "when": "2026-11-30"
+ },
+ "S04": {
+  "status": "confirmed",
+  "note": "double helix based on others data incl. Franklin",
+  "when": "2026-11-30"
+ },
+ "S06": {
+  "status": "confirmed",
+  "note": "first artificial Earth satellite, radio pulses",
+  "when": "2026-11-30"
+ },
+ "S07": {
+  "status": "confirmed",
+  "note": "Maiman, flashlamp-pumped synthetic ruby, 16 May 1960",
+  "when": "2026-11-30"
+ },
+ "S08": {
+  "status": "fixed",
+  "note": "period 89 min; 108 min was launch to landing; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "S05": {
+  "status": "fixed",
+  "note": "Jonas Salk page: announced as safe on April 12, 1955; no church bells on page; blurb reworded, source now Jonas Salk",
+  "when": "2026-11-30"
+ },
+ "S09": {
+  "status": "confirmed",
+  "note": "48 orbits",
+  "when": "2026-11-30"
+ },
+ "S10": {
+  "status": "confirmed",
+  "note": "opened 1 Oct 1964 Tokyo-Shin-Osaka, timed with Olympics",
+  "when": "2026-11-30"
+ },
+ "S11": {
+  "status": "confirmed",
+  "note": "3 Dec 1967, Groote Schuur, Cape Town",
+  "when": "2026-11-30"
+ },
+ "S12": {
+  "status": "confirmed",
+  "note": "estimated 600 million viewers",
+  "when": "2026-11-30"
+ },
+ "S13": {
+  "status": "confirmed",
+  "note": "born Oldham, England, 1978",
+  "when": "2026-11-30"
+ },
+ "S14": {
+  "status": "confirmed",
+  "note": "first multi-channel implant operation, 1978",
+  "when": "2026-11-30"
+ },
+ "S15": {
+  "status": "confirmed",
+  "note": "WHO certified eradication 1980",
+  "when": "2026-11-30"
+ },
+ "S16": {
+  "status": "confirmed",
+  "note": "released 12 Aug 1981; many home buyers",
+  "when": "2026-11-30"
+ },
+ "S17": {
+  "status": "confirmed",
+  "note": "proposal to CERN March 1989",
+  "when": "2026-11-30"
+ },
+ "S18": {
+  "status": "confirmed",
+  "note": "launched 24 Apr 1990; optics corrected 1993",
+  "when": "2026-11-30"
+ },
+ "S19": {
+  "status": "confirmed",
+  "note": "born 1996 Roslin, first mammal cloned from adult cell",
+  "when": "2026-11-30"
+ },
+ "S20": {
+  "status": "confirmed",
+  "note": "declared complete 14 April 2003",
+  "when": "2026-11-30"
+ },
+ "S21": {
+  "status": "confirmed",
+  "note": "introduced 9 Jan 2007, touchscreen",
+  "when": "2026-11-30"
+ },
+ "S22": {
+  "status": "confirmed",
+  "note": "ATLAS and CMS at CERN, 4 July 2012",
+  "when": "2026-11-30"
+ },
+ "S23": {
+  "status": "confirmed",
+  "note": "global VLBI array image of M87*, 10 Apr 2019",
+  "when": "2026-11-30"
+ },
+ "P01": {
+  "status": "confirmed",
+  "note": "Brooklyn Dodgers, 15 Apr 1947",
+  "when": "2026-11-30"
+ },
+ "P03": {
+  "status": "confirmed",
+  "note": "3:59.4, 6 May 1954, Iffley Road Oxford",
+  "when": "2026-11-30"
+ },
+ "P04": {
+  "status": "fixed",
+  "note": "dedicated 17 July, public opening 18 July; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "P05": {
+  "status": "confirmed",
+  "note": "Miami Beach upset (age not on page)",
+  "when": "2026-11-30"
+ },
+ "P08": {
+  "status": "confirmed",
+  "note": "Packers 35-10 Chiefs",
+  "when": "2026-11-30"
+ },
+ "P09": {
+  "status": "confirmed",
+  "note": "54,991,806 visitors",
+  "when": "2026-11-30"
+ },
+ "P10": {
+  "status": "confirmed",
+  "note": "8.90 m, stood almost 23 years",
+  "when": "2026-11-30"
+ },
+ "P13": {
+  "status": "confirmed",
+  "note": "6-4 6-3 6-3, 90 million viewers",
+  "when": "2026-11-30"
+ },
+ "P15": {
+  "status": "confirmed",
+  "note": "perfect 10 at 14 shown as 1.00",
+  "when": "2026-11-30"
+ },
+ "P16": {
+  "status": "confirmed",
+  "note": "mostly college players, US won 4-3",
+  "when": "2026-11-30"
+ },
+ "P18": {
+  "status": "confirmed",
+  "note": "Deep Blue won 3.5-2.5 over six games",
+  "when": "2026-11-30"
+ },
+ "P21": {
+  "status": "confirmed",
+  "note": "Berlin 2009, 9.58 s",
+  "when": "2026-11-30"
+ },
+ "A01": {
+  "status": "confirmed",
+  "note": "began 2 Oct 1950 in seven newspapers",
+  "when": "2026-11-30"
+ },
+ "A02": {
+  "status": "confirmed",
+  "note": "seven broadcasters, 24 May 1956, Lugano",
+  "when": "2026-11-30"
+ },
+ "A03": {
+  "status": "fixed",
+  "note": "Elvis Presley page: first RCA single became a number-one hit; first No.1 not stated; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A04": {
+  "status": "fixed",
+  "note": "1958 confirmed; most widely read not on page; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A05": {
+  "status": "fixed",
+  "note": "soft-opened 20 Oct, dedicated 21 Oct; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A06": {
+  "status": "confirmed",
+  "note": "Ferus Gallery LA, July 1962, 32 canvases",
+  "when": "2026-11-30"
+ },
+ "A07": {
+  "status": "confirmed",
+  "note": "more than 73 million viewers, 9 Feb",
+  "when": "2026-11-30"
+ },
+ "A08": {
+  "status": "confirmed",
+  "note": "May 1967, Buenos Aires, Sudamericana",
+  "when": "2026-11-30"
+ },
+ "A09": {
+  "status": "fixed",
+  "note": "page: more than 460,000; blurb now more than 400,000",
+  "when": "2026-11-30"
+ },
+ "A10": {
+  "status": "confirmed",
+  "note": "opened 20 Oct 1973",
+  "when": "2026-11-30"
+ },
+ "A11": {
+  "status": "confirmed",
+  "note": "25 May 1977; effects and merchandising",
+  "when": "2026-11-30"
+ },
+ "A12": {
+  "status": "confirmed",
+  "note": "famine relief; broadcast to 1.9 billion",
+  "when": "2026-11-30"
+ },
+ "A13": {
+  "status": "confirmed",
+  "note": "first published UK 26 June 1997",
+  "when": "2026-11-30"
+ },
+ "A14": {
+  "status": "confirmed",
+  "note": "highest-grossing film in Japanese history; Best Animated Feature Oscar",
+  "when": "2026-11-30"
+ },
+ "A15": {
+  "status": "fixed",
+  "note": "opening date confirmed; tallest phrasing softened",
+  "when": "2026-11-30"
+ },
+ "E22": {
+  "status": "confirmed",
+  "note": "101 days Callao to Raroia",
+  "when": "2026-11-30"
+ },
+ "E24": {
+  "status": "confirmed",
+  "note": "58 containers Port Newark to Houston",
+  "when": "2026-11-30"
+ },
+ "E25": {
+  "status": "confirmed",
+  "note": "North Pole submerged 3 Aug 1958",
+  "when": "2026-11-30"
+ },
+ "E26": {
+  "status": "confirmed",
+  "note": "Challenger Deep 23 Jan 1960",
+  "when": "2026-11-30"
+ },
+ "E27": {
+  "status": "confirmed",
+  "note": "launched 5 Sep 1977; interstellar 2012",
+  "when": "2026-11-30"
+ },
+ "E28": {
+  "status": "fixed",
+  "note": "solo North Pole trip confirmed; dogsled not on page; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "E29": {
+  "status": "confirmed",
+  "note": "1 Jan 1995, succeeded GATT",
+  "when": "2026-11-30"
+ },
+ "E30": {
+  "status": "confirmed",
+  "note": "relinquished 31 Dec 1999",
+  "when": "2026-11-30"
+ },
+ "L20": {
+  "status": "confirmed",
+  "note": "six colonies, 1 Jan 1901",
+  "when": "2026-11-30"
+ },
+ "L21": {
+  "status": "confirmed",
+  "note": "10 Oct 1903 Manchester, Emmeline and Christabel",
+  "when": "2026-11-30"
+ },
+ "L22": {
+  "status": "confirmed",
+  "note": "Plan de San Luis Potosi, 20 Nov 1910",
+  "when": "2026-11-30"
+ },
+ "L25": {
+  "status": "confirmed",
+  "note": "Nicholas abdicated; Bolsheviks seized power in October",
+  "when": "2026-11-30"
+ },
+ "L26": {
+  "status": "confirmed",
+  "note": "women over 30 with property qualifications",
+  "when": "2026-11-30"
+ },
+ "L27": {
+  "status": "confirmed",
+  "note": "took effect 18 Aug 1920",
+  "when": "2026-11-30"
+ },
+ "L28": {
+  "status": "confirmed",
+  "note": "26 of 32 counties, 6 Dec 1922",
+  "when": "2026-11-30"
+ },
+ "L29": {
+  "status": "confirmed",
+  "note": "29 Oct 1923 proclamation and presidency",
+  "when": "2026-11-30"
+ },
+ "L30": {
+  "status": "confirmed",
+  "note": "signed 11 Feb 1929, Vatican City sovereign",
+  "when": "2026-11-30"
+ },
+ "L31": {
+  "status": "confirmed",
+  "note": "387 km (240 mi) to Dandi",
+  "when": "2026-11-30"
+ },
+ "L32": {
+  "status": "confirmed",
+  "note": "crowned 2 Nov 1930, Addis Ababa",
+  "when": "2026-11-30"
+ },
+ "L33": {
+  "status": "confirmed",
+  "note": "unification declared 23 Sep 1932",
+  "when": "2026-11-30"
+ },
+ "L34": {
+  "status": "confirmed",
+  "note": "12 Mar 1933 On the Banking Crisis",
+  "when": "2026-11-30"
+ },
+ "L35": {
+  "status": "confirmed",
+  "note": "4 June 1940 after Dynamo",
+  "when": "2026-11-30"
+ },
+ "W20": {
+  "status": "confirmed",
+  "note": "ended the war in Japan favour, Russian battleships lost",
+  "when": "2026-11-30"
+ },
+ "W21": {
+  "status": "fixed",
+  "note": "page gives no count of 1907 nations; number removed",
+  "when": "2026-11-30"
+ },
+ "W50": {
+  "status": "confirmed",
+  "note": "26 signatories in 1899",
+  "when": "2026-11-30"
+ },
+ "W22": {
+  "status": "confirmed",
+  "note": "declared war 28 July",
+  "when": "2026-11-30"
+ },
+ "W23": {
+  "status": "confirmed",
+  "note": "no man land, gifts, carols",
+  "when": "2026-11-30"
+ },
+ "W24": {
+  "status": "confirmed",
+  "note": "attack on unguarded landward side",
+  "when": "2026-11-30"
+ },
+ "W26": {
+  "status": "confirmed",
+  "note": "Lettow-Vorbeck surrendered 25 Nov 1918",
+  "when": "2026-11-30"
+ },
+ "W27": {
+  "status": "confirmed",
+  "note": "28 June 1919, fifth anniversary of the assassination",
+  "when": "2026-11-30"
+ },
+ "W28": {
+  "status": "confirmed",
+  "note": "first Assembly Geneva 15 Nov 1920",
+  "when": "2026-11-30"
+ },
+ "W29": {
+  "status": "confirmed",
+  "note": "capped capital ship tonnage",
+  "when": "2026-11-30"
+ },
+ "W30": {
+  "status": "confirmed",
+  "note": "Paris 27 Aug 1928, renounces war",
+  "when": "2026-11-30"
+ },
+ "W31": {
+  "status": "fixed",
+  "note": "page: 2 years 9 months; blurb now nearly three years",
+  "when": "2026-11-30"
+ },
+ "W32": {
+  "status": "confirmed",
+  "note": "1 Sep invasion; war declared 3 Sep",
+  "when": "2026-11-30"
+ },
+ "W33": {
+  "status": "confirmed",
+  "note": "Little Ships; 338,226 rescued",
+  "when": "2026-11-30"
+ },
+ "W35": {
+  "status": "confirmed",
+  "note": "beginning of the end of the desert campaign",
+  "when": "2026-11-30"
+ },
+ "W36": {
+  "status": "confirmed",
+  "note": "156,115 landed",
+  "when": "2026-11-30"
+ },
+ "S24": {
+  "status": "fixed",
+  "note": "reception later disputed; blurb now says reported hearing",
+  "when": "2026-11-30"
+ },
+ "S25": {
+  "status": "confirmed",
+  "note": "12 seconds, 120 feet",
+  "when": "2026-11-30"
+ },
+ "S26": {
+  "status": "confirmed",
+  "note": "first woman awarded a Nobel Prize, 1903",
+  "when": "2026-11-30"
+ },
+ "S28": {
+  "status": "confirmed",
+  "note": "production began 1908; car travel for middle-class Americans",
+  "when": "2026-11-30"
+ },
+ "S29": {
+  "status": "confirmed",
+  "note": "1909: disease, T. cruzi, Triatoma vector",
+  "when": "2026-11-30"
+ },
+ "S30": {
+  "status": "confirmed",
+  "note": "isolated insulin at the University of Toronto",
+  "when": "2026-11-30"
+ },
+ "S31": {
+  "status": "confirmed",
+  "note": "Dart 1925, ancestral to Homo sapiens",
+  "when": "2026-11-30"
+ },
+ "S32": {
+  "status": "confirmed",
+  "note": "26 Jan 1926 London demonstration",
+  "when": "2026-11-30"
+ },
+ "S33": {
+  "status": "confirmed",
+  "note": "16 Mar 1926 Auburn MA farm, 2.5 s",
+  "when": "2026-11-30"
+ },
+ "S34": {
+  "status": "confirmed",
+  "note": "1928 discovery, 1930 Nobel",
+  "when": "2026-11-30"
+ },
+ "S35": {
+  "status": "confirmed",
+  "note": "mould-contaminated plate at St Mary",
+  "when": "2026-11-30"
+ },
+ "S36": {
+  "status": "fixed",
+  "note": "first flight 17 May 1928 (15 May was founding); blurb corrected",
+  "when": "2026-11-30"
+ },
+ "S37": {
+  "status": "confirmed",
+  "note": "1929 work",
+  "when": "2026-11-30"
+ },
+ "S38": {
+  "status": "confirmed",
+  "note": "born Feb 1906; Pluto Feb 1930 Flagstaff",
+  "when": "2026-11-30"
+ },
+ "S39": {
+  "status": "confirmed",
+  "note": "Hahn and Strassmann 1938; Meitner and Frisch explained",
+  "when": "2026-11-30"
+ },
+ "S40": {
+  "status": "confirmed",
+  "note": "first programmable electronic computer, Bletchley Park",
+  "when": "2026-11-30"
+ },
+ "P27": {
+  "status": "confirmed",
+  "note": "first public performance in Berlin (private one earlier in England); blurb makes no first claim",
+  "when": "2026-11-30"
+ },
+ "P28": {
+  "status": "confirmed",
+  "note": "first games Manila 1913",
+  "when": "2026-11-30"
+ },
+ "P31": {
+  "status": "confirmed",
+  "note": "14h34m beat men best 16h33m",
+  "when": "2026-11-30"
+ },
+ "P32": {
+  "status": "confirmed",
+  "note": "60th on 30 Sep 1927",
+  "when": "2026-11-30"
+ },
+ "P35": {
+  "status": "confirmed",
+  "note": "Melbourne Cup 1930",
+  "when": "2026-11-30"
+ },
+ "P37": {
+  "status": "confirmed",
+  "note": "four 1936 gold medals",
+  "when": "2026-11-30"
+ },
+ "P38": {
+  "status": "confirmed",
+  "note": "1 Nov 1938 Pimlico, won by four lengths",
+  "when": "2026-11-30"
+ },
+ "A17": {
+  "status": "confirmed",
+  "note": "1907, cleared the way for cubism",
+  "when": "2026-11-30"
+ },
+ "A18": {
+  "status": "confirmed",
+  "note": "29 May 1913, terrific uproar",
+  "when": "2026-11-30"
+ },
+ "A19": {
+  "status": "confirmed",
+  "note": "first non-European Nobel in Literature",
+  "when": "2026-11-30"
+ },
+ "A20": {
+  "status": "confirmed",
+  "note": "1922 Carter, near-intact",
+  "when": "2026-11-30"
+ },
+ "A21": {
+  "status": "confirmed",
+  "note": "published 10 Apr 1925",
+  "when": "2026-11-30"
+ },
+ "A22": {
+  "status": "confirmed",
+  "note": "premiered 6 Oct 1927, synchronous speech",
+  "when": "2026-11-30"
+ },
+ "A23": {
+  "status": "confirmed",
+  "note": "by far the best known recording",
+  "when": "2026-11-30"
+ },
+ "A24": {
+  "status": "confirmed",
+  "note": "official debut with synchronized sound",
+  "when": "2026-11-30"
+ },
+ "A26": {
+  "status": "confirmed",
+  "note": "13.5 months; tallest 1931-1970",
+  "when": "2026-11-30"
+ },
+ "A27": {
+  "status": "confirmed",
+  "note": "dedicated 12 Oct 1931",
+  "when": "2026-11-30"
+ },
+ "A28": {
+  "status": "confirmed",
+  "note": "opened 19 Mar 1932, public walked the deck",
+  "when": "2026-11-30"
+ },
+ "A29": {
+  "status": "confirmed",
+  "note": "Spanish Pavilion Paris, July 1937",
+  "when": "2026-11-30"
+ },
+ "A30": {
+  "status": "confirmed",
+  "note": "1939, Technicolor, yellow brick road",
+  "when": "2026-11-30"
+ },
+ "E14": {
+  "status": "confirmed",
+  "note": "first vessel to transit, 1906",
+  "when": "2026-11-30"
+ },
+ "E16": {
+  "status": "confirmed",
+  "note": "Bingham 1911 international attention",
+  "when": "2026-11-30"
+ },
+ "A609": {
+  "status": "confirmed",
+  "note": "built around 1450, royal estate",
+  "when": "2026-11-30"
+ },
+ "E17": {
+  "status": "confirmed",
+  "note": "opened 15 Aug 1914",
+  "when": "2026-11-30"
+ },
+ "E18": {
+  "status": "confirmed",
+  "note": "rescued without loss of life",
+  "when": "2026-11-30"
+ },
+ "E19": {
+  "status": "confirmed",
+  "note": "direct Moscow-Vladivostok since 1916",
+  "when": "2026-11-30"
+ },
+ "E20": {
+  "status": "confirmed",
+  "note": "alone over 33 hours, Le Bourget",
+  "when": "2026-11-30"
+ },
+ "E21": {
+  "status": "confirmed",
+  "note": "1932 solo, Culmore Northern Ireland",
+  "when": "2026-11-30"
+ },
+ "L36": {
+  "status": "confirmed",
+  "note": "entered Mexico City 27 Sep 1821",
+  "when": "2026-11-30"
+ },
+ "L37": {
+  "status": "confirmed",
+  "note": "7 Sep 1822 Ipiranga",
+  "when": "2026-11-30"
+ },
+ "L38": {
+  "status": "confirmed",
+  "note": "130 seats redrawn; vote to 10-pound householders",
+  "when": "2026-11-30"
+ },
+ "L39": {
+  "status": "fixed",
+  "note": "apprenticeships until 1838-40, some territories excluded; name and blurb reworded",
+  "when": "2026-11-30"
+ },
+ "L40": {
+  "status": "confirmed",
+  "note": "Seneca Falls 19-20 July 1848, first women rights convention",
+  "when": "2026-11-30"
+ },
+ "L41": {
+  "status": "confirmed",
+  "note": "over fifty countries affected",
+  "when": "2026-11-30"
+ },
+ "L42": {
+  "status": "confirmed",
+  "note": "seven Illinois towns, slavery main theme",
+  "when": "2026-11-30"
+ },
+ "L43": {
+  "status": "confirmed",
+  "note": "freed over 23 million",
+  "when": "2026-11-30"
+ },
+ "L44": {
+  "status": "confirmed",
+  "note": "271 words",
+  "when": "2026-11-30"
+ },
+ "L45": {
+  "status": "confirmed",
+  "note": "ratified 6 Dec 1865",
+  "when": "2026-11-30"
+ },
+ "L46": {
+  "status": "confirmed",
+  "note": "power returned to emperor; rapid industrialisation",
+  "when": "2026-11-30"
+ },
+ "L47": {
+  "status": "confirmed",
+  "note": "18 Jan 1871 Hall of Mirrors",
+  "when": "2026-11-30"
+ },
+ "L48": {
+  "status": "confirmed",
+  "note": "Bombay 28-31 Dec 1885",
+  "when": "2026-11-30"
+ },
+ "L49": {
+  "status": "confirmed",
+  "note": "13 May 1888, slavery extinct",
+  "when": "2026-11-30"
+ },
+ "L50": {
+  "status": "confirmed",
+  "note": "first nation all women vote; 19 Sep 1893",
+  "when": "2026-11-30"
+ },
+ "W37": {
+  "status": "confirmed",
+  "note": "18 June 1815",
+  "when": "2026-11-30"
+ },
+ "W38": {
+  "status": "confirmed",
+  "note": "prevented a wide European war for nearly 100 years",
+  "when": "2026-11-30"
+ },
+ "W39": {
+  "status": "confirmed",
+  "note": "liberated central New Granada",
+  "when": "2026-11-30"
+ },
+ "W40": {
+  "status": "confirmed",
+  "note": "ended First Opium War, ceded Hong Kong Island",
+  "when": "2026-11-30"
+ },
+ "W41": {
+  "status": "confirmed",
+  "note": "misunderstood order, Russian artillery",
+  "when": "2026-11-30"
+ },
+ "W42": {
+  "status": "confirmed",
+  "note": "30 March 1856 ended Crimean War",
+  "when": "2026-11-30"
+ },
+ "W43": {
+  "status": "confirmed",
+  "note": "bombardment 12 Apr 1861 began the war",
+  "when": "2026-11-30"
+ },
+ "W44": {
+  "status": "confirmed",
+  "note": "formed 17 Feb 1863 inspired by Dunant",
+  "when": "2026-11-30"
+ },
+ "W45": {
+  "status": "confirmed",
+  "note": "1864 treaty protected care of wounded",
+  "when": "2026-11-30"
+ },
+ "W47": {
+  "status": "confirmed",
+  "note": "ended 1 Mar 1870",
+  "when": "2026-11-30"
+ },
+ "W48": {
+  "status": "confirmed",
+  "note": "Napoleon III taken prisoner 2 Sep",
+  "when": "2026-11-30"
+ },
+ "S41": {
+  "status": "confirmed",
+  "note": "rolled paper, wooden tube",
+  "when": "2026-11-30"
+ },
+ "S42": {
+  "status": "confirmed",
+  "note": "exposure 8 hours or several days",
+  "when": "2026-11-30"
+ },
+ "S43": {
+  "status": "confirmed",
+  "note": "magnet in coil produced currents",
+  "when": "2026-11-30"
+ },
+ "S45": {
+  "status": "confirmed",
+  "note": "Ether Dome 16 Oct 1846, no pain",
+  "when": "2026-11-30"
+ },
+ "S44": {
+  "status": "confirmed",
+  "note": "Samuel Morse page: line opened 24 May 1844 Washington to Baltimore",
+  "when": "2026-11-30"
+ },
+ "S47": {
+  "status": "confirmed",
+  "note": "Victoria telegram and Buchanan reply; failed Sep 1858",
+  "when": "2026-11-30"
+ },
+ "S48": {
+  "status": "confirmed",
+  "note": "released 24 Nov 1859",
+  "when": "2026-11-30"
+ },
+ "S49": {
+  "status": "fixed",
+  "note": "page ties the gaps to the 1871 table; blurb no longer dates the gaps",
+  "when": "2026-11-30"
+ },
+ "S51": {
+  "status": "confirmed",
+  "note": "22 Oct 1879 test lasted 13.5 hours",
+  "when": "2026-11-30"
+ },
+ "S52": {
+  "status": "confirmed",
+  "note": "theorized 1881",
+  "when": "2026-11-30"
+ },
+ "S53": {
+  "status": "confirmed",
+  "note": "boy did not develop rabies",
+  "when": "2026-11-30"
+ },
+ "S54": {
+  "status": "fixed",
+  "note": "Yersin worked separately; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "S55": {
+  "status": "fixed",
+  "note": "wife hand confirmed, ring not on page; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "P40": {
+  "status": "confirmed",
+  "note": "Oxford won 1829 at Henley",
+  "when": "2026-11-30"
+ },
+ "P41": {
+  "status": "confirmed",
+  "note": "America won 1851 Isle of Wight race",
+  "when": "2026-11-30"
+ },
+ "P42": {
+  "status": "confirmed",
+  "note": "Melbourne Grammar vs Scotch College 1858",
+  "when": "2026-11-30"
+ },
+ "P43": {
+  "status": "confirmed",
+  "note": "30 June 1859",
+  "when": "2026-11-30"
+ },
+ "P44": {
+  "status": "confirmed",
+  "note": "Freemasons Tavern, common rules",
+  "when": "2026-11-30"
+ },
+ "P47": {
+  "status": "confirmed",
+  "note": "March 1877 MCG, Australia by 45 runs",
+  "when": "2026-11-30"
+ },
+ "P48": {
+  "status": "confirmed",
+  "note": "founded 1882 by Kano Jigoro",
+  "when": "2026-11-30"
+ },
+ "P49": {
+  "status": "confirmed",
+  "note": "peach baskets on gallery railing, Springfield 1891",
+  "when": "2026-11-30"
+ },
+ "A31": {
+  "status": "confirmed",
+  "note": "begun at 18, anonymous, London 1 Jan 1818",
+  "when": "2026-11-30"
+ },
+ "A32": {
+  "status": "confirmed",
+  "note": "Caroline Unger turned him around",
+  "when": "2026-11-30"
+ },
+ "A33": {
+  "status": "confirmed",
+  "note": "contender for Japan most famous artwork",
+  "when": "2026-11-30"
+ },
+ "A35": {
+  "status": "confirmed",
+  "note": "commercial failure, reputation in 20th century",
+  "when": "2026-11-30"
+ },
+ "A36": {
+  "status": "fixed",
+  "note": "opening 1 May 1851 confirmed; pane count not on page; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A37": {
+  "status": "fixed",
+  "note": "audience jeered, Verdi called it a fiasco; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "A38": {
+  "status": "confirmed",
+  "note": "first chimed 11 July 1859",
+  "when": "2026-11-30"
+ },
+ "A40": {
+  "status": "confirmed",
+  "note": "Leroy mocked April 1874 exhibitors",
+  "when": "2026-11-30"
+ },
+ "A41": {
+  "status": "confirmed",
+  "note": "dedicated 28 Oct 1886",
+  "when": "2026-11-30"
+ },
+ "A42": {
+  "status": "confirmed",
+  "note": "tallest 1889-1930",
+  "when": "2026-11-30"
+ },
+ "A43": {
+  "status": "confirmed",
+  "note": "28 Dec 1895, ten films",
+  "when": "2026-11-30"
+ },
+ "E01": {
+  "status": "confirmed",
+  "note": "Russian 27-28 Jan 1820, British 30 Jan",
+  "when": "2026-11-30"
+ },
+ "E02": {
+  "status": "confirmed",
+  "note": "27 Sep 1825 first public steam railway",
+  "when": "2026-11-30"
+ },
+ "E03": {
+  "status": "fixed",
+  "note": "page: Darwin made only one finch note; blurb reworded around collecting and tortoises",
+  "when": "2026-11-30"
+ },
+ "E04": {
+  "status": "confirmed",
+  "note": "approximately 300,000 people",
+  "when": "2026-11-30"
+ },
+ "E05": {
+  "status": "confirmed",
+  "note": "Uraga, Edo Bay, 8 July 1853",
+  "when": "2026-11-30"
+ },
+ "E06": {
+  "status": "confirmed",
+  "note": "November 1855, honouring Queen Victoria",
+  "when": "2026-11-30"
+ },
+ "E07": {
+  "status": "confirmed",
+  "note": "about 1,900 miles, 10 days",
+  "when": "2026-11-30"
+ },
+ "E08": {
+  "status": "confirmed",
+  "note": "opened 17 Nov 1869",
+  "when": "2026-11-30"
+ },
+ "E09": {
+  "status": "confirmed",
+  "note": "Promontory, 10 May 1869",
+  "when": "2026-11-30"
+ },
+ "E10": {
+  "status": "confirmed",
+  "note": "Ujiji 10 Nov 1871",
+  "when": "2026-11-30"
+ },
+ "E12": {
+  "status": "confirmed",
+  "note": "1888 first crossing on skis",
+  "when": "2026-11-30"
+ },
+ "E13": {
+  "status": "confirmed",
+  "note": "just over 72 days",
+  "when": "2026-11-30"
+ },
+ "L401": {
+  "status": "confirmed",
+  "note": "adopted 4 July 1776 Philadelphia",
+  "when": "2026-11-30"
+ },
+ "L402": {
+  "status": "confirmed",
+  "note": "39 delegates signed 17 Sep 1787",
+  "when": "2026-11-30"
+ },
+ "L403": {
+  "status": "confirmed",
+  "note": "30 Apr 1789 Federal Hall NYC",
+  "when": "2026-11-30"
+ },
+ "L404": {
+  "status": "confirmed",
+  "note": "stormed 14 July 1789",
+  "when": "2026-11-30"
+ },
+ "L405": {
+  "status": "confirmed",
+  "note": "adopted 26 Aug 1789",
+  "when": "2026-11-30"
+ },
+ "L01": {
+  "status": "fixed",
+  "note": "Assembly met at 11 pm on 14 Aug; independence from 15 Aug; blurb now says midnight between 14 and 15 August",
+  "when": "2026-11-30"
+ },
+ "L02": {
+  "status": "confirmed",
+  "note": "adopted at Palais de Chaillot, Paris, 10 Dec 1948",
+  "when": "2026-11-30"
+ },
+ "L03": {
+  "status": "confirmed",
+  "note": "Tiananmen Gate 1 Oct 1949",
+  "when": "2026-11-30"
+ },
+ "L05": {
+  "status": "confirmed",
+  "note": "Batista fled 1 Jan 1959",
+  "when": "2026-11-30"
+ },
+ "L06": {
+  "status": "confirmed",
+  "note": "17 colonies in 1960",
+  "when": "2026-11-30"
+ },
+ "L07": {
+  "status": "confirmed",
+  "note": "world first female PM, July 1960",
+  "when": "2026-11-30"
+ },
+ "L08": {
+  "status": "confirmed",
+  "note": "built in 41 months, inaugurated 21 Apr 1960",
+  "when": "2026-11-30"
+ },
+ "L10": {
+  "status": "confirmed",
+  "note": "over 250,000 supporters",
+  "when": "2026-11-30"
+ },
+ "L11": {
+  "status": "confirmed",
+  "note": "signed by Johnson 1964",
+  "when": "2026-11-30"
+ },
+ "L12": {
+  "status": "confirmed",
+  "note": "90.77% yes",
+  "when": "2026-11-30"
+ },
+ "L13": {
+  "status": "confirmed",
+  "note": "ended 23 years without ties",
+  "when": "2026-11-30"
+ },
+ "L14": {
+  "status": "confirmed",
+  "note": "resigned facing impeachment, only president to",
+  "when": "2026-11-30"
+ },
+ "L17": {
+  "status": "confirmed",
+  "note": "millions queued; Mandela elected",
+  "when": "2026-11-30"
+ },
+ "L18": {
+  "status": "confirmed",
+  "note": "first African American elected president",
+  "when": "2026-11-30"
+ },
+ "L19": {
+  "status": "confirmed",
+  "note": "women first allowed to vote and run 2015",
+  "when": "2026-11-30"
+ },
+ "W01": {
+  "status": "confirmed",
+  "note": "over a million celebrated in UK streets",
+  "when": "2026-11-30"
+ },
+ "W05": {
+  "status": "confirmed",
+  "note": "armistice 27 July 1953; no peace treaty",
+  "when": "2026-11-30"
+ },
+ "W06": {
+  "status": "confirmed",
+  "note": "six states signed",
+  "when": "2026-11-30"
+ },
+ "W07": {
+  "status": "confirmed",
+  "note": "5 July national independence",
+  "when": "2026-11-30"
+ },
+ "P02": {
+  "status": "confirmed",
+  "note": "first World Championship F1 race, Silverstone",
+  "when": "2026-11-30"
+ },
+ "P06": {
+  "status": "confirmed",
+  "note": "first Olympics held in Asia",
+  "when": "2026-11-30"
+ },
+ "P07": {
+  "status": "confirmed",
+  "note": "4-2 aet Wembley",
+  "when": "2026-11-30"
+ },
+ "P11": {
+  "status": "confirmed",
+  "note": "almost eighteen minutes; Eddy Merckx page: five Tours from 1969",
+  "when": "2026-11-30"
+ },
+ "P12": {
+  "status": "confirmed",
+  "note": "Brazil 4 Italy 1, Azteca, third title",
+  "when": "2026-11-30"
+ },
+ "P14": {
+  "status": "confirmed",
+  "note": "West Indies by 17 runs at Lords",
+  "when": "2026-11-30"
+ },
+ "P17": {
+  "status": "confirmed",
+  "note": "Springbok shirt, Ellis Park",
+  "when": "2026-11-30"
+ },
+ "P19": {
+  "status": "confirmed",
+  "note": "lit cauldron, won 400 m",
+  "when": "2026-11-30"
+ },
+ "P20": {
+  "status": "fixed",
+  "note": "officially began at 8:00 pm, not 8:08; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "P22": {
+  "status": "confirmed",
+  "note": "first African host; Spain first title",
+  "when": "2026-11-30"
+ },
+ "P23": {
+  "status": "confirmed",
+  "note": "5000-1, champions 2 May 2016",
+  "when": "2026-11-30"
+ },
+ "P24": {
+  "status": "confirmed",
+  "note": "4-2 on penalties after 3-3, Qatar",
+  "when": "2026-11-30"
+ },
+ "E23": {
+  "status": "confirmed",
+  "note": "29 May 1953 11:30 am",
+  "when": "2026-11-30"
+ },
+ "L23": {
+  "status": "confirmed",
+  "note": "Wuchang Uprising 10 Oct 1911",
+  "when": "2026-11-30"
+ },
+ "L24": {
+  "status": "confirmed",
+  "note": "Bloemfontein 8 Jan 1912",
+  "when": "2026-11-30"
+ },
+ "W25": {
+  "status": "fixed",
+  "note": "page notes some shelling after 11 am; blurb now says the armistice took effect at 11 am",
+  "when": "2026-11-30"
+ },
+ "W34": {
+  "status": "confirmed",
+  "note": "met aboard warships in Placentia Bay; postwar aims",
+  "when": "2026-11-30"
+ },
+ "S27": {
+  "status": "confirmed",
+  "note": "Bern patent examiner; four 1905 papers",
+  "when": "2026-11-30"
+ },
+ "P25": {
+  "status": "confirmed",
+  "note": "2,428 km, six stages, Garin",
+  "when": "2026-11-30"
+ },
+ "P26": {
+  "status": "confirmed",
+  "note": "Boston 5-3",
+  "when": "2026-11-30"
+ },
+ "P29": {
+  "status": "confirmed",
+  "note": "26-27 May 1923",
+  "when": "2026-11-30"
+ },
+ "P30": {
+  "status": "confirmed",
+  "note": "first Winter Games, Chamonix",
+  "when": "2026-11-30"
+ },
+ "P33": {
+  "status": "confirmed",
+  "note": "symbolic fire first lit 1928",
+  "when": "2026-11-30"
+ },
+ "P34": {
+  "status": "confirmed",
+  "note": "Uruguay 4-2 Argentina, Montevideo",
+  "when": "2026-11-30"
+ },
+ "P36": {
+  "status": "confirmed",
+  "note": "victory podium and first Olympic Village",
+  "when": "2026-11-30"
+ },
+ "P39": {
+  "status": "confirmed",
+  "note": "television, Elektro robot, Futurama",
+  "when": "2026-11-30"
+ },
+ "A16": {
+  "status": "confirmed",
+  "note": "capsule hits the Man in the Moon in the eye",
+  "when": "2026-11-30"
+ },
+ "A25": {
+  "status": "confirmed",
+  "note": "16 May 1929, 15-minute event",
+  "when": "2026-11-30"
+ },
+ "E15": {
+  "status": "confirmed",
+  "note": "14 Dec 1911, five weeks ahead of Scott",
+  "when": "2026-11-30"
+ },
+ "W46": {
+  "status": "confirmed",
+  "note": "9 Apr 1865, signaled end of war",
+  "when": "2026-11-30"
+ },
+ "W49": {
+  "status": "confirmed",
+  "note": "1 Mar 1896 Ethiopian victory",
+  "when": "2026-11-30"
+ },
+ "S46": {
+  "status": "confirmed",
+  "note": "dot map, Broad Street pump",
+  "when": "2026-11-30"
+ },
+ "S50": {
+  "status": "confirmed",
+  "note": "10 Mar 1876 Mr. Watson come here",
+  "when": "2026-11-30"
+ },
+ "P45": {
+  "status": "confirmed",
+  "note": "Rutgers 6-4, New Brunswick, 6 Nov 1869",
+  "when": "2026-11-30"
+ },
+ "P46": {
+  "status": "confirmed",
+  "note": "Gore won the inaugural championship",
+  "when": "2026-11-30"
+ },
+ "P50": {
+  "status": "confirmed",
+  "note": "fourteen nations, Athens, April 1896",
+  "when": "2026-11-30"
+ },
+ "A34": {
+  "status": "confirmed",
+  "note": "sold out by Christmas Eve",
+  "when": "2026-11-30"
+ },
+ "A39": {
+  "status": "confirmed",
+  "note": "Macmillan, November 1865",
+  "when": "2026-11-30"
+ },
+ "E11": {
+  "status": "fixed",
+  "note": "undersea cable reached Darwin Nov 1871, overland line finished 1872; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "L406": {
+  "status": "confirmed",
+  "note": "written in response to the 1789 declaration",
+  "when": "2026-11-30"
+ },
+ "L407": {
+  "status": "confirmed",
+  "note": "1 Jan 1804, first black sovereign state",
+  "when": "2026-11-30"
+ },
+ "L408": {
+  "status": "confirmed",
+  "note": "crowned himself, then Josephine",
+  "when": "2026-11-30"
+ },
+ "L409": {
+  "status": "confirmed",
+  "note": "triggered the War of Independence",
+  "when": "2026-11-30"
+ },
+ "L410": {
+  "status": "confirmed",
+  "note": "Primera Junta 25 May",
+  "when": "2026-11-30"
+ },
+ "L411": {
+  "status": "confirmed",
+  "note": "9 July 1762 - 1796, over 34 years",
+  "when": "2026-11-30"
+ },
+ "L412": {
+  "status": "confirmed",
+  "note": "Chakri dynasty, Bangkok 1782",
+  "when": "2026-11-30"
+ },
+ "L413": {
+  "status": "confirmed",
+  "note": "April 1810 unification",
+  "when": "2026-11-30"
+ },
+ "L414": {
+  "status": "confirmed",
+  "note": "1804 Usman dan Fodio, among largest states",
+  "when": "2026-11-30"
+ },
+ "W401": {
+  "status": "fixed",
+  "note": "page says global war; world-wars comparison removed",
+  "when": "2026-11-30"
+ },
+ "W402": {
+  "status": "confirmed",
+  "note": "ended the war; Canada and India",
+  "when": "2026-11-30"
+ },
+ "W403": {
+  "status": "fixed",
+  "note": "page: first militia-regular shots at Lexington; blurb now says first battles",
+  "when": "2026-11-30"
+ },
+ "W404": {
+  "status": "fixed",
+  "note": "Cornwallis himself absent; blurb now says his army",
+  "when": "2026-11-30"
+ },
+ "W405": {
+  "status": "confirmed",
+  "note": "acknowledged as free and independent",
+  "when": "2026-11-30"
+ },
+ "W406": {
+  "status": "confirmed",
+  "note": "near Embabeh 21 July 1798",
+  "when": "2026-11-30"
+ },
+ "W407": {
+  "status": "confirmed",
+  "note": "Cape Trafalgar 21 Oct 1805, Nelson died",
+  "when": "2026-11-30"
+ },
+ "W409": {
+  "status": "fixed",
+  "note": "losses peaked before winter; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "W410": {
+  "status": "confirmed",
+  "note": "24 Dec 1814 ended War of 1812",
+  "when": "2026-11-30"
+ },
+ "W411": {
+  "status": "confirmed",
+  "note": "de facto beginning of Company rule",
+  "when": "2026-11-30"
+ },
+ "W412": {
+  "status": "confirmed",
+  "note": "21 Aug 1791 - 1 Jan 1804",
+  "when": "2026-11-30"
+ },
+ "S401": {
+  "status": "confirmed",
+  "note": "kite in thunderstorm, lightning electrical",
+  "when": "2026-11-30"
+ },
+ "S402": {
+  "status": "confirmed",
+  "note": "1769 patent, separate condenser",
+  "when": "2026-11-30"
+ },
+ "S403": {
+  "status": "confirmed",
+  "note": "Priestley 1774; Lavoisier named it 1777",
+  "when": "2026-11-30"
+ },
+ "S404": {
+  "status": "confirmed",
+  "note": "Bath garden; first planet found by telescope",
+  "when": "2026-11-30"
+ },
+ "S405": {
+  "status": "confirmed",
+  "note": "Pilatre de Rozier and d Arlandes, 21 Nov 1783",
+  "when": "2026-11-30"
+ },
+ "S406": {
+  "status": "confirmed",
+  "note": "James Phipps cowpox 1796",
+  "when": "2026-11-30"
+ },
+ "S407": {
+  "status": "confirmed",
+  "note": "gin far faster than hand",
+  "when": "2026-11-30"
+ },
+ "S408": {
+  "status": "confirmed",
+  "note": "copper and zinc discs, first true battery",
+  "when": "2026-11-30"
+ },
+ "S409": {
+  "status": "confirmed",
+  "note": "Penydarren 21 Feb 1804, iron and 70 men",
+  "when": "2026-11-30"
+ },
+ "S410": {
+  "status": "confirmed",
+  "note": "binomial names applied to plants",
+  "when": "2026-11-30"
+ },
+ "S411": {
+  "status": "confirmed",
+  "note": "worldwide 1761 expeditions, astronomical unit",
+  "when": "2026-11-30"
+ },
+ "S412": {
+  "status": "confirmed",
+  "note": "13 Oct 1804 tsusensan anesthesia",
+  "when": "2026-11-30"
+ },
+ "P401": {
+  "status": "confirmed",
+  "note": "first run 1780 Epsom",
+  "when": "2026-11-30"
+ },
+ "P402": {
+  "status": "fixed",
+  "note": "Astley did not originate the ring; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "P403": {
+  "status": "confirmed",
+  "note": "1787; oversight of the Laws 1788",
+  "when": "2026-11-30"
+ },
+ "P404": {
+  "status": "confirmed",
+  "note": "22 Oct 1797 Parc Monceau, silk",
+  "when": "2026-11-30"
+ },
+ "P405": {
+  "status": "fixed",
+  "note": "they were the 4th and 5th yokozuna; first licensed; name and blurb reworded",
+  "when": "2026-11-30"
+ },
+ "P406": {
+  "status": "confirmed",
+  "note": "1791 bylaw baseball near meeting house",
+  "when": "2026-11-30"
+ },
+ "P407": {
+  "status": "confirmed",
+  "note": "12 Oct 1810 royal wedding, horse race",
+  "when": "2026-11-30"
+ },
+ "P408": {
+  "status": "confirmed",
+  "note": "Cribb bout 18 Dec 1810",
+  "when": "2026-11-30"
+ },
+ "P409": {
+  "status": "fixed",
+  "note": "first account was Banks in Tahiti 1769; year moved to 1769 and blurb rewritten",
+  "when": "2026-11-30"
+ },
+ "A401": {
+  "status": "confirmed",
+  "note": "ridicules best of all possible worlds",
+  "when": "2026-11-30"
+ },
+ "A402": {
+  "status": "fixed",
+  "note": "1762 imperial court visit; Maria Theresa not named; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A403": {
+  "status": "confirmed",
+  "note": "Burgtheater 1 May 1786",
+  "when": "2026-11-30"
+ },
+ "A404": {
+  "status": "fixed",
+  "note": "1791 first printed edition; movable type not stated; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A405": {
+  "status": "confirmed",
+  "note": "24 Apr 1800, 740 books in Capitol",
+  "when": "2026-11-30"
+ },
+ "A406": {
+  "status": "confirmed",
+  "note": "22 Dec 1808 Theater an der Wien",
+  "when": "2026-11-30"
+ },
+ "A407": {
+  "status": "confirmed",
+  "note": "28 January 1813",
+  "when": "2026-11-30"
+ },
+ "A408": {
+  "status": "confirmed",
+  "note": "first published 20 Dec 1812",
+  "when": "2026-11-30"
+ },
+ "A409": {
+  "status": "confirmed",
+  "note": "opened 10 Aug 1793",
+  "when": "2026-11-30"
+ },
+ "A410": {
+  "status": "confirmed",
+  "note": "Adams first to occupy it, 1 Nov 1800",
+  "when": "2026-11-30"
+ },
+ "A411": {
+  "status": "confirmed",
+  "note": "first volume 1814",
+  "when": "2026-11-30"
+ },
+ "E401": {
+  "status": "confirmed",
+  "note": "Tahiti transit 1769, then New Zealand",
+  "when": "2026-11-30"
+ },
+ "E402": {
+  "status": "confirmed",
+  "note": "first landing 29 April 1770",
+  "when": "2026-11-30"
+ },
+ "E403": {
+  "status": "fixed",
+  "note": "only Resolution credited as first; blurb now names Resolution",
+  "when": "2026-11-30"
+ },
+ "E404": {
+  "status": "confirmed",
+  "note": "archipelago unknown to Europeans before 1778",
+  "when": "2026-11-30"
+ },
+ "E405": {
+  "status": "confirmed",
+  "note": "eleven vessels, 26 Jan 1788",
+  "when": "2026-11-30"
+ },
+ "E406": {
+  "status": "confirmed",
+  "note": "Empress of China (1783) article: first American merchant vessel to China, left NY 22 Feb 1784",
+  "when": "2026-11-30"
+ },
+ "E409": {
+  "status": "confirmed",
+  "note": "nearly doubled the size of the US",
+  "when": "2026-11-30"
+ },
+ "E410": {
+  "status": "fixed",
+  "note": "departed Camp Dubois, Illinois, 14 May 1804; blurb names Camp Dubois",
+  "when": "2026-11-30"
+ },
+ "E411": {
+  "status": "confirmed",
+  "note": "reached the Niger at Segou 21 July 1796",
+  "when": "2026-11-30"
+ },
+ "E412": {
+  "status": "confirmed",
+  "note": "only surviving member",
+  "when": "2026-11-30"
+ },
+ "L501": {
+  "status": "fixed",
+  "note": "page qualifies the long peace; blurb now about 250+ years of Tokugawa rule",
+  "when": "2026-11-30"
+ },
+ "L502": {
+  "status": "confirmed",
+  "note": "41 passengers signed aboard ship",
+  "when": "2026-11-30"
+ },
+ "L503": {
+  "status": "confirmed",
+  "note": "republic until 1660 restoration",
+  "when": "2026-11-30"
+ },
+ "L504": {
+  "status": "confirmed",
+  "note": "largely bloodless coup",
+  "when": "2026-11-30"
+ },
+ "L505": {
+  "status": "confirmed",
+  "note": "limits on the monarch, rights of Parliament",
+  "when": "2026-11-30"
+ },
+ "L506": {
+  "status": "confirmed",
+  "note": "tsar 1682; founded St Petersburg 1703",
+  "when": "2026-11-30"
+ },
+ "L507": {
+  "status": "confirmed",
+  "note": "age four, 72 years 110 days",
+  "when": "2026-11-30"
+ },
+ "L508": {
+  "status": "confirmed",
+  "note": "seized Beijing 1644, ended 1912",
+  "when": "2026-11-30"
+ },
+ "L510": {
+  "status": "confirmed",
+  "note": "ruled from 1624; resisted until 1656 treaty",
+  "when": "2026-11-30"
+ },
+ "L511": {
+  "status": "confirmed",
+  "note": "Osei Tutu; Golden Stool",
+  "when": "2026-11-30"
+ },
+ "L513": {
+  "status": "confirmed",
+  "note": "crowned 1736; empire disintegrated",
+  "when": "2026-11-30"
+ },
+ "W501": {
+  "status": "confirmed",
+  "note": "Third Defenestration of Prague 1618",
+  "when": "2026-11-30"
+ },
+ "W502": {
+  "status": "confirmed",
+  "note": "Munster and Osnabruck ended the war",
+  "when": "2026-11-30"
+ },
+ "W503": {
+  "status": "fixed",
+  "note": "page: nominal control of all Japan; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "W504": {
+  "status": "confirmed",
+  "note": "12 Sep 1683 Sobieski relief",
+  "when": "2026-11-30"
+ },
+ "W505": {
+  "status": "confirmed",
+  "note": "27 Aug 1689, first treaty with a Western power",
+  "when": "2026-11-30"
+ },
+ "W506": {
+  "status": "confirmed",
+  "note": "Utrecht treaties 1713-15 ended the war",
+  "when": "2026-11-30"
+ },
+ "W507": {
+  "status": "confirmed",
+  "note": "monarchy vs Parliament over authority",
+  "when": "2026-11-30"
+ },
+ "W508": {
+  "status": "confirmed",
+  "note": "expulsion, 12-year Pueblo independence",
+  "when": "2026-11-30"
+ },
+ "W509": {
+  "status": "confirmed",
+  "note": "Ganga Zumba page: accepted Portuguese peace in 1678 (source switched)",
+  "when": "2026-11-30"
+ },
+ "W510": {
+  "status": "confirmed",
+  "note": "29 Oct 1665 decisive Portuguese victory",
+  "when": "2026-11-30"
+ },
+ "W511": {
+  "status": "confirmed",
+  "note": "13 Aug 1704 Marlborough and Eugene",
+  "when": "2026-11-30"
+ },
+ "W512": {
+  "status": "fixed",
+  "note": "Charles XII wounded, Rehnskiold commanded; blurb now says his army",
+  "when": "2026-11-30"
+ },
+ "S501": {
+  "status": "confirmed",
+  "note": "all four seen 13 Jan 1610",
+  "when": "2026-11-30"
+ },
+ "S502": {
+  "status": "confirmed",
+  "note": "patent application 2 Oct 1608",
+  "when": "2026-11-30"
+ },
+ "S503": {
+  "status": "confirmed",
+  "note": "Astronomia nova 1609 elliptical orbits",
+  "when": "2026-11-30"
+ },
+ "S504": {
+  "status": "confirmed",
+  "note": "De Motu Cordis 1628",
+  "when": "2026-11-30"
+ },
+ "S505": {
+  "status": "confirmed",
+  "note": "Hooke coined cell",
+  "when": "2026-11-30"
+ },
+ "S506": {
+  "status": "confirmed",
+  "note": "9 Oct 1676 single-celled organisms",
+  "when": "2026-11-30"
+ },
+ "S507": {
+  "status": "confirmed",
+  "note": "laws of motion and gravitation",
+  "when": "2026-11-30"
+ },
+ "S508": {
+  "status": "confirmed",
+  "note": "invented 1656; error from 15 min to 15 s a day",
+  "when": "2026-11-30"
+ },
+ "S509": {
+  "status": "confirmed",
+  "note": "1705 Synopsis; return seen 25 Dec 1758",
+  "when": "2026-11-30"
+ },
+ "S510": {
+  "status": "confirmed",
+  "note": "1712 Conygree engine pumped mines",
+  "when": "2026-11-30"
+ },
+ "S511": {
+  "status": "fixed",
+  "note": "mercury experiments began 1713; blurb no longer claims the invention date",
+  "when": "2026-11-30"
+ },
+ "S512": {
+  "status": "fixed",
+  "note": "Mather learned from Onesimus; Boylston inoculated 280; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "S513": {
+  "status": "confirmed",
+  "note": "measured curvature near Quito",
+  "when": "2026-11-30"
+ },
+ "S514": {
+  "status": "confirmed",
+  "note": "completed 1734",
+  "when": "2026-11-30"
+ },
+ "P501": {
+  "status": "confirmed",
+  "note": "1683-84 most celebrated frost fair",
+  "when": "2026-11-30"
+ },
+ "P502": {
+  "status": "confirmed",
+  "note": "13 rules, 7 Mar 1744",
+  "when": "2026-11-30"
+ },
+ "P503": {
+  "status": "confirmed",
+  "note": "earliest known Laws 1744",
+  "when": "2026-11-30"
+ },
+ "P504": {
+  "status": "confirmed",
+  "note": "Brebeuf 1637",
+  "when": "2026-11-30"
+ },
+ "P505": {
+  "status": "fixed",
+  "note": "1684 permission was for charity bouts at shrines; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "P506": {
+  "status": "confirmed",
+  "note": "polo in the maidan, festivities",
+  "when": "2026-11-30"
+ },
+ "P507": {
+  "status": "confirmed",
+  "note": "likely began 1612",
+  "when": "2026-11-30"
+ },
+ "P508": {
+  "status": "fixed",
+  "note": "considered champion posthumously; 1719 amphitheatre; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "P509": {
+  "status": "confirmed",
+  "note": "26 July 1745 Surrey first recorded",
+  "when": "2026-11-30"
+ },
+ "A501": {
+  "status": "confirmed",
+  "note": "1623, seven years after death, 36 plays",
+  "when": "2026-11-30"
+ },
+ "A502": {
+  "status": "confirmed",
+  "note": "first modern novel; Part One 1605",
+  "when": "2026-11-30"
+ },
+ "A503": {
+  "status": "confirmed",
+  "note": "1603 Okuni in Kyoto",
+  "when": "2026-11-30"
+ },
+ "A504": {
+  "status": "confirmed",
+  "note": "construction started 1632",
+  "when": "2026-11-30"
+ },
+ "A505": {
+  "status": "confirmed",
+  "note": "completed 1642",
+  "when": "2026-11-30"
+ },
+ "A506": {
+  "status": "confirmed",
+  "note": "c. 1665, formerly Girl with a Turban",
+  "when": "2026-11-30"
+ },
+ "A507": {
+  "status": "confirmed",
+  "note": "court and government there from 6 May 1682",
+  "when": "2026-11-30"
+ },
+ "A508": {
+  "status": "confirmed",
+  "note": "24 Feb 1607 Mantua",
+  "when": "2026-11-30"
+ },
+ "A509": {
+  "status": "confirmed",
+  "note": "25 April 1719",
+  "when": "2026-11-30"
+ },
+ "A510": {
+  "status": "confirmed",
+  "note": "Dublin 13 April 1742",
+  "when": "2026-11-30"
+ },
+ "A511": {
+  "status": "confirmed",
+  "note": "presented to the Margrave 1721",
+  "when": "2026-11-30"
+ },
+ "A512": {
+  "status": "confirmed",
+  "note": "journey in spring 1689",
+  "when": "2026-11-30"
+ },
+ "A513": {
+  "status": "confirmed",
+  "note": "Inundacion castalida 1689",
+  "when": "2026-11-30"
+ },
+ "E501": {
+  "status": "fixed",
+  "note": "page: one of the first joint-stock companies; first-multinational and shares claims removed",
+  "when": "2026-11-30"
+ },
+ "E502": {
+  "status": "confirmed",
+  "note": "charter 31 Dec 1600",
+  "when": "2026-11-30"
+ },
+ "E503": {
+  "status": "confirmed",
+  "note": "first permanent English settlement, 1607",
+  "when": "2026-11-30"
+ },
+ "E504": {
+  "status": "confirmed",
+  "note": "founded 3 July 1608 (trading post not stated)",
+  "when": "2026-11-30"
+ },
+ "E505": {
+  "status": "fixed",
+  "note": "many passengers stayed aboard through the winter; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "E507": {
+  "status": "confirmed",
+  "note": "1606 first recorded European landfall",
+  "when": "2026-11-30"
+ },
+ "E508": {
+  "status": "confirmed",
+  "note": "rounded East Cape through Bering Strait 1648",
+  "when": "2026-11-30"
+ },
+ "E509": {
+  "status": "confirmed",
+  "note": "1652 resupply port for Asia-bound ships",
+  "when": "2026-11-30"
+ },
+ "E510": {
+  "status": "confirmed",
+  "note": "entered the strait in 1728",
+  "when": "2026-11-30"
+ },
+ "E511": {
+  "status": "confirmed",
+  "note": "Dejima from 1641, only Western window",
+  "when": "2026-11-30"
+ },
+ "E512": {
+  "status": "fixed",
+  "note": "Easter Sunday 1722 confirmed; first-European claim not on page; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "E513": {
+  "status": "confirmed",
+  "note": "1673 explored and mapped the Mississippi",
+  "when": "2026-11-30"
+ },
+ "I501": {
+  "status": "confirmed",
+  "note": "phrase first in 1637 Discourse",
+  "when": "2026-11-30"
+ },
+ "I502": {
+  "status": "confirmed",
+  "note": "commonwealths to escape the condition of war",
+  "when": "2026-11-30"
+ },
+ "I503": {
+  "status": "confirmed",
+  "note": "legitimate government requires consent",
+  "when": "2026-11-30"
+ },
+ "I504": {
+  "status": "confirmed",
+  "note": "shaped English idioms and literature",
+  "when": "2026-11-30"
+ },
+ "I505": {
+  "status": "confirmed",
+  "note": "founded London 28 Nov 1660",
+  "when": "2026-11-30"
+ },
+ "I506": {
+  "status": "fixed",
+  "note": "tried for holding heliocentrism; blurb wording tightened",
+  "when": "2026-11-30"
+ },
+ "I507": {
+  "status": "confirmed",
+  "note": "separate executive, legislative, judicial",
+  "when": "2026-11-30"
+ },
+ "I508": {
+  "status": "confirmed",
+  "note": "1716, 47,043 entries",
+  "when": "2026-11-30"
+ },
+ "I509": {
+  "status": "confirmed",
+  "note": "1699 Khalsa, Vaisakhi",
+  "when": "2026-11-30"
+ },
+ "I510": {
+  "status": "confirmed",
+  "note": "1636 Providence, religious freedom",
+  "when": "2026-11-30"
+ },
+ "I511": {
+  "status": "confirmed",
+  "note": "1704 visions to reunite Kongo",
+  "when": "2026-11-30"
+ },
+ "I101": {
+  "status": "confirmed",
+  "note": "inspiration of second-wave feminism",
+  "when": "2026-11-30"
+ },
+ "I102": {
+  "status": "confirmed",
+  "note": "rallying point for environmentalism",
+  "when": "2026-11-30"
+ },
+ "I103": {
+  "status": "confirmed",
+  "note": "opened 11 Oct 1962, St Peter Basilica",
+  "when": "2026-11-30"
+ },
+ "I104": {
+  "status": "confirmed",
+  "note": "estimated 20 million Americans",
+  "when": "2026-11-30"
+ },
+ "I105": {
+  "status": "confirmed",
+  "note": "Bedouin shepherds, Qumran, 1946-47",
+  "when": "2026-11-30"
+ },
+ "I106": {
+  "status": "confirmed",
+  "note": "1984 Nobel for anti-apartheid work",
+  "when": "2026-11-30"
+ },
+ "I107": {
+  "status": "confirmed",
+  "note": "veil of ignorance",
+  "when": "2026-11-30"
+ },
+ "I108": {
+  "status": "confirmed",
+  "note": "1979 prize for work with the poor",
+  "when": "2026-11-30"
+ },
+ "I109": {
+  "status": "fixed",
+  "note": "page frames her work as for indigenous peoples of Latin America; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "I110": {
+  "status": "confirmed",
+  "note": "adopted by 195 states",
+  "when": "2026-11-30"
+ },
+ "I201": {
+  "status": "confirmed",
+  "note": "founding text of psychoanalysis",
+  "when": "2026-11-30"
+ },
+ "I202": {
+  "status": "fixed",
+  "note": "page gives only the 1906 South African origin of the term; Johannesburg removed",
+  "when": "2026-11-30"
+ },
+ "I203": {
+  "status": "confirmed",
+  "note": "6 Jan 1907 San Lorenzo, Rome",
+  "when": "2026-11-30"
+ },
+ "I204": {
+  "status": "confirmed",
+  "note": "1909 with Du Bois, New York",
+  "when": "2026-11-30"
+ },
+ "I205": {
+  "status": "confirmed",
+  "note": "Beijing student protests; Mr Science and Mr Democracy",
+  "when": "2026-11-30"
+ },
+ "I206": {
+  "status": "confirmed",
+  "note": "1925 fifth race combining all races",
+  "when": "2026-11-30"
+ },
+ "I207": {
+  "status": "confirmed",
+  "note": "never been out of print",
+  "when": "2026-11-30"
+ },
+ "I208": {
+  "status": "confirmed",
+  "note": "public works spending against unemployment",
+  "when": "2026-11-30"
+ },
+ "I209": {
+  "status": "confirmed",
+  "note": "money and a room to write fiction",
+  "when": "2026-11-30"
+ },
+ "I210": {
+  "status": "confirmed",
+  "note": "1943, physiological to self-actualization",
+  "when": "2026-11-30"
+ },
+ "I301": {
+  "status": "confirmed",
+  "note": "London, late Feb 1848",
+  "when": "2026-11-30"
+ },
+ "I302": {
+  "status": "confirmed",
+  "note": "freedom of thought and speech",
+  "when": "2026-11-30"
+ },
+ "I303": {
+  "status": "confirmed",
+  "note": "two years in a cabin near Walden Pond",
+  "when": "2026-11-30"
+ },
+ "I304": {
+  "status": "confirmed",
+  "note": "recounts slavery and escape to New Bedford",
+  "when": "2026-11-30"
+ },
+ "I305": {
+  "status": "fixed",
+  "note": "page dates the Faith from the Bab 1844; founding-moment claim softened",
+  "when": "2026-11-30"
+ },
+ "I306": {
+  "status": "confirmed",
+  "note": "1893 Parliament of Religions, Hindu thought",
+  "when": "2026-11-30"
+ },
+ "I307": {
+  "status": "confirmed",
+  "note": "signed 1 Mar 1872, first national park",
+  "when": "2026-11-30"
+ },
+ "I308": {
+  "status": "confirmed",
+  "note": "1872-76 pamphlets sold millions",
+  "when": "2026-11-30"
+ },
+ "I309": {
+  "status": "confirmed",
+  "note": "Angostura congress 19 Feb 1819",
+  "when": "2026-11-30"
+ },
+ "I310": {
+  "status": "confirmed",
+  "note": "Ethiopian movement page: Mokone formed the Ethiopian Church in 1892 (source switched); Pretoria per other sources",
+  "when": "2026-11-30"
+ },
+ "I401": {
+  "status": "fixed",
+  "note": "prospectus 1745, 1751 was the first volume; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "I402": {
+  "status": "fixed",
+  "note": "Wikipedia does not quote the line; it opens Book I chapter 1, so blurb now says first chapter (unverified on Wikipedia)",
+  "when": "2026-11-30"
+ },
+ "I403": {
+  "status": "confirmed",
+  "note": "division of labour creates wealth",
+  "when": "2026-11-30"
+ },
+ "I404": {
+  "status": "confirmed",
+  "note": "educated after the same model",
+  "when": "2026-11-30"
+ },
+ "I405": {
+  "status": "confirmed",
+  "note": "knowledge independent of experience",
+  "when": "2026-11-30"
+ },
+ "I406": {
+  "status": "confirmed",
+  "note": "formed London 22 May 1787",
+  "when": "2026-11-30"
+ },
+ "I407": {
+  "status": "confirmed",
+  "note": "disestablished the Church of England in Virginia",
+  "when": "2026-11-30"
+ },
+ "I408": {
+  "status": "confirmed",
+  "note": "altered public opinion on abolition",
+  "when": "2026-11-30"
+ },
+ "I409": {
+  "status": "fixed",
+  "note": "full commentary completed after his death; completion claim removed",
+  "when": "2026-11-30"
+ },
+ "I410": {
+  "status": "confirmed",
+  "note": "ratified 15 Dec 1791; speech, religion, press",
+  "when": "2026-11-30"
+ },
+ "L601": {
+  "status": "fixed",
+  "note": "married 1469 but crowns joined only in 1479; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "L602": {
+  "status": "confirmed",
+  "note": "Bosworth 22 Aug 1485",
+  "when": "2026-11-30"
+ },
+ "L603": {
+  "status": "confirmed",
+  "note": "reign from 22 Apr 1509, six marriages, Rome",
+  "when": "2026-11-30"
+ },
+ "L604": {
+  "status": "confirmed",
+  "note": "1520-1566",
+  "when": "2026-11-30"
+ },
+ "L605": {
+  "status": "confirmed",
+  "note": "courts attracted holy men of many faiths",
+  "when": "2026-11-30"
+ },
+ "L606": {
+  "status": "confirmed",
+  "note": "44 years, golden age",
+  "when": "2026-11-30"
+ },
+ "L607": {
+  "status": "confirmed",
+  "note": "declaration of independence from Philip II",
+  "when": "2026-11-30"
+ },
+ "L608": {
+  "status": "confirmed",
+  "note": "from 1493, empire peaked",
+  "when": "2026-11-30"
+ },
+ "L609": {
+  "status": "confirmed",
+  "note": "1509-1542/43",
+  "when": "2026-11-30"
+ },
+ "L610": {
+  "status": "confirmed",
+  "note": "1502; greatest size",
+  "when": "2026-11-30"
+ },
+ "L611": {
+  "status": "fixed",
+  "note": "unification dated 1590-91; blurb reworded around Odawara",
+  "when": "2026-11-30"
+ },
+ "L612": {
+  "status": "fixed",
+  "note": "freedom of worship only in specified towns; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "W601": {
+  "status": "confirmed",
+  "note": "29 May 1453",
+  "when": "2026-11-30"
+ },
+ "W602": {
+  "status": "fixed",
+  "note": "Castillon was the last battle; formal peace only in 1475; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "W603": {
+  "status": "confirmed",
+  "note": "First Battle of St Albans 1455",
+  "when": "2026-11-30"
+ },
+ "W604": {
+  "status": "confirmed",
+  "note": "surrendered 2 Jan 1492",
+  "when": "2026-11-30"
+ },
+ "W605": {
+  "status": "confirmed",
+  "note": "meridian 370 leagues west of Cape Verde",
+  "when": "2026-11-30"
+ },
+ "W606": {
+  "status": "confirmed",
+  "note": "surrendered 13 Aug 1521",
+  "when": "2026-11-30"
+ },
+ "W607": {
+  "status": "confirmed",
+  "note": "Pizarro seized Atahualpa",
+  "when": "2026-11-30"
+ },
+ "W608": {
+  "status": "confirmed",
+  "note": "rulers chose Lutheran or Catholic",
+  "when": "2026-11-30"
+ },
+ "W609": {
+  "status": "confirmed",
+  "note": "7 Oct 1571 Gulf of Patras",
+  "when": "2026-11-30"
+ },
+ "W610": {
+  "status": "confirmed",
+  "note": "fireships and storms; no invasion",
+  "when": "2026-11-30"
+ },
+ "W611": {
+  "status": "confirmed",
+  "note": "turtle ships at Hansan Island 1592",
+  "when": "2026-11-30"
+ },
+ "W612": {
+  "status": "confirmed",
+  "note": "beginning of Mughal rule",
+  "when": "2026-11-30"
+ },
+ "S601": {
+  "status": "confirmed",
+  "note": "Sun motionless at center",
+  "when": "2026-11-30"
+ },
+ "S602": {
+  "status": "confirmed",
+  "note": "corrected about 300 of Galen errors",
+  "when": "2026-11-30"
+ },
+ "S603": {
+  "status": "confirmed",
+  "note": "challenged unchangeable stars",
+  "when": "2026-11-30"
+ },
+ "S604": {
+  "status": "confirmed",
+  "note": "4 Oct followed by 15 Oct 1582",
+  "when": "2026-11-30"
+ },
+ "S605": {
+  "status": "confirmed",
+  "note": "draft finished 1578, 1,892 entries",
+  "when": "2026-11-30"
+ },
+ "S606": {
+  "status": "confirmed",
+  "note": "founded 1577 Constantinople",
+  "when": "2026-11-30"
+ },
+ "S607": {
+  "status": "confirmed",
+  "note": "Martin de la Cruz 1552, translated by Badiano",
+  "when": "2026-11-30"
+ },
+ "S608": {
+  "status": "confirmed",
+  "note": "rhumb lines straight on the chart",
+  "when": "2026-11-30"
+ },
+ "S609": {
+  "status": "confirmed",
+  "note": "avoided cautery; 1545 book",
+  "when": "2026-11-30"
+ },
+ "S610": {
+  "status": "confirmed",
+  "note": "De Thiende 1585",
+  "when": "2026-11-30"
+ },
+ "S611": {
+  "status": "confirmed",
+  "note": "1546 tiny particles spread epidemics",
+  "when": "2026-11-30"
+ },
+ "S612": {
+  "status": "confirmed",
+  "note": "1450s Mainz, metal movable type",
+  "when": "2026-11-30"
+ },
+ "P601": {
+  "status": "fixed",
+  "note": "page: James II banned golf; football and parliament not stated; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "P602": {
+  "status": "confirmed",
+  "note": "1530 match defied the besiegers",
+  "when": "2026-11-30"
+ },
+ "P603": {
+  "status": "confirmed",
+  "note": "Cortes sent ballplayers to Charles V",
+  "when": "2026-11-30"
+ },
+ "P1005": {
+  "status": "fixed",
+  "note": "oldest court dated about 1400 BC; year moved from 1650 to 1400 BCE",
+  "when": "2026-11-30"
+ },
+ "P604": {
+  "status": "confirmed",
+  "note": "1539 first racing (some say 1512)",
+  "when": "2026-11-30"
+ },
+ "P605": {
+  "status": "confirmed",
+  "note": "7-24 June 1520 near Calais",
+  "when": "2026-11-30"
+ },
+ "P606": {
+  "status": "fixed",
+  "note": "Guildford case dated 1598; year moved to 1598",
+  "when": "2026-11-30"
+ },
+ "P607": {
+  "status": "confirmed",
+  "note": "Grand Kitano Tea Ceremony page: open regardless of rank or wealth (source switched)",
+  "when": "2026-11-30"
+ },
+ "A601": {
+  "status": "confirmed",
+  "note": "Venus in a scallop shell, c. 1484-86",
+  "when": "2026-11-30"
+ },
+ "A602": {
+  "status": "confirmed",
+  "note": "ideal human proportions, c. 1490",
+  "when": "2026-11-30"
+ },
+ "A603": {
+  "status": "confirmed",
+  "note": "begun 1503 or 1504 in Florence",
+  "when": "2026-11-30"
+ },
+ "A604": {
+  "status": "confirmed",
+  "note": "unveiled 8 Sep 1504",
+  "when": "2026-11-30"
+ },
+ "A605": {
+  "status": "confirmed",
+  "note": "1508-1512, unveiled 31 Oct 1512",
+  "when": "2026-11-30"
+ },
+ "A606": {
+  "status": "confirmed",
+  "note": "Q1 early 1597",
+  "when": "2026-11-30"
+ },
+ "A607": {
+  "status": "confirmed",
+  "note": "earliest edition 1592 Nanjing",
+  "when": "2026-11-30"
+ },
+ "A608": {
+  "status": "confirmed",
+  "note": "construction began 1459",
+  "when": "2026-11-30"
+ },
+ "A610": {
+  "status": "fixed",
+  "note": "completed 1572, not 1570; year corrected",
+  "when": "2026-11-30"
+ },
+ "A611": {
+  "status": "confirmed",
+  "note": "1550, first Italian art historian",
+  "when": "2026-11-30"
+ },
+ "E601": {
+  "status": "confirmed",
+  "note": "rounded the tip Feb 1488",
+  "when": "2026-11-30"
+ },
+ "E602": {
+  "status": "confirmed",
+  "note": "landed 12 Oct, likely San Salvador",
+  "when": "2026-11-30"
+ },
+ "E603": {
+  "status": "confirmed",
+  "note": "reached Calicut 20 May 1498",
+  "when": "2026-11-30"
+ },
+ "E604": {
+  "status": "confirmed",
+  "note": "anchored on Brazil coast April 1500",
+  "when": "2026-11-30"
+ },
+ "E605": {
+  "status": "confirmed",
+  "note": "discovered the Pacific crossing Panama 1513",
+  "when": "2026-11-30"
+ },
+ "E606": {
+  "status": "confirmed",
+  "note": "18 men returned 1522; Magellan killed",
+  "when": "2026-11-30"
+ },
+ "E607": {
+  "status": "confirmed",
+  "note": "left Bristol May 1497, landfall 24 June",
+  "when": "2026-11-30"
+ },
+ "E608": {
+  "status": "confirmed",
+  "note": "Hochelaga 2 Oct 1535",
+  "when": "2026-11-30"
+ },
+ "E609": {
+  "status": "confirmed",
+  "note": "1565-1815 Manila-Acapulco",
+  "when": "2026-11-30"
+ },
+ "E610": {
+  "status": "fixed",
+  "note": "first-global-network claim not on page; blurb softened",
+  "when": "2026-11-30"
+ },
+ "E611": {
+  "status": "fixed",
+  "note": "page dates first Westerners to 1542 and firearms to 1543; blurb now about firearms",
+  "when": "2026-11-30"
+ },
+ "E612": {
+  "status": "confirmed",
+  "note": "fleet left April 1595 (reached Java 1596); blurb says set out",
+  "when": "2026-11-30"
+ },
+ "E613": {
+  "status": "confirmed",
+  "note": "begun 1455/56 under Mehmed II",
+  "when": "2026-11-30"
+ },
+ "I601": {
+  "status": "confirmed",
+  "note": "launched the Reformation",
+  "when": "2026-11-30"
+ },
+ "I602": {
+  "status": "confirmed",
+  "note": "fictional island society",
+  "when": "2026-11-30"
+ },
+ "I603": {
+  "status": "confirmed",
+  "note": "1513 guide for princes",
+  "when": "2026-11-30"
+ },
+ "I604": {
+  "status": "fixed",
+  "note": "page dates his calling to c. 1496; year moved from 1499",
+  "when": "2026-11-30"
+ },
+ "I605": {
+  "status": "confirmed",
+  "note": "1580, new form of writing",
+  "when": "2026-11-30"
+ },
+ "I606": {
+  "status": "confirmed",
+  "note": "Las Casas upheld Indigenous freedom",
+  "when": "2026-11-30"
+ },
+ "I607": {
+  "status": "confirmed",
+  "note": "arrived Macau 1582",
+  "when": "2026-11-30"
+ },
+ "I608": {
+  "status": "confirmed",
+  "note": "built 1575 for debates among faiths",
+  "when": "2026-11-30"
+ },
+ "I609": {
+  "status": "confirmed",
+  "note": "1534 Act, Supreme Head",
+  "when": "2026-11-30"
+ },
+ "L701": {
+  "status": "confirmed",
+  "note": "crowned 25 Dec 1066",
+  "when": "2026-11-30"
+ },
+ "L702": {
+  "status": "confirmed",
+  "note": "sealed at Runnymede, John forced to accept",
+  "when": "2026-11-30"
+ },
+ "L703": {
+  "status": "confirmed",
+  "note": "1206 assembly, Genghis Khan",
+  "when": "2026-11-30"
+ },
+ "L704": {
+  "status": "confirmed",
+  "note": "Kirina c. 1235, first emperor of Mali",
+  "when": "2026-11-30"
+ },
+ "L705": {
+  "status": "fixed",
+  "note": "page credits his gifts and spending, not the gold carried; blurb corrected",
+  "when": "2026-11-30"
+ },
+ "L706": {
+  "status": "confirmed",
+  "note": "Great Yuan proclaimed 1271",
+  "when": "2026-11-30"
+ },
+ "L707": {
+  "status": "confirmed",
+  "note": "penniless peasant and monk; 1368",
+  "when": "2026-11-30"
+ },
+ "L708": {
+  "status": "confirmed",
+  "note": "shogun from 12 July 1192, first shogunate",
+  "when": "2026-11-30"
+ },
+ "L709": {
+  "status": "confirmed",
+  "note": "reign c. 1299-1323/4",
+  "when": "2026-11-30"
+ },
+ "L710": {
+  "status": "confirmed",
+  "note": "founded 1325 on island in Lake Texcoco",
+  "when": "2026-11-30"
+ },
+ "L711": {
+  "status": "confirmed",
+  "note": "two burgesses from each major town",
+  "when": "2026-11-30"
+ },
+ "L712": {
+  "status": "confirmed",
+  "note": "1438 reign start (transformation itself undated on page)",
+  "when": "2026-11-30"
+ },
+ "W701": {
+  "status": "confirmed",
+  "note": "14 Oct 1066",
+  "when": "2026-11-30"
+ },
+ "W702": {
+  "status": "confirmed",
+  "note": "armies left Europe around August 1096",
+  "when": "2026-11-30"
+ },
+ "W703": {
+  "status": "confirmed",
+  "note": "Balian surrendered 2 Oct after bargaining",
+  "when": "2026-11-30"
+ },
+ "W704": {
+  "status": "confirmed",
+  "note": "Jerusalem open to Christian pilgrims",
+  "when": "2026-11-30"
+ },
+ "W705": {
+  "status": "confirmed",
+  "note": "storms 1274 and kamikaze 1281",
+  "when": "2026-11-30"
+ },
+ "W706": {
+  "status": "confirmed",
+  "note": "Mamluk victory, first major Mongol halt",
+  "when": "2026-11-30"
+ },
+ "W707": {
+  "status": "confirmed",
+  "note": "English victory; longbowmen",
+  "when": "2026-11-30"
+ },
+ "W708": {
+  "status": "confirmed",
+  "note": "25 Oct 1415, outnumbered English",
+  "when": "2026-11-30"
+ },
+ "W709": {
+  "status": "confirmed",
+  "note": "Joan arrived 29 Apr, siege lifted 8 May",
+  "when": "2026-11-30"
+ },
+ "W710": {
+  "status": "confirmed",
+  "note": "Scottish victory 23-24 June 1314",
+  "when": "2026-11-30"
+ },
+ "W711": {
+  "status": "confirmed",
+  "note": "recognised Scotland as fully independent",
+  "when": "2026-11-30"
+ },
+ "W712": {
+  "status": "confirmed",
+  "note": "foundation 1428",
+  "when": "2026-11-30"
+ },
+ "S701": {
+  "status": "fixed",
+  "note": "1011-1021; Cairo not on page; removed",
+  "when": "2026-11-30"
+ },
+ "S702": {
+  "status": "fixed",
+  "note": "used through the 18th century (~700 years); blurb corrected",
+  "when": "2026-11-30"
+ },
+ "S703": {
+  "status": "confirmed",
+  "note": "Dream Pool Essays 1088 first describes needle compass",
+  "when": "2026-11-30"
+ },
+ "S704": {
+  "status": "confirmed",
+  "note": "1039-1048 fired clay type",
+  "when": "2026-11-30"
+ },
+ "S705": {
+  "status": "confirmed",
+  "note": "daylight sightings; Crab Nebula",
+  "when": "2026-11-30"
+ },
+ "S706": {
+  "status": "confirmed",
+  "note": "introduced Arabic numerals in Europe",
+  "when": "2026-11-30"
+ },
+ "S707": {
+  "status": "fixed",
+  "note": "page: Italian glasses by about 1290; year moved from 1286",
+  "when": "2026-11-30"
+ },
+ "S708": {
+  "status": "confirmed",
+  "note": "1150, daughter legend",
+  "when": "2026-11-30"
+ },
+ "S709": {
+  "status": "confirmed",
+  "note": "1206 book: clocks, pumps, automata",
+  "when": "2026-11-30"
+ },
+ "S710": {
+  "status": "confirmed",
+  "note": "begun 1259, Tusi first director",
+  "when": "2026-11-30"
+ },
+ "S711": {
+  "status": "confirmed",
+  "note": "1364, Sun Moon five planets",
+  "when": "2026-11-30"
+ },
+ "S712": {
+  "status": "confirmed",
+  "note": "early 1420s, completed c. 1428",
+  "when": "2026-11-30"
+ },
+ "S713": {
+  "status": "fixed",
+  "note": "standard system ordered 1442; year moved from 1441",
+  "when": "2026-11-30"
+ },
+ "P701": {
+  "status": "confirmed",
+  "note": "legend: 1162 victory, dancing in St Mark",
+  "when": "2026-11-30"
+ },
+ "P702": {
+  "status": "confirmed",
+  "note": "Medieval football page: Lord Mayor ban for Edward II (source switched)",
+  "when": "2026-11-30"
+ },
+ "P703": {
+  "status": "confirmed",
+  "note": "Stele of Genghis Khan page: 335 alds (source switched; meters from conversion)",
+  "when": "2026-11-30"
+ },
+ "P704": {
+  "status": "fixed",
+  "note": "oldest status only claimed; name and blurb softened",
+  "when": "2026-11-30"
+ },
+ "P705": {
+  "status": "fixed",
+  "note": "Smithfield page: horses traded each Friday, not raced; card renamed horse fair",
+  "when": "2026-11-30"
+ },
+ "A701": {
+  "status": "confirmed",
+  "note": "often called the first novel, debated",
+  "when": "2026-11-30"
+ },
+ "A702": {
+  "status": "confirmed",
+  "note": "completed 8 March 1010",
+  "when": "2026-11-30"
+ },
+ "A703": {
+  "status": "confirmed",
+  "note": "nearly 70 m; Norman Conquest; 1070s",
+  "when": "2026-11-30"
+ },
+ "A704": {
+  "status": "confirmed",
+  "note": "largest religious complex in the world",
+  "when": "2026-11-30"
+ },
+ "A705": {
+  "status": "confirmed",
+  "note": "begun 1163 under Maurice de Sully",
+  "when": "2026-11-30"
+ },
+ "A706": {
+  "status": "confirmed",
+  "note": "completed c. 1321",
+  "when": "2026-11-30"
+ },
+ "A707": {
+  "status": "confirmed",
+  "note": "ten friends, 100 tales, fleeing plague",
+  "when": "2026-11-30"
+ },
+ "A708": {
+  "status": "confirmed",
+  "note": "pilgrims; incomplete at his death",
+  "when": "2026-11-30"
+ },
+ "A709": {
+  "status": "fixed",
+  "note": "page: largest masonry dome ever constructed (not brick)",
+  "when": "2026-11-30"
+ },
+ "A710": {
+  "status": "confirmed",
+  "note": "eleven churches, Zagwe king Lalibela, carved top-down (title case fixed)",
+  "when": "2026-11-30"
+ },
+ "A711": {
+  "status": "fixed",
+  "note": "page: replaced Mapungubwe c. 1300; no peak date; blurb reworded",
+  "when": "2026-11-30"
+ },
+ "A712": {
+  "status": "fixed",
+  "note": "page duration differs; duration removed",
+  "when": "2026-11-30"
+ },
+ "E701": {
+  "status": "fixed",
+  "note": "Vinland location speculative; Newfoundland removed",
+  "when": "2026-11-30"
+ },
+ "E702": {
+  "status": "confirmed",
+  "note": "set out 1271; book gave Europe its look at Asia",
+  "when": "2026-11-30"
+ },
+ "E703": {
+  "status": "confirmed",
+  "note": "1325-1354, about 117,000 km",
+  "when": "2026-11-30"
+ },
+ "E704": {
+  "status": "confirmed",
+  "note": "first voyage 1405, seven voyages to 1433",
+  "when": "2026-11-30"
+ },
+ "E705": {
+  "status": "fixed",
+  "note": "page: main settlement 1320-1350; year moved from 1280",
+  "when": "2026-11-30"
+ },
+ "E706": {
+  "status": "fixed",
+  "note": "page: Hansetag in Lübeck began c.1300 or possibly 1356; \"first\" softened",
+  "when": "2026-11-30"
+ },
+ "E707": {
+  "status": "fixed",
+  "note": "arrived at the khan court late Dec 1253; year and wording changed",
+  "when": "2026-11-30"
+ },
+ "E708": {
+  "status": "confirmed",
+  "note": "set out c. 1165",
+  "when": "2026-11-30"
+ },
+ "E709": {
+  "status": "confirmed",
+  "note": "Henry the Navigator sailors 1419",
+  "when": "2026-11-30"
+ },
+ "E710": {
+  "status": "confirmed",
+  "note": "about 1200 CE",
+  "when": "2026-11-30"
+ },
+ "E711": {
+  "status": "confirmed",
+  "note": "first standard government notes 1024",
+  "when": "2026-11-30"
+ },
+ "I701": {
+  "status": "fixed",
+  "note": "founding date traditional; oldest in continuous operation confirmed",
+  "when": "2026-11-30"
+ },
+ "I702": {
+  "status": "confirmed",
+  "note": "after 1265",
+  "when": "2026-11-30"
+ },
+ "I703": {
+  "status": "fixed",
+  "note": "page says Ayyubid Empire; Egypt removed",
+  "when": "2026-11-30"
+ },
+ "I704": {
+  "status": "confirmed",
+  "note": "composed until his death 1273",
+  "when": "2026-11-30"
+ },
+ "I705": {
+  "status": "confirmed",
+  "note": "1377; early sociology and economics",
+  "when": "2026-11-30"
+ },
+ "I706": {
+  "status": "confirmed",
+  "note": "1191, Zen scriptures and tea seeds",
+  "when": "2026-11-30"
+ },
+ "I707": {
+  "status": "fixed",
+  "note": "traditional founding 16 April 1210; year moved from 1209",
+  "when": "2026-11-30"
+ },
+ "I708": {
+  "status": "confirmed",
+  "note": "promulgated 1446",
+  "when": "2026-11-30"
+ },
+ "I709": {
+  "status": "confirmed",
+  "note": "reign from 1431; philosopher and poet",
+  "when": "2026-11-30"
+ },
+ "I710": {
+  "status": "confirmed",
+  "note": "Four Books underpinned exams until 1905",
+  "when": "2026-11-30"
+ },
+ "L801": {
+  "status": "confirmed",
+  "note": "St Peter, Christmas Day 800",
+  "when": "2026-11-30"
+ },
+ "L802": {
+  "status": "confirmed",
+  "note": "Codex 529; underpins civil law",
+  "when": "2026-11-30"
+ },
+ "L803": {
+  "status": "confirmed",
+  "note": "618, Chang an, golden age",
+  "when": "2026-11-30"
+ },
+ "L804": {
+  "status": "confirmed",
+  "note": "Zhou 690; only woman huangdi",
+  "when": "2026-11-30"
+ },
+ "L805": {
+  "status": "confirmed",
+  "note": "604, harmony article",
+  "when": "2026-11-30"
+ },
+ "L806": {
+  "status": "confirmed",
+  "note": "871, Vikings, learning in English",
+  "when": "2026-11-30"
+ },
+ "L807": {
+  "status": "confirmed",
+  "note": "2 Feb 962 by John XII",
+  "when": "2026-11-30"
+ },
+ "L808": {
+  "status": "confirmed",
+  "note": "750; Baghdad 762",
+  "when": "2026-11-30"
+ },
+ "L809": {
+  "status": "confirmed",
+  "note": "960; cities, printing, inventions",
+  "when": "2026-11-30"
+ },
+ "L810": {
+  "status": "confirmed",
+  "note": "elected 987; Capetians to 1848",
+  "when": "2026-11-30"
+ },
+ "L811": {
+  "status": "confirmed",
+  "note": "918; Korea from Goryeo",
+  "when": "2026-11-30"
+ },
+ "L812": {
+  "status": "confirmed",
+  "note": "July 615 age 12; 68 years",
+  "when": "2026-11-30"
+ },
+ "L813": {
+  "status": "confirmed",
+  "note": "Cairo founded 969",
+  "when": "2026-11-30"
+ },
+ "L814": {
+  "status": "confirmed",
+  "note": "invited to Novgorod 862; dynasty founder",
+  "when": "2026-11-30"
+ },
+ "W801": {
+  "status": "confirmed",
+  "note": "Frankish victory 10 Oct 732",
+  "when": "2026-11-30"
+ },
+ "W802": {
+  "status": "confirmed",
+  "note": "751; paper story reported but disputed",
+  "when": "2026-11-30"
+ },
+ "W803": {
+  "status": "confirmed",
+  "note": "Song of Roland commemorates it",
+  "when": "2026-11-30"
+ },
+ "W804": {
+  "status": "confirmed",
+  "note": "Edington peace 878",
+  "when": "2026-11-30"
+ },
+ "W805": {
+  "status": "fixed",
+  "note": "page names Louis I sons; France/Germany clause removed",
+  "when": "2026-11-30"
+ },
+ "W806": {
+  "status": "confirmed",
+  "note": "Lindisfarne 8 June 793",
+  "when": "2026-11-30"
+ },
+ "W807": {
+  "status": "confirmed",
+  "note": "walls, Greek fire, 13-month siege",
+  "when": "2026-11-30"
+ },
+ "W808": {
+  "status": "confirmed",
+  "note": "ended Byzantine rule in Syria",
+  "when": "2026-11-30"
+ },
+ "W809": {
+  "status": "confirmed",
+  "note": "ended Magyar incursions",
+  "when": "2026-11-30"
+ },
+ "W810": {
+  "status": "confirmed",
+  "note": "755-763 turning point",
+  "when": "2026-11-30"
+ },
+ "W811": {
+  "status": "confirmed",
+  "note": "562, Tikal hiatus",
+  "when": "2026-11-30"
+ },
+ "W812": {
+  "status": "confirmed",
+  "note": "Charles the Simple granted Rollo land",
+  "when": "2026-11-30"
+ },
+ "S801": {
+  "status": "confirmed",
+  "note": "628, first rules for zero",
+  "when": "2026-11-30"
+ },
+ "S802": {
+  "status": "fixed",
+  "note": "source switched to Al-Khwarizmi; al-jabr is restoration, not balancing; wording changed",
+  "when": "2026-11-30"
+ },
+ "S803": {
+  "status": "confirmed",
+  "note": "Dunhuang copy dated 868, oldest dated printed book",
+  "when": "2026-11-30"
+ },
+ "S804": {
+  "status": "confirmed",
+  "note": "964, small cloud",
+  "when": "2026-11-30"
+ },
+ "S805": {
+  "status": "confirmed",
+  "note": "about one hundred devices incl. fountains",
+  "when": "2026-11-30"
+ },
+ "S806": {
+  "status": "fixed",
+  "note": "AD dating not on page; clause removed",
+  "when": "2026-11-30"
+ },
+ "S807": {
+  "status": "confirmed",
+  "note": "earliest escapement, water-powered globe 725",
+  "when": "2026-11-30"
+ },
+ "S808": {
+  "status": "fixed",
+  "note": "page: considerable distance, not short glide",
+  "when": "2026-11-30"
+ },
+ "S809": {
+  "status": "confirmed",
+  "note": "oldest known complete star atlas",
+  "when": "2026-11-30"
+ },
+ "S810": {
+  "status": "fixed",
+  "note": "651 traditional; first records 829; reworded",
+  "when": "2026-11-30"
+ },
+ "S811": {
+  "status": "confirmed",
+  "note": "Baghdad paper mills 794-795",
+  "when": "2026-11-30"
+ },
+ "P801": {
+  "status": "confirmed",
+  "note": "common ancestor of chess, India 7th c.",
+  "when": "2026-11-30"
+ },
+ "P802": {
+  "status": "fixed",
+  "note": "644 disputed; any body part but arms; reworded",
+  "when": "2026-11-30"
+ },
+ "P803": {
+  "status": "fixed",
+  "note": "first known tea classic 760-762; water detail removed",
+  "when": "2026-11-30"
+ },
+ "P804": {
+  "status": "confirmed",
+  "note": "Tang China, 868 leaf game",
+  "when": "2026-11-30"
+ },
+ "P805": {
+  "status": "confirmed",
+  "note": "largest and best preserved ball court",
+  "when": "2026-11-30"
+ },
+ "P806": {
+  "status": "confirmed",
+  "note": "Eichu served tea to Saga 815",
+  "when": "2026-11-30"
+ },
+ "A801": {
+  "status": "confirmed",
+  "note": "532-537, about five years",
+  "when": "2026-11-30"
+ },
+ "A802": {
+  "status": "confirmed",
+  "note": "oldest surviving work of Islamic architecture, 691/2",
+  "when": "2026-11-30"
+ },
+ "A803": {
+  "status": "confirmed",
+  "note": "c. 715 Lindisfarne scriptorium",
+  "when": "2026-11-30"
+ },
+ "A804": {
+  "status": "confirmed",
+  "note": "c. 800 Columban monastery",
+  "when": "2026-11-30"
+ },
+ "A805": {
+  "status": "confirmed",
+  "note": "largest Buddhist temple in the world",
+  "when": "2026-11-30"
+ },
+ "A806": {
+  "status": "confirmed",
+  "note": "more than 4,500 waka",
+  "when": "2026-11-30"
+ },
+ "A807": {
+  "status": "confirmed",
+  "note": "begun 785-786; red brick and white stone voussoirs",
+  "when": "2026-11-30"
+ },
+ "A808": {
+  "status": "confirmed",
+  "note": "founded 670; among oldest Islamic places of worship",
+  "when": "2026-11-30"
+ },
+ "A809": {
+  "status": "confirmed",
+  "note": "begun c. 796; octagon core",
+  "when": "2026-11-30"
+ },
+ "A810": {
+  "status": "confirmed",
+  "note": "temple raised over tomb",
+  "when": "2026-11-30"
+ },
+ "A811": {
+  "status": "confirmed",
+  "note": "by 607; oldest wooden building",
+  "when": "2026-11-30"
+ },
+ "A812": {
+  "status": "confirmed",
+  "note": "9th c. lost-wax bronzes",
+  "when": "2026-11-30"
+ },
+ "A813": {
+  "status": "confirmed",
+  "note": "712-803; tallest stone Buddha",
+  "when": "2026-11-30"
+ },
+ "A814": {
+  "status": "confirmed",
+  "note": "court music, dance, ritual",
+  "when": "2026-11-30"
+ },
+ "A815": {
+  "status": "confirmed",
+  "note": "spiral ramp minaret, begun 848",
+  "when": "2026-11-30"
+ },
+ "A816": {
+  "status": "fixed",
+  "note": "page: first occupied 828, construction 850-1150; year moved to 850",
+  "when": "2026-11-30"
+ },
+ "A817": {
+  "status": "confirmed",
+  "note": "single rock, excavated top-down",
+  "when": "2026-11-30"
+ },
+ "A818": {
+  "status": "confirmed",
+  "note": "manuscript c. 975-1025, i.e. around 1000",
+  "when": "2026-11-30"
+ },
+ "E801": {
+  "status": "confirmed",
+  "note": "629 to 645, 16 years",
+  "when": "2026-11-30"
+ },
+ "E802": {
+  "status": "confirmed",
+  "note": "Ingolfr first settler c. 874",
+  "when": "2026-11-30"
+ },
+ "E803": {
+  "status": "confirmed",
+  "note": "985, name to attract settlers",
+  "when": "2026-11-30"
+ },
+ "E804": {
+  "status": "confirmed",
+  "note": "986 storm; first European sighting",
+  "when": "2026-11-30"
+ },
+ "E805": {
+  "status": "confirmed",
+  "note": "Sui completed network; longest artificial waterway",
+  "when": "2026-11-30"
+ },
+ "E806": {
+  "status": "confirmed",
+  "note": "Ibn Khordadbeh c. 870, Europe to China",
+  "when": "2026-11-30"
+ },
+ "E807": {
+  "status": "confirmed",
+  "note": "left Baghdad 921; Rus at Itil",
+  "when": "2026-11-30"
+ },
+ "E808": {
+  "status": "confirmed",
+  "note": "838-847 diary",
+  "when": "2026-11-30"
+ },
+ "E809": {
+  "status": "confirmed",
+  "note": "c. 850 sea route to China",
+  "when": "2026-11-30"
+ },
+ "E810": {
+  "status": "confirmed",
+  "note": "Arab dhow c. 830, 60,000 items, found 1998",
+  "when": "2026-11-30"
+ },
+ "E811": {
+  "status": "confirmed",
+  "note": "one of the largest cities",
+  "when": "2026-11-30"
+ },
+ "I801": {
+  "status": "confirmed",
+  "note": "Hira cave 610",
+  "when": "2026-11-30"
+ },
+ "I802": {
+  "status": "confirmed",
+  "note": "Hijrah is calendar epoch",
+  "when": "2026-11-30"
+ },
+ "I803": {
+  "status": "confirmed",
+  "note": "Seong of Baekje, image and sutras, 552",
+  "when": "2026-11-30"
+ },
+ "I804": {
+  "status": "confirmed",
+  "note": "529; Rule founding principle",
+  "when": "2026-11-30"
+ },
+ "I805": {
+  "status": "confirmed",
+  "note": "563; Iona learning centre",
+  "when": "2026-11-30"
+ },
+ "I806": {
+  "status": "confirmed",
+  "note": "landed Kent 597; Canterbury see",
+  "when": "2026-11-30"
+ },
+ "I807": {
+  "status": "confirmed",
+  "note": "857-859 Fatima al-Fihri; oldest continually operating",
+  "when": "2026-11-30"
+ },
+ "I808": {
+  "status": "confirmed",
+  "note": "Fatimid mosque 970/972",
+  "when": "2026-11-30"
+ },
+ "I809": {
+  "status": "confirmed",
+  "note": "Glagolitic for Moravia mission",
+  "when": "2026-11-30"
+ },
+ "I810": {
+  "status": "confirmed",
+  "note": "Greek Persian Indian works into Arabic",
+  "when": "2026-11-30"
+ },
+ "I811": {
+  "status": "confirmed",
+  "note": "712; myths legends songs",
+  "when": "2026-11-30"
+ },
+ "I812": {
+  "status": "confirmed",
+  "note": "first monastery, completed 779",
+  "when": "2026-11-30"
+ },
+ "L901": {
+  "status": "confirmed",
+  "note": "unified by 221 BC",
+  "when": "2026-11-30"
+ },
+ "L902": {
+  "status": "confirmed",
+  "note": "age 20; largest empires",
+  "when": "2026-11-30"
+ },
+ "L903": {
+  "status": "confirmed",
+  "note": "Augustus 27 BC",
+  "when": "2026-11-30"
+ },
+ "L904": {
+  "status": "confirmed",
+  "note": "dictator for life early 44 BC",
+  "when": "2026-11-30"
+ },
+ "L905": {
+  "status": "confirmed",
+  "note": "202 BC-220 AD; Han people",
+  "when": "2026-11-30"
+ },
+ "L906": {
+  "status": "confirmed",
+  "note": "c. 268 BCE; pillar edicts; Buddhist",
+  "when": "2026-11-30"
+ },
+ "L907": {
+  "status": "confirmed",
+  "note": "51-30 BC; last active pharaoh",
+  "when": "2026-11-30"
+ },
+ "L908": {
+  "status": "fixed",
+  "note": "promulgated 449 BC; year moved from 451; Forum detail softened",
+  "when": "2026-11-30"
+ },
+ "L909": {
+  "status": "fixed",
+  "note": "broad reach came under Ashoka; blurb softened",
+  "when": "2026-11-30"
+ },
+ "L910": {
+  "status": "confirmed",
+  "note": "247 BC-224 AD; rival to Rome",
+  "when": "2026-11-30"
+ },
+ "L911": {
+  "status": "fixed",
+  "note": "embassy 238; year moved from 239",
+  "when": "2026-11-30"
+ },
+ "L912": {
+  "status": "confirmed",
+  "note": "most of the Roman East incl. Egypt",
+  "when": "2026-11-30"
+ },
+ "L913": {
+  "status": "confirmed",
+  "note": "capital moved 330",
+  "when": "2026-11-30"
+ },
+ "L914": {
+  "status": "confirmed",
+  "note": "deposed 4 Sep 476",
+  "when": "2026-11-30"
+ },
+ "L915": {
+  "status": "confirmed",
+  "note": "c. 270-300; oldest Aksumite coins",
+  "when": "2026-11-30"
+ },
+ "L916": {
+  "status": "fixed",
+  "note": "source switched to Gupta Empire; dynasty founded c. 240, Chandragupta I crowned 320; reworded",
+  "when": "2026-11-30"
+ },
+ "W901": {
+  "status": "confirmed",
+  "note": "Athenian victory; runner legend",
+  "when": "2026-11-30"
+ },
+ "W902": {
+  "status": "confirmed",
+  "note": "Leonidas, outnumbered Greeks",
+  "when": "2026-11-30"
+ },
+ "W903": {
+  "status": "confirmed",
+  "note": "431-404 BC",
+  "when": "2026-11-30"
+ },
+ "W904": {
+  "status": "confirmed",
+  "note": "meant to last fifty years; broke within years",
+  "when": "2026-11-30"
+ },
+ "W905": {
+  "status": "confirmed",
+  "note": "elephants over Alps 218 BC",
+  "when": "2026-11-30"
+ },
+ "W906": {
+  "status": "confirmed",
+  "note": "final blow to Achaemenids",
+  "when": "2026-11-30"
+ },
+ "W907": {
+  "status": "confirmed",
+  "note": "abandon Asia west of Taurus",
+  "when": "2026-11-30"
+ },
+ "W908": {
+  "status": "confirmed",
+  "note": "27 BC-180 AD under Augustus",
+  "when": "2026-11-30"
+ },
+ "W909": {
+  "status": "confirmed",
+  "note": "three legions; Rhine border",
+  "when": "2026-11-30"
+ },
+ "W910": {
+  "status": "confirmed",
+  "note": "60/61 revolt",
+  "when": "2026-11-30"
+ },
+ "W911": {
+  "status": "confirmed",
+  "note": "winter 208; Three Kingdoms followed",
+  "when": "2026-11-30"
+ },
+ "W912": {
+  "status": "confirmed",
+  "note": "9 Aug 378, Valens killed",
+  "when": "2026-11-30"
+ },
+ "W913": {
+  "status": "fixed",
+  "note": "page: result inconclusive; \"stopped\" softened",
+  "when": "2026-11-30"
+ },
+ "S901": {
+  "status": "fixed",
+  "note": "page dates work c. 230 BC; year moved from 240",
+  "when": "2026-11-30"
+ },
+ "S902": {
+  "status": "confirmed",
+  "note": "buoyancy and eureka legend; year is an approximate placement",
+  "when": "2026-11-30"
+ },
+ "S903": {
+  "status": "confirmed",
+  "note": "first known analogue computer; 150-100 BC",
+  "when": "2026-11-30"
+ },
+ "S904": {
+  "status": "confirmed",
+  "note": "105; bark, rags, fishnets",
+  "when": "2026-11-30"
+ },
+ "S905": {
+  "status": "confirmed",
+  "note": "dragon heads drop balls into toads",
+  "when": "2026-11-30"
+ },
+ "S906": {
+  "status": "fixed",
+  "note": "page: accepted over 1,200 years; Alexandria not stated; reworded",
+  "when": "2026-11-30"
+ },
+ "S907": {
+  "status": "confirmed",
+  "note": "natural causes; Oath",
+  "when": "2026-11-30"
+ },
+ "S908": {
+  "status": "confirmed",
+  "note": "usual textbook for two thousand years",
+  "when": "2026-11-30"
+ },
+ "S909": {
+  "status": "confirmed",
+  "note": "Earth orbits Sun; Copernicus revived",
+  "when": "2026-11-30"
+ },
+ "S910": {
+  "status": "fixed",
+  "note": "catalog c. 135 BC, precession 127 BC; year moved from 129",
+  "when": "2026-11-30"
+ },
+ "S911": {
+  "status": "fixed",
+  "note": "verse and rotation confirmed; \"young\" removed",
+  "when": "2026-11-30"
+ },
+ "S912": {
+  "status": "confirmed",
+  "note": "Rome 162; influence 1,300+ years",
+  "when": "2026-11-30"
+ },
+ "S913": {
+  "status": "confirmed",
+  "note": "1st c. CE steam-spun ball",
+  "when": "2026-11-30"
+ },
+ "S914": {
+  "status": "confirmed",
+  "note": "taught philosophy and astronomy; students from across Mediterranean",
+  "when": "2026-11-30"
+ },
+ "S915": {
+  "status": "confirmed",
+  "note": "3072-gon, 3.14159",
+  "when": "2026-11-30"
+ },
+ "P901": {
+  "status": "fixed",
+  "note": "inaugural games 80/81; hundred days not on page; removed",
+  "when": "2026-11-30"
+ },
+ "P902": {
+  "status": "fixed",
+  "note": "feather-stuffed ball, not leather; goal detail removed",
+  "when": "2026-11-30"
+ },
+ "P903": {
+  "status": "confirmed",
+  "note": "buried; bakeries, shops, frescoes",
+  "when": "2026-11-30"
+ },
+ "P904": {
+  "status": "confirmed",
+  "note": "December feasts, gifts; 217 BC reform",
+  "when": "2026-11-30"
+ },
+ "P905": {
+  "status": "fixed",
+  "note": "393 is last recorded games; reworded",
+  "when": "2026-11-30"
+ },
+ "P1001": {
+  "status": "confirmed",
+  "note": "776 BC tradition; stadion only",
+  "when": "2026-11-30"
+ },
+ "P906": {
+  "status": "fixed",
+  "note": "fifth-century recipes under Apicius name; dormice not on page; removed",
+  "when": "2026-11-30"
+ },
+ "A901": {
+  "status": "confirmed",
+  "note": "construction started 447 BC",
+  "when": "2026-11-30"
+ },
+ "A902": {
+  "status": "confirmed",
+  "note": "life-size figures buried 210-209 BCE",
+  "when": "2026-11-30"
+ },
+ "A903": {
+  "status": "confirmed",
+  "note": "Qin connected existing northern walls",
+  "when": "2026-11-30"
+ },
+ "A904": {
+  "status": "confirmed",
+  "note": "Wonder; guided ships; deactivated 1303",
+  "when": "2026-11-30"
+ },
+ "A905": {
+  "status": "confirmed",
+  "note": "Milos 1820; 2nd c. BC",
+  "when": "2026-11-30"
+ },
+ "A906": {
+  "status": "confirmed",
+  "note": "largest unreinforced concrete dome",
+  "when": "2026-11-30"
+ },
+ "A907": {
+  "status": "confirmed",
+  "note": "begun AD 122; border",
+  "when": "2026-11-30"
+ },
+ "A908": {
+  "status": "fixed",
+  "note": "312 BC is first mention; carvings came later; reworded",
+  "when": "2026-11-30"
+ },
+ "A909": {
+  "status": "confirmed",
+  "note": "Trojan, Italy, ancestor of Romans",
+  "when": "2026-11-30"
+ },
+ "A910": {
+  "status": "confirmed",
+  "note": "over 250 myths",
+  "when": "2026-11-30"
+ },
+ "A911": {
+  "status": "fixed",
+  "note": "page: largest in Mesoamerica, not Americas",
+  "when": "2026-11-30"
+ },
+ "A912": {
+  "status": "confirmed",
+  "note": "Maharashtra; murals 460-480; Buddhist",
+  "when": "2026-11-30"
+ },
+ "A913": {
+  "status": "confirmed",
+  "note": "palace on rock; lion paws gateway",
+  "when": "2026-11-30"
+ },
+ "A914": {
+  "status": "confirmed",
+  "note": "Wonder; mausoleum from Mausolus",
+  "when": "2026-11-30"
+ },
+ "A915": {
+  "status": "fixed",
+  "note": "page: near harbour entrance, straddling rejected; \"over\" changed to \"near\"",
+  "when": "2026-11-30"
+ },
+ "A916": {
+  "status": "fixed",
+  "note": "c. 429 BC Athens; modern staging only via adaptations; reworded",
+  "when": "2026-11-30"
+ },
+ "A917": {
+  "status": "confirmed",
+  "note": "portrait pottery; c. 100 CE",
+  "when": "2026-11-30"
+ },
+ "A918": {
+  "status": "confirmed",
+  "note": "geometric earthworks; long-distance exchange",
+  "when": "2026-11-30"
+ },
+ "E901": {
+  "status": "confirmed",
+  "note": "138 BC to Western Regions",
+  "when": "2026-11-30"
+ },
+ "E902": {
+  "status": "confirmed",
+  "note": "circled British Isles c. 325 BC; Thule",
+  "when": "2026-11-30"
+ },
+ "E903": {
+  "status": "confirmed",
+  "note": "Book of Later Han, embassy 166",
+  "when": "2026-11-30"
+ },
+ "E904": {
+  "status": "confirmed",
+  "note": "Koine Greek; Egypt, East Africa, India",
+  "when": "2026-11-30"
+ },
+ "E905": {
+  "status": "confirmed",
+  "note": "399 on foot; returned by sea",
+  "when": "2026-11-30"
+ },
+ "E906": {
+  "status": "confirmed",
+  "note": "312 BC, ran south",
+  "when": "2026-11-30"
+ },
+ "E907": {
+  "status": "fixed",
+  "note": "page dates start c. 114 BCE; year moved from 130",
+  "when": "2026-11-30"
+ },
+ "E908": {
+  "status": "confirmed",
+  "note": "about 8000 places by lat/long; influential",
+  "when": "2026-11-30"
+ },
+ "I901": {
+  "status": "confirmed",
+  "note": "399 BC; Plato wrote accounts",
+  "when": "2026-11-30"
+ },
+ "I902": {
+  "status": "confirmed",
+  "note": "c. 387 BC; olive grove",
+  "when": "2026-11-30"
+ },
+ "I903": {
+  "status": "confirmed",
+  "note": "Lyceum 335-323 BC",
+  "when": "2026-11-30"
+ },
+ "I904": {
+  "status": "confirmed",
+  "note": "Analects compiled by disciples after death",
+  "when": "2026-11-30"
+ },
+ "I1007": {
+  "status": "confirmed",
+  "note": "c. 551 BCE in Lu; East Asian influence",
+  "when": "2026-11-30"
+ },
+ "I905": {
+  "status": "confirmed",
+  "note": "royal agents gathered texts; 285 start possible",
+  "when": "2026-11-30"
+ },
+ "I906": {
+  "status": "confirmed",
+  "note": "traveled extensively, collecting stories",
+  "when": "2026-11-30"
+ },
+ "I907": {
+  "status": "confirmed",
+  "note": "Galilee and Jerusalem; first Christian community",
+  "when": "2026-11-30"
+ },
+ "I908": {
+  "status": "confirmed",
+  "note": "religious freedom to all",
+  "when": "2026-11-30"
+ },
+ "I909": {
+  "status": "confirmed",
+  "note": "creed subscribed",
+  "when": "2026-11-30"
+ },
+ "I910": {
+  "status": "confirmed",
+  "note": "Judah ha-Nasi, c. 200",
+  "when": "2026-11-30"
+ },
+ "I911": {
+  "status": "fixed",
+  "note": "traditional date 301; \"first\" hedged on page; softened",
+  "when": "2026-11-30"
+ },
+ "L1001": {
+  "status": "fixed",
+  "note": "page c. 1753 BC; year and blurb moved from 1755",
+  "when": "2026-11-30"
+ },
+ "L1002": {
+  "status": "confirmed",
+  "note": "c. 2334 BC; first ruler of Akkadian Empire",
+  "when": "2026-11-30"
+ },
+ "L1003": {
+  "status": "fixed",
+  "note": "1479 is regency start; crowned c. 1472; reworded",
+  "when": "2026-11-30"
+ },
+ "L1004": {
+  "status": "fixed",
+  "note": "accession 1353; Aten and Amarna came later; reworded",
+  "when": "2026-11-30"
+ },
+ "L1005": {
+  "status": "confirmed",
+  "note": "c. 1332-1323; tomb Nov 1922",
+  "when": "2026-11-30"
+ },
+ "L1006": {
+  "status": "confirmed",
+  "note": "1279 BC; 66 years; temples",
+  "when": "2026-11-30"
+ },
+ "L1007": {
+  "status": "confirmed",
+  "note": "c. 1046 BC; Mandate of Heaven",
+  "when": "2026-11-30"
+ },
+ "L1008": {
+  "status": "confirmed",
+  "note": "c. 1600 BC; oracle bones",
+  "when": "2026-11-30"
+ },
+ "L1009": {
+  "status": "confirmed",
+  "note": "conventional reign c. 970-931",
+  "when": "2026-11-30"
+ },
+ "L1010": {
+  "status": "confirmed",
+  "note": "Varronian 753 BC; twins",
+  "when": "2026-11-30"
+ },
+ "L1011": {
+  "status": "confirmed",
+  "note": "after 539 conquest; return of displaced people",
+  "when": "2026-11-30"
+ },
+ "L1012": {
+  "status": "confirmed",
+  "note": "two one-year consuls",
+  "when": "2026-11-30"
+ },
+ "L1013": {
+  "status": "confirmed",
+  "note": "democratic footing 508 BC",
+  "when": "2026-11-30"
+ },
+ "L1014": {
+  "status": "confirmed",
+  "note": "594 archonship; debts cancelled; Draco repealed",
+  "when": "2026-11-30"
+ },
+ "L1015": {
+  "status": "confirmed",
+  "note": "traditionally 660 BCE",
+  "when": "2026-11-30"
+ },
+ "L1016": {
+  "status": "confirmed",
+  "note": "744-714; 25th Dynasty",
+  "when": "2026-11-30"
+ },
+ "L1017": {
+  "status": "fixed",
+  "note": "first copy found at Nippur, not Ur; reworded to name the king",
+  "when": "2026-11-30"
+ },
+ "W1001": {
+  "status": "confirmed",
+  "note": "May 1274 BC; likely largest chariot battle",
+  "when": "2026-11-30"
+ },
+ "W1002": {
+  "status": "confirmed",
+  "note": "c. 1259; both versions survive",
+  "when": "2026-11-30"
+ },
+ "W1003": {
+  "status": "confirmed",
+  "note": "first battle recorded in reliable detail",
+  "when": "2026-11-30"
+ },
+ "W1004": {
+  "status": "confirmed",
+  "note": "Eratosthenes 1184/1183",
+  "when": "2026-11-30"
+ },
+ "W1005": {
+  "status": "confirmed",
+  "note": "Hittite and Mycenaean collapse c. 1200",
+  "when": "2026-11-30"
+ },
+ "W1006": {
+  "status": "confirmed",
+  "note": "August 612 BC; ended Assyrian dominance",
+  "when": "2026-11-30"
+ },
+ "W1007": {
+  "status": "confirmed",
+  "note": "Zhou defeated Shang at Muye",
+  "when": "2026-11-30"
+ },
+ "W1008": {
+  "status": "confirmed",
+  "note": "Herodotus: day to night; fighting halted",
+  "when": "2026-11-30"
+ },
+ "S1001": {
+  "status": "confirmed",
+  "note": "oldest surgical treatise on trauma, c. 1600",
+  "when": "2026-11-30"
+ },
+ "S1002": {
+  "status": "confirmed",
+  "note": "842 formulas; about 20 m",
+  "when": "2026-11-30"
+ },
+ "S1003": {
+  "status": "confirmed",
+  "note": "c. 1550, Ahmes, fractions",
+  "when": "2026-11-30"
+ },
+ "S1004": {
+  "status": "confirmed",
+  "note": "c. 1800 BC; Greek geometry 13-15 centuries later",
+  "when": "2026-11-30"
+ },
+ "S1005": {
+  "status": "fixed",
+  "note": "page: made c. 1800 BC, buried c. 1600; year moved",
+  "when": "2026-11-30"
+ },
+ "S1006": {
+  "status": "confirmed",
+  "note": "Near East Iron Age from c. 1200",
+  "when": "2026-11-30"
+ },
+ "S1007": {
+  "status": "confirmed",
+  "note": "16th c. BC; stone vessels with hole",
+  "when": "2026-11-30"
+ },
+ "S1008": {
+  "status": "confirmed",
+  "note": "652 BC to 61 BC",
+  "when": "2026-11-30"
+ },
+ "P1002": {
+  "status": "confirmed",
+  "note": "c. 2600-2400; rules reconstructed from later tablet",
+  "when": "2026-11-30"
+ },
+ "P1003": {
+  "status": "fixed",
+  "note": "composition undatable; Old Babylonian tablets; date removed from blurb",
+  "when": "2026-11-30"
+ },
+ "P1004": {
+  "status": "confirmed",
+  "note": "Knossos fresco, leaper over bull",
+  "when": "2026-11-30"
+ },
+ "P1006": {
+  "status": "confirmed",
+  "note": "music and athletics every four years",
+  "when": "2026-11-30"
+ },
+ "A1001": {
+  "status": "fixed",
+  "note": "page: more than 3,700 years; completion date not stated; reworded",
+  "when": "2026-11-30"
+ },
+ "A1002": {
+  "status": "fixed",
+  "note": "attribution disputed (Khufu/Khafre/Djedefre); reworded",
+  "when": "2026-11-30"
+ },
+ "A1003": {
+  "status": "confirmed",
+  "note": "first dug c. 3000 BC; solstice-aligned",
+  "when": "2026-11-30"
+ },
+ "A1004": {
+  "status": "confirmed",
+  "note": "six tiers, first pyramid, Imhotep",
+  "when": "2026-11-30"
+ },
+ "A1005": {
+  "status": "confirmed",
+  "note": "Ur-Nammu, 21st c. BC",
+  "when": "2026-11-30"
+ },
+ "A1006": {
+  "status": "confirmed",
+  "note": "Sumerian poems c. 2100",
+  "when": "2026-11-30"
+ },
+ "A1007": {
+  "status": "confirmed",
+  "note": "c. 1345 by Thutmose",
+  "when": "2026-11-30"
+ },
+ "A1008": {
+  "status": "fixed",
+  "note": "heads date from at least 900 BCE; year moved from 1200",
+  "when": "2026-11-30"
+ },
+ "A1009": {
+  "status": "confirmed",
+  "note": "late 8th c. BC",
+  "when": "2026-11-30"
+ },
+ "A1010": {
+  "status": "confirmed",
+  "note": "twin temples carved from mountainside, c. 1264",
+  "when": "2026-11-30"
+ },
+ "A1011": {
+  "status": "confirmed",
+  "note": "c. 2500; grid, drains, Great Bath",
+  "when": "2026-11-30"
+ },
+ "A1012": {
+  "status": "fixed",
+  "note": "page: c. 569 BC; year moved from 575",
+  "when": "2026-11-30"
+ },
+ "A1013": {
+  "status": "confirmed",
+  "note": "16th c. BC; Schliemann named it",
+  "when": "2026-11-30"
+ },
+ "A1014": {
+  "status": "fixed",
+  "note": "page: c. 2550 BC; year moved from 2600",
+  "when": "2026-11-30"
+ },
+ "A1015": {
+  "status": "fixed",
+  "note": "construction began before 1200 BC; year moved from 900",
+  "when": "2026-11-30"
+ },
+ "A1016": {
+  "status": "confirmed",
+  "note": "12th-11th c. BC; unprecedented style",
+  "when": "2026-11-30"
+ },
+ "A1017": {
+  "status": "fixed",
+  "note": "ridges 1600-1300 BCE; Mound B first; reworded",
+  "when": "2026-11-30"
+ },
+ "E1001": {
+  "status": "confirmed",
+  "note": "five ships; incense trees, myrrh",
+  "when": "2026-11-30"
+ },
+ "E1002": {
+  "status": "confirmed",
+  "note": "Herodotus reports; disputed",
+  "when": "2026-11-30"
+ },
+ "E1003": {
+  "status": "confirmed",
+  "note": "c. 1600-500 BCE; Polynesian ancestors",
+  "when": "2026-11-30"
+ },
+ "E1004": {
+  "status": "fixed",
+  "note": "source switched to Dido page (Timaeus: 814 BC); Dido added",
+  "when": "2026-11-30"
+ },
+ "E1005": {
+  "status": "confirmed",
+  "note": "late 14th c. BC; copper, tin, glass, ebony",
+  "when": "2026-11-30"
+ },
+ "E1006": {
+  "status": "fixed",
+  "note": "Babylon marked north of center; \"at the center\" softened",
+  "when": "2026-11-30"
+ },
+ "E1007": {
+  "status": "confirmed",
+  "note": "clay-tablet diplomatic archive, mid-14th c.",
+  "when": "2026-11-30"
+ },
+ "E1008": {
+  "status": "confirmed",
+  "note": "c. 585-546; gold Croeseids",
+  "when": "2026-11-30"
+ },
+ "E1009": {
+  "status": "confirmed",
+  "note": "periplus of West African coast",
+  "when": "2026-11-30"
+ },
+ "I1001": {
+  "status": "confirmed",
+  "note": "oldest attested Chinese writing c. 1254-1197",
+  "when": "2026-11-30"
+ },
+ "I1002": {
+  "status": "confirmed",
+  "note": "c. 1050; ancestor of many scripts",
+  "when": "2026-11-30"
+ },
+ "I1003": {
+  "status": "fixed",
+  "note": "30,000 tablets; Gilgamesh not on page; removed",
+  "when": "2026-11-30"
+ },
+ "I1004": {
+  "status": "confirmed",
+  "note": "c. 1500-1000 BCE",
+  "when": "2026-11-30"
+ },
+ "I1005": {
+  "status": "confirmed",
+  "note": "natural explanations; 585 eclipse",
+  "when": "2026-11-30"
+ },
+ "I1006": {
+  "status": "confirmed",
+  "note": "c. 563 or 480 BCE at Lumbini",
+  "when": "2026-11-30"
+ },
+ "I1008": {
+  "status": "confirmed",
+  "note": "599 BCE trad.; 24th tirthankara; ahimsa",
+  "when": "2026-11-30"
+ },
+ "I1009": {
+  "status": "confirmed",
+  "note": "two silver scrolls c. 600; Priestly Blessing",
+  "when": "2026-11-30"
+ },
+ "I1010": {
+  "status": "confirmed",
+  "note": "principal Upanishads 800-300 BCE",
+  "when": "2026-11-30"
+ },
+ "I1011": {
+  "status": "fixed",
+  "note": "fl. c. 2300 BCE; authorship debated; year and wording changed",
+  "when": "2026-11-30"
+ },
+ "I1012": {
+  "status": "fixed",
+  "note": "Croton school religious/ascetic/philosophical, not numbers; reworded",
+  "when": "2026-11-30"
+ }
+}

@@ -1,0 +1,1080 @@
+[
+ {
+  "id": "L1001",
+  "deck": "L",
+  "year": -1753,
+  "region": "Middle East",
+  "name": "The Code of Hammurabi",
+  "tags": "law",
+  "value": 8,
+  "blurb": "Around 1753 BCE, King Hammurabi of Babylon had nearly 300 laws carved on a tall stone stele for all to see.",
+  "src": "Code of Hammurabi",
+  "checks": [
+   "hammurabi"
+  ]
+ },
+ {
+  "id": "L1002",
+  "deck": "L",
+  "year": -2334,
+  "region": "Middle East",
+  "name": "Sargon of Akkad",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Around 2334 BCE, Sargon began building the Akkadian Empire, often called the world's first empire.",
+  "src": "Sargon of Akkad",
+  "checks": [
+   "akkadian empire"
+  ]
+ },
+ {
+  "id": "L1003",
+  "deck": "L",
+  "year": -1479,
+  "region": "Africa",
+  "name": "Hatshepsut becomes pharaoh",
+  "tags": "women",
+  "value": 8,
+  "blurb": "Around 1479 BCE, Hatshepsut began to rule as regent; within a few years she was crowned pharaoh, one of Egypt's most successful.",
+  "src": "Hatshepsut",
+  "checks": [
+   "pharaoh"
+  ]
+ },
+ {
+  "id": "L1004",
+  "deck": "L",
+  "year": -1353,
+  "region": "Africa",
+  "name": "Akhenaten's new capital",
+  "tags": "",
+  "value": 3,
+  "blurb": "Around 1353 BCE, Akhenaten became pharaoh; he later devoted his reign to the sun disc Aten and built a new capital at Amarna.",
+  "src": "Akhenaten",
+  "checks": [
+   "aten"
+  ]
+ },
+ {
+  "id": "L1005",
+  "deck": "L",
+  "year": -1332,
+  "region": "Africa",
+  "name": "Tutankhamun, the boy king",
+  "tags": "",
+  "value": 8,
+  "blurb": "Around 1332 BCE, the young Tutankhamun became pharaoh; his nearly intact tomb was found in 1922.",
+  "src": "Tutankhamun",
+  "checks": [
+   "1922"
+  ]
+ },
+ {
+  "id": "L1006",
+  "deck": "L",
+  "year": -1279,
+  "region": "Africa",
+  "name": "Ramesses II begins his reign",
+  "tags": "",
+  "value": 5,
+  "blurb": "Ramesses the Great began a reign of 66 years, filling Egypt with grand temples and statues.",
+  "src": "Ramesses II",
+  "checks": [
+   "1279"
+  ]
+ },
+ {
+  "id": "L1007",
+  "deck": "L",
+  "year": -1046,
+  "region": "Asia",
+  "name": "The Zhou dynasty and the Mandate of Heaven",
+  "tags": "",
+  "value": 5,
+  "blurb": "The Zhou took power in China, explaining their rule through the Mandate of Heaven.",
+  "src": "Zhou dynasty",
+  "checks": [
+   "mandate of heaven"
+  ]
+ },
+ {
+  "id": "L1008",
+  "deck": "L",
+  "year": -1600,
+  "region": "Asia",
+  "name": "The Shang dynasty",
+  "tags": "",
+  "value": 5,
+  "blurb": "Around 1600 BCE, the Shang dynasty began, the earliest Chinese dynasty known from its own writings.",
+  "src": "Shang dynasty",
+  "checks": [
+   "oracle bone"
+  ]
+ },
+ {
+  "id": "L1009",
+  "deck": "L",
+  "year": -970,
+  "region": "Middle East",
+  "name": "King Solomon",
+  "tags": "",
+  "value": 5,
+  "blurb": "Around 970 BCE, by tradition, Solomon became king in Jerusalem; the Hebrew Bible remembers his wisdom and his Temple.",
+  "src": "Solomon",
+  "checks": [
+   "temple"
+  ]
+ },
+ {
+  "id": "L1010",
+  "deck": "L",
+  "year": -753,
+  "region": "Europe",
+  "name": "The founding of Rome",
+  "tags": "",
+  "value": 5,
+  "blurb": "Roman legend says the twins Romulus and Remus founded Rome in 753 BCE.",
+  "src": "Founding of Rome",
+  "checks": [
+   "romulus"
+  ]
+ },
+ {
+  "id": "L1011",
+  "deck": "L",
+  "year": -539,
+  "region": "Middle East",
+  "name": "The Cyrus Cylinder",
+  "tags": "rights",
+  "value": 8,
+  "blurb": "After taking Babylon, Cyrus the Great issued a clay cylinder announcing his rule and the return of exiled peoples.",
+  "src": "Cyrus Cylinder",
+  "checks": [
+   "babylon"
+  ]
+ },
+ {
+  "id": "L1012",
+  "deck": "L",
+  "year": -509,
+  "region": "Europe",
+  "name": "The Roman Republic",
+  "tags": "election",
+  "value": 5,
+  "blurb": "Romans replaced their kings with a republic led by two consuls elected each year.",
+  "src": "Roman Republic",
+  "checks": [
+   "consuls"
+  ]
+ },
+ {
+  "id": "L1013",
+  "deck": "L",
+  "year": -508,
+  "region": "Europe",
+  "name": "Athens tries democracy",
+  "tags": "election first",
+  "value": 8,
+  "blurb": "Cleisthenes reorganized Athens so that ordinary citizens could vote on its laws, an early democracy.",
+  "src": "Cleisthenes",
+  "checks": [
+   "democra"
+  ]
+ },
+ {
+  "id": "L1014",
+  "deck": "L",
+  "year": -594,
+  "region": "Europe",
+  "name": "Solon's laws",
+  "tags": "law",
+  "value": 3,
+  "blurb": "The Athenian statesman Solon cancelled debts and rewrote harsh old laws.",
+  "src": "Solon",
+  "checks": [
+   "laws"
+  ]
+ },
+ {
+  "id": "L1015",
+  "deck": "L",
+  "year": -660,
+  "region": "Asia",
+  "name": "Japan's legendary first emperor",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Japanese tradition dates the reign of its legendary first emperor, Jimmu, to 660 BCE.",
+  "src": "Emperor Jimmu",
+  "checks": [
+   "660"
+  ]
+ },
+ {
+  "id": "L1016",
+  "deck": "L",
+  "year": -744,
+  "region": "Africa",
+  "name": "Piye of Kush rules Egypt",
+  "tags": "",
+  "value": 3,
+  "blurb": "Around 744 BCE, King Piye of Kush, in what is now Sudan, began a reign that brought Egypt under Kushite pharaohs.",
+  "src": "Piye",
+  "checks": [
+   "kush"
+  ]
+ },
+ {
+  "id": "L1017",
+  "deck": "L",
+  "year": -2100,
+  "region": "Middle East",
+  "name": "The Code of Ur-Nammu",
+  "tags": "law first record",
+  "value": 5,
+  "blurb": "Around 2100 BCE, the oldest law code known to survive was issued in the name of King Ur-Nammu of Ur.",
+  "src": "Code of Ur-Nammu",
+  "checks": [
+   "oldest"
+  ]
+ },
+ {
+  "id": "W1001",
+  "deck": "W",
+  "year": -1274,
+  "region": "Middle East",
+  "name": "The Battle of Kadesh",
+  "tags": "",
+  "value": 5,
+  "blurb": "Egyptian and Hittite chariot armies met at Kadesh, in what is now Syria, in one of history's largest chariot battles.",
+  "src": "Battle of Kadesh",
+  "checks": [
+   "chariot"
+  ]
+ },
+ {
+  "id": "W1002",
+  "deck": "W",
+  "year": -1259,
+  "region": "Middle East",
+  "name": "The Egyptian-Hittite peace treaty",
+  "tags": "treaty peace record",
+  "value": 8,
+  "blurb": "Ramesses II and the Hittite king Hattusili III agreed a peace, and copies from both sides survive.",
+  "src": "Egyptian–Hittite peace treaty",
+  "checks": [
+   "hattusili"
+  ]
+ },
+ {
+  "id": "W1003",
+  "deck": "W",
+  "year": -1457,
+  "region": "Middle East",
+  "name": "The Battle of Megiddo",
+  "tags": "record first",
+  "value": 3,
+  "blurb": "Around 1457 BCE, Thutmose III's victory became the first battle recorded in reliable detail.",
+  "src": "Battle of Megiddo (15th century BC)",
+  "checks": [
+   "thutmose"
+  ]
+ },
+ {
+  "id": "W1004",
+  "deck": "W",
+  "year": -1184,
+  "region": "Europe",
+  "name": "The fall of Troy",
+  "tags": "",
+  "value": 5,
+  "blurb": "Greek tradition dated the legendary fall of Troy, and its wooden horse, to around 1184 BCE.",
+  "src": "Trojan War",
+  "checks": [
+   "troy"
+  ]
+ },
+ {
+  "id": "W1005",
+  "deck": "W",
+  "year": -1200,
+  "region": "Middle East",
+  "name": "The Bronze Age collapse",
+  "tags": "",
+  "value": 3,
+  "blurb": "Around 1200 BCE, many great kingdoms of the eastern Mediterranean fell within a few decades.",
+  "src": "Late Bronze Age collapse",
+  "checks": [
+   "sea peoples"
+  ]
+ },
+ {
+  "id": "W1006",
+  "deck": "W",
+  "year": -612,
+  "region": "Middle East",
+  "name": "The fall of Nineveh",
+  "tags": "",
+  "value": 3,
+  "blurb": "Babylonian and Median forces captured Nineveh, ending the power of the Assyrian Empire.",
+  "src": "Battle of Nineveh (612 BC)",
+  "checks": [
+   "612"
+  ]
+ },
+ {
+  "id": "W1007",
+  "deck": "W",
+  "year": -1046,
+  "region": "Asia",
+  "name": "The Battle of Muye",
+  "tags": "",
+  "value": 3,
+  "blurb": "The Zhou defeated the last Shang king at Muye and took control of China.",
+  "src": "Battle of Muye",
+  "checks": [
+   "shang"
+  ]
+ },
+ {
+  "id": "W1008",
+  "deck": "W",
+  "year": -585,
+  "region": "Middle East",
+  "name": "The Battle of the Eclipse",
+  "tags": "treaty peace space",
+  "value": 5,
+  "blurb": "When a solar eclipse darkened the sky mid-battle, the Lydians and Medes made peace.",
+  "src": "Battle of the Eclipse",
+  "checks": [
+   "eclipse"
+  ]
+ },
+ {
+  "id": "S1001",
+  "deck": "S",
+  "year": -1600,
+  "region": "Africa",
+  "name": "The Edwin Smith Papyrus",
+  "tags": "medicine book record",
+  "value": 5,
+  "blurb": "Around 1600 BCE, this Egyptian scroll set out how to examine and treat injuries, the oldest known surgical text.",
+  "src": "Edwin Smith Papyrus",
+  "checks": [
+   "surg"
+  ]
+ },
+ {
+  "id": "S1002",
+  "deck": "S",
+  "year": -1550,
+  "region": "Africa",
+  "name": "The Ebers Papyrus",
+  "tags": "medicine book",
+  "value": 3,
+  "blurb": "Around 1550 BCE, Egyptian healers recorded hundreds of remedies in a scroll about 20 meters long.",
+  "src": "Ebers Papyrus",
+  "checks": [
+   "remedies"
+  ]
+ },
+ {
+  "id": "S1003",
+  "deck": "S",
+  "year": -1550,
+  "region": "Africa",
+  "name": "The Rhind Mathematical Papyrus",
+  "tags": "discovery book",
+  "value": 5,
+  "blurb": "Around 1550 BCE, the scribe Ahmes copied a set of Egyptian maths problems, fractions and all.",
+  "src": "Rhind Mathematical Papyrus",
+  "checks": [
+   "ahmes"
+  ]
+ },
+ {
+  "id": "S1004",
+  "deck": "S",
+  "year": -1800,
+  "region": "Middle East",
+  "name": "Plimpton 322",
+  "tags": "discovery record",
+  "value": 5,
+  "blurb": "Around 1800 BCE, a Babylonian clay tablet listed Pythagorean triples, more than a thousand years before Pythagoras.",
+  "src": "Plimpton 322",
+  "checks": [
+   "pythagorean"
+  ]
+ },
+ {
+  "id": "S1005",
+  "deck": "S",
+  "year": -1800,
+  "region": "Europe",
+  "name": "The Nebra sky disc",
+  "tags": "space record",
+  "value": 5,
+  "blurb": "Around 1800 BCE, someone in what is now Germany made a bronze disc showing the Sun, Moon and stars in gold.",
+  "src": "Nebra sky disc",
+  "checks": [
+   "bronze"
+  ]
+ },
+ {
+  "id": "S1006",
+  "deck": "S",
+  "year": -1200,
+  "region": "Middle East",
+  "name": "The Iron Age begins",
+  "tags": "invention",
+  "value": 5,
+  "blurb": "Around 1200 BCE, iron tools and weapons began to spread widely across the Near East.",
+  "src": "Iron Age",
+  "checks": [
+   "iron"
+  ]
+ },
+ {
+  "id": "S1007",
+  "deck": "S",
+  "year": -1500,
+  "region": "Africa",
+  "name": "The water clock",
+  "tags": "invention",
+  "value": 3,
+  "blurb": "Around 1500 BCE, Egyptians measured time by water dripping through a small hole in a stone bowl.",
+  "src": "Water clock",
+  "checks": [
+   "egypt"
+  ]
+ },
+ {
+  "id": "S1008",
+  "deck": "S",
+  "year": -652,
+  "region": "Space",
+  "name": "The Babylonian astronomical diaries",
+  "tags": "space record",
+  "value": 3,
+  "blurb": "From 652 BCE, Babylonian astronomers kept daily records of the sky for centuries.",
+  "src": "Babylonian astronomical diaries",
+  "checks": [
+   "652"
+  ]
+ },
+ {
+  "id": "P1001",
+  "deck": "P",
+  "year": -776,
+  "region": "Europe",
+  "name": "The first Olympic Games",
+  "tags": "first record",
+  "value": 8,
+  "blurb": "By tradition, the first Olympic Games were held at Olympia in 776 BCE, with a single footrace.",
+  "src": "Ancient Olympic Games",
+  "checks": [
+   "776"
+  ]
+ },
+ {
+  "id": "P1002",
+  "deck": "P",
+  "year": -2600,
+  "region": "Middle East",
+  "name": "The Royal Game of Ur",
+  "tags": "",
+  "value": 5,
+  "blurb": "Around 2600 BCE, people in Ur played a race game on beautifully inlaid boards; its rules were later rediscovered.",
+  "src": "Royal Game of Ur",
+  "checks": [
+   "board"
+  ]
+ },
+ {
+  "id": "P1003",
+  "deck": "P",
+  "year": -1800,
+  "region": "Middle East",
+  "name": "A hymn for brewers",
+  "tags": "",
+  "value": 3,
+  "blurb": "A Sumerian hymn to the goddess Ninkasi, known from Old Babylonian tablets, doubled as a recipe for making beer.",
+  "src": "Ninkasi",
+  "checks": [
+   "beer"
+  ]
+ },
+ {
+  "id": "P1004",
+  "deck": "P",
+  "year": -1450,
+  "region": "Europe",
+  "name": "Minoan bull-leaping",
+  "tags": "",
+  "value": 5,
+  "blurb": "Around 1450 BCE, a fresco at Knossos on Crete showed athletes somersaulting over a charging bull.",
+  "src": "Bull-Leaping Fresco",
+  "checks": [
+   "knossos"
+  ]
+ },
+ {
+  "id": "P1005",
+  "deck": "P",
+  "year": -1400,
+  "region": "Latin America",
+  "name": "The first known ball court",
+  "tags": "first record",
+  "value": 3,
+  "blurb": "Around 1400 BCE, people at Paso de la Amada in Mexico built the oldest ball court yet found.",
+  "src": "Mesoamerican ballgame",
+  "checks": [
+   "paso de la amada"
+  ]
+ },
+ {
+  "id": "P1006",
+  "deck": "P",
+  "year": -582,
+  "region": "Europe",
+  "name": "The Pythian Games",
+  "tags": "",
+  "value": 3,
+  "blurb": "Athletes and musicians competed at Delphi in the Pythian Games, held every four years.",
+  "src": "Pythian Games",
+  "checks": [
+   "delphi"
+  ]
+ },
+ {
+  "id": "A1001",
+  "deck": "A",
+  "year": -2560,
+  "region": "Africa",
+  "name": "The Great Pyramid of Giza",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "The Great Pyramid was built for King Khufu; it stayed the tallest structure on Earth for more than 3,700 years.",
+  "src": "Great Pyramid of Giza",
+  "checks": [
+   "tallest"
+  ]
+ },
+ {
+  "id": "A1002",
+  "deck": "A",
+  "year": -2558,
+  "region": "Africa",
+  "name": "The Great Sphinx",
+  "tags": "record",
+  "value": 8,
+  "blurb": "A lion with a king's head was carved from the bedrock at Giza; scholars still debate which king it portrays.",
+  "src": "Great Sphinx of Giza",
+  "checks": [
+   "khafre"
+  ]
+ },
+ {
+  "id": "A1003",
+  "deck": "A",
+  "year": -3000,
+  "region": "Europe",
+  "name": "Stonehenge",
+  "tags": "building space",
+  "value": 8,
+  "blurb": "Around 3000 BCE, the first stage of Stonehenge was built, lined up with the sunrise of midsummer.",
+  "src": "Stonehenge",
+  "checks": [
+   "solstice"
+  ]
+ },
+ {
+  "id": "A1004",
+  "deck": "A",
+  "year": -2670,
+  "region": "Africa",
+  "name": "The Step Pyramid of Djoser",
+  "tags": "building first",
+  "value": 5,
+  "blurb": "Around 2670 BCE, the architect Imhotep stacked six layers of stone into Egypt's first pyramid.",
+  "src": "Pyramid of Djoser",
+  "checks": [
+   "imhotep"
+  ]
+ },
+ {
+  "id": "A1005",
+  "deck": "A",
+  "year": -2100,
+  "region": "Middle East",
+  "name": "The Ziggurat of Ur",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Around 2100 BCE, King Ur-Nammu raised a great stepped temple tower at Ur.",
+  "src": "Ziggurat of Ur",
+  "checks": [
+   "ur-nammu"
+  ]
+ },
+ {
+  "id": "A1006",
+  "deck": "A",
+  "year": -2100,
+  "region": "Middle East",
+  "name": "The Epic of Gilgamesh",
+  "tags": "book record",
+  "value": 8,
+  "blurb": "Around 2100 BCE, poems about King Gilgamesh began the earliest great work of literature to survive.",
+  "src": "Epic of Gilgamesh",
+  "checks": [
+   "gilgamesh"
+  ]
+ },
+ {
+  "id": "A1007",
+  "deck": "A",
+  "year": -1345,
+  "region": "Africa",
+  "name": "The bust of Nefertiti",
+  "tags": "",
+  "value": 8,
+  "blurb": "Around 1345 BCE, the sculptor Thutmose made a painted portrait of Queen Nefertiti.",
+  "src": "Nefertiti Bust",
+  "checks": [
+   "thutmose"
+  ]
+ },
+ {
+  "id": "A1008",
+  "deck": "A",
+  "year": -900,
+  "region": "Latin America",
+  "name": "The Olmec colossal heads",
+  "tags": "",
+  "value": 5,
+  "blurb": "By 900 BCE, Olmec sculptors were carving huge stone heads, many wearing helmets.",
+  "src": "Olmec colossal heads",
+  "checks": [
+   "olmec"
+  ]
+ },
+ {
+  "id": "A1009",
+  "deck": "A",
+  "year": -750,
+  "region": "Europe",
+  "name": "Homer's Iliad",
+  "tags": "book",
+  "value": 8,
+  "blurb": "Around 750 BCE, Homer's epic of the Trojan War took shape, one of the oldest works of Western literature.",
+  "src": "Iliad",
+  "checks": [
+   "homer"
+  ]
+ },
+ {
+  "id": "A1010",
+  "deck": "A",
+  "year": -1264,
+  "region": "Africa",
+  "name": "Abu Simbel",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Ramesses II had two great temples carved into a cliff beside the Nile at Abu Simbel.",
+  "src": "Abu Simbel",
+  "checks": [
+   "ramesses"
+  ]
+ },
+ {
+  "id": "A1011",
+  "deck": "A",
+  "year": -2500,
+  "region": "Asia",
+  "name": "Mohenjo-daro",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Around 2500 BCE, the Indus city of Mohenjo-daro had planned streets, drains and a Great Bath.",
+  "src": "Mohenjo-daro",
+  "checks": [
+   "indus"
+  ]
+ },
+ {
+  "id": "A1012",
+  "deck": "A",
+  "year": -569,
+  "region": "Middle East",
+  "name": "The Ishtar Gate",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Around 569 BCE, Nebuchadnezzar II built Babylon's blue-tiled gate decorated with dragons and bulls.",
+  "src": "Ishtar Gate",
+  "checks": [
+   "nebuchadnezzar"
+  ]
+ },
+ {
+  "id": "A1013",
+  "deck": "A",
+  "year": -1550,
+  "region": "Europe",
+  "name": "The Mask of Agamemnon",
+  "tags": "",
+  "value": 5,
+  "blurb": "Around 1550 BCE, a gold funeral mask was made at Mycenae; its finder in 1876 named it after Agamemnon.",
+  "src": "Mask of Agamemnon",
+  "checks": [
+   "mycenae"
+  ]
+ },
+ {
+  "id": "A1014",
+  "deck": "A",
+  "year": -2550,
+  "region": "Middle East",
+  "name": "The Standard of Ur",
+  "tags": "",
+  "value": 3,
+  "blurb": "Around 2550 BCE, a box of shell, red limestone and lapis lazuli showed scenes of war and peace in Sumer.",
+  "src": "Standard of Ur",
+  "checks": [
+   "lapis lazuli"
+  ]
+ },
+ {
+  "id": "A1015",
+  "deck": "A",
+  "year": -1200,
+  "region": "Latin America",
+  "name": "Chavín de Huántar",
+  "tags": "building",
+  "value": 3,
+  "blurb": "By 1200 BCE, building had begun on a temple center of carved stone and underground galleries in the Andes of Peru.",
+  "src": "Chavín de Huántar",
+  "checks": [
+   "andes"
+  ]
+ },
+ {
+  "id": "A1016",
+  "deck": "A",
+  "year": -1200,
+  "region": "Asia",
+  "name": "The Sanxingdui bronzes",
+  "tags": "",
+  "value": 5,
+  "blurb": "Around 1200 BCE, people in Sichuan cast striking bronze masks and figures unlike anything else in China.",
+  "src": "Sanxingdui",
+  "checks": [
+   "bronze"
+  ]
+ },
+ {
+  "id": "A1017",
+  "deck": "A",
+  "year": -1600,
+  "region": "North America",
+  "name": "Poverty Point",
+  "tags": "building",
+  "value": 3,
+  "blurb": "Between about 1600 and 1300 BCE, people in what is now Louisiana built great curved earthen ridges beside their mounds.",
+  "src": "Poverty Point",
+  "checks": [
+   "louisiana"
+  ]
+ },
+ {
+  "id": "E1001",
+  "deck": "E",
+  "year": -1470,
+  "region": "Africa",
+  "name": "The expedition to Punt",
+  "tags": "voyage trade",
+  "value": 5,
+  "blurb": "Around 1470 BCE, Hatshepsut sent ships to the Land of Punt, bringing back incense trees and other riches.",
+  "src": "Land of Punt",
+  "checks": [
+   "hatshepsut"
+  ]
+ },
+ {
+  "id": "E1002",
+  "deck": "E",
+  "year": -610,
+  "region": "Africa",
+  "name": "Sailing around Africa?",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "Herodotus reports that Pharaoh Necho II sent Phoenician sailors around Africa, a voyage historians still debate.",
+  "src": "Necho II",
+  "checks": [
+   "phoenician"
+  ]
+ },
+ {
+  "id": "E1003",
+  "deck": "E",
+  "year": -1600,
+  "region": "Oceania",
+  "name": "Lapita voyagers",
+  "tags": "voyage first",
+  "value": 5,
+  "blurb": "Around 1600 BCE, Lapita seafarers began sailing out into the Pacific, ancestors of the Polynesians.",
+  "src": "Lapita culture",
+  "checks": [
+   "pacific"
+  ]
+ },
+ {
+  "id": "E1004",
+  "deck": "E",
+  "year": -814,
+  "region": "Africa",
+  "name": "The Phoenicians found Carthage",
+  "tags": "trade",
+  "value": 5,
+  "blurb": "By tradition in 814 BCE, Phoenician settlers from Tyre, led by Queen Dido, founded Carthage in what is now Tunisia.",
+  "src": "Dido",
+  "checks": [
+   "814"
+  ]
+ },
+ {
+  "id": "E1005",
+  "deck": "E",
+  "year": -1300,
+  "region": "Middle East",
+  "name": "The Uluburun shipwreck",
+  "tags": "trade record",
+  "value": 5,
+  "blurb": "Around 1300 BCE, a ship carrying copper, tin, glass and ebony sank off the coast of what is now Turkey.",
+  "src": "Uluburun shipwreck",
+  "checks": [
+   "copper"
+  ]
+ },
+ {
+  "id": "E1006",
+  "deck": "E",
+  "year": -600,
+  "region": "Middle East",
+  "name": "The Babylonian Map of the World",
+  "tags": "record",
+  "value": 3,
+  "blurb": "Around 600 BCE, a clay tablet showed Babylon near the middle of a round world surrounded by ocean.",
+  "src": "Babylonian Map of the World",
+  "checks": [
+   "babylon"
+  ]
+ },
+ {
+  "id": "E1007",
+  "deck": "E",
+  "year": -1360,
+  "region": "Africa",
+  "name": "The Amarna letters",
+  "tags": "peace",
+  "value": 3,
+  "blurb": "Around 1360 BCE, rulers across the Near East exchanged clay-tablet letters with Egypt's pharaohs.",
+  "src": "Amarna letters",
+  "checks": [
+   "diplomatic"
+  ]
+ },
+ {
+  "id": "E1008",
+  "deck": "E",
+  "year": -560,
+  "region": "Middle East",
+  "name": "As rich as Croesus",
+  "tags": "trade first",
+  "value": 5,
+  "blurb": "Around 560 BCE, King Croesus of Lydia became famed for his wealth and his coins of pure gold.",
+  "src": "Croesus",
+  "checks": [
+   "gold"
+  ]
+ },
+ {
+  "id": "E1009",
+  "deck": "E",
+  "year": -500,
+  "region": "Africa",
+  "name": "Hanno the Navigator",
+  "tags": "voyage",
+  "value": 3,
+  "blurb": "Around 500 BCE, the Carthaginian Hanno sailed down the west coast of Africa and wrote of his voyage.",
+  "src": "Hanno the Navigator",
+  "checks": [
+   "carthag"
+  ]
+ },
+ {
+  "id": "I1001",
+  "deck": "I",
+  "year": -1250,
+  "region": "Asia",
+  "name": "Oracle bones, China's earliest writing",
+  "tags": "record",
+  "value": 5,
+  "blurb": "Around 1250 BCE, Shang diviners carved questions onto bones and shells, the earliest known Chinese writing.",
+  "src": "Oracle bone script",
+  "checks": [
+   "shang"
+  ]
+ },
+ {
+  "id": "I1002",
+  "deck": "I",
+  "year": -1050,
+  "region": "Middle East",
+  "name": "The Phoenician alphabet",
+  "tags": "first",
+  "value": 8,
+  "blurb": "Around 1050 BCE, the Phoenicians' short alphabet of letters became the ancestor of many alphabets today.",
+  "src": "Phoenician alphabet",
+  "checks": [
+   "1050"
+  ]
+ },
+ {
+  "id": "I1003",
+  "deck": "I",
+  "year": -668,
+  "region": "Middle East",
+  "name": "The Library of Ashurbanipal",
+  "tags": "book record",
+  "value": 5,
+  "blurb": "King Ashurbanipal gathered tens of thousands of clay tablets into a great library at Nineveh.",
+  "src": "Library of Ashurbanipal",
+  "checks": [
+   "nineveh"
+  ]
+ },
+ {
+  "id": "I1004",
+  "deck": "I",
+  "year": -1500,
+  "region": "Asia",
+  "name": "The Rigveda",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Around 1500 BCE, the hymns of the Rigveda, the oldest of the Vedas, began to be composed.",
+  "src": "Rigveda",
+  "checks": [
+   "1500"
+  ]
+ },
+ {
+  "id": "I1005",
+  "deck": "I",
+  "year": -585,
+  "region": "Europe",
+  "name": "Thales of Miletus",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Thales looked for natural explanations of the world and is said to have predicted the eclipse of 585 BCE.",
+  "src": "Thales of Miletus",
+  "checks": [
+   "585"
+  ]
+ },
+ {
+  "id": "I1006",
+  "deck": "I",
+  "year": -563,
+  "region": "Asia",
+  "name": "The birth of the Buddha",
+  "tags": "",
+  "value": 8,
+  "blurb": "By one traditional dating, Siddhartha Gautama, the Buddha, was born around 563 BCE in what is now Nepal.",
+  "src": "Gautama Buddha",
+  "checks": [
+   "563"
+  ]
+ },
+ {
+  "id": "I1007",
+  "deck": "I",
+  "year": -551,
+  "region": "Asia",
+  "name": "Confucius is born",
+  "tags": "",
+  "value": 5,
+  "blurb": "Confucius was born in the state of Lu; his teachings on kindness and learning shaped East Asia.",
+  "src": "Confucius",
+  "checks": [
+   "551"
+  ]
+ },
+ {
+  "id": "I1008",
+  "deck": "I",
+  "year": -599,
+  "region": "Asia",
+  "name": "Mahavira",
+  "tags": "",
+  "value": 3,
+  "blurb": "By tradition born in 599 BCE, Mahavira taught non-violence and is revered as the 24th tirthankara of Jainism.",
+  "src": "Mahavira",
+  "checks": [
+   "599"
+  ]
+ },
+ {
+  "id": "I1009",
+  "deck": "I",
+  "year": -600,
+  "region": "Middle East",
+  "name": "The Ketef Hinnom scrolls",
+  "tags": "record",
+  "value": 3,
+  "blurb": "Around 600 BCE, two tiny silver scrolls were inscribed with a blessing also found in the Hebrew Bible.",
+  "src": "Ketef Hinnom scrolls",
+  "checks": [
+   "silver"
+  ]
+ },
+ {
+  "id": "I1010",
+  "deck": "I",
+  "year": -800,
+  "region": "Asia",
+  "name": "The Upanishads",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Around 800 BCE, the earliest Upanishads explored questions about the self and the universe.",
+  "src": "Upanishads",
+  "checks": [
+   "800"
+  ]
+ },
+ {
+  "id": "I1011",
+  "deck": "I",
+  "year": -2300,
+  "region": "Middle East",
+  "name": "Enheduanna, priestess and poet",
+  "tags": "women first book",
+  "value": 8,
+  "blurb": "Around 2300 BCE, the high priestess Enheduanna was credited with hymns that may be the earliest works by a named author.",
+  "src": "Enheduanna",
+  "checks": [
+   "author"
+  ]
+ },
+ {
+  "id": "I1012",
+  "deck": "I",
+  "year": -530,
+  "region": "Europe",
+  "name": "Pythagoras' school",
+  "tags": "discovery",
+  "value": 5,
+  "blurb": "Around 530 BCE, Pythagoras settled in Croton in southern Italy and founded a community devoted to religious and philosophical study.",
+  "src": "Pythagoras",
+  "checks": [
+   "croton"
+  ]
+ }
+]

@@ -1,0 +1,1225 @@
+[
+ {
+  "id": "L901",
+  "deck": "L",
+  "year": -221,
+  "region": "Asia",
+  "name": "Qin Shi Huang unites China",
+  "tags": "first",
+  "value": 8,
+  "blurb": "The king of Qin brought the warring states together and became the first emperor of a unified China.",
+  "src": "Qin Shi Huang",
+  "checks": [
+   "first emperor"
+  ]
+ },
+ {
+  "id": "L902",
+  "deck": "L",
+  "year": -336,
+  "region": "Europe",
+  "name": "Alexander becomes king of Macedon",
+  "tags": "",
+  "value": 8,
+  "blurb": "At about twenty, Alexander inherited the throne of Macedon and went on to build one of history's largest empires.",
+  "src": "Alexander the Great",
+  "checks": [
+   "macedon"
+  ]
+ },
+ {
+  "id": "L903",
+  "deck": "L",
+  "year": -27,
+  "region": "Europe",
+  "name": "Augustus, the first Roman emperor",
+  "tags": "first",
+  "value": 8,
+  "blurb": "Octavian took the name Augustus and became the first emperor of Rome.",
+  "src": "Augustus",
+  "checks": [
+   "first roman emperor"
+  ]
+ },
+ {
+  "id": "L904",
+  "deck": "L",
+  "year": -44,
+  "region": "Europe",
+  "name": "Caesar, dictator for life",
+  "tags": "",
+  "value": 5,
+  "blurb": "Julius Caesar was named dictator for life, only weeks before the famous Ides of March.",
+  "src": "Julius Caesar",
+  "checks": [
+   "dictator"
+  ]
+ },
+ {
+  "id": "L905",
+  "deck": "L",
+  "year": -202,
+  "region": "Asia",
+  "name": "The Han dynasty begins",
+  "tags": "",
+  "value": 8,
+  "blurb": "The Han dynasty began four centuries of rule so central to China that its people still call themselves Han.",
+  "src": "Han dynasty",
+  "checks": [
+   "han chinese"
+  ]
+ },
+ {
+  "id": "L906",
+  "deck": "L",
+  "year": -268,
+  "region": "Asia",
+  "name": "Ashoka the Great",
+  "tags": "",
+  "value": 8,
+  "blurb": "The Mauryan emperor Ashoka turned to Buddhism and carved messages of kindness and fair rule on stone pillars.",
+  "src": "Ashoka",
+  "checks": [
+   "edicts"
+  ]
+ },
+ {
+  "id": "L907",
+  "deck": "L",
+  "year": -51,
+  "region": "Africa",
+  "name": "Cleopatra becomes queen of Egypt",
+  "tags": "women",
+  "value": 8,
+  "blurb": "Cleopatra VII, who spoke many languages, became the last active ruler of Ptolemaic Egypt.",
+  "src": "Cleopatra",
+  "checks": [
+   "ptolemaic"
+  ]
+ },
+ {
+  "id": "L908",
+  "deck": "L",
+  "year": -449,
+  "region": "Europe",
+  "name": "The Twelve Tables",
+  "tags": "law first",
+  "value": 5,
+  "blurb": "Rome wrote its laws on twelve tablets and set them up in public, so every citizen could know them.",
+  "src": "Twelve Tables",
+  "checks": [
+   "forum"
+  ]
+ },
+ {
+  "id": "L909",
+  "deck": "L",
+  "year": -322,
+  "region": "Asia",
+  "name": "The Maurya Empire is founded",
+  "tags": "",
+  "value": 5,
+  "blurb": "Chandragupta Maurya founded an empire that grew to cover most of the Indian subcontinent.",
+  "src": "Maurya Empire",
+  "checks": [
+   "chandragupta"
+  ]
+ },
+ {
+  "id": "L910",
+  "deck": "L",
+  "year": -247,
+  "region": "Middle East",
+  "name": "The Parthian Empire rises",
+  "tags": "",
+  "value": 3,
+  "blurb": "The Parthians built an empire in Iran that rivaled Rome for nearly five centuries.",
+  "src": "Parthian Empire",
+  "checks": [
+   "iran"
+  ]
+ },
+ {
+  "id": "L911",
+  "deck": "L",
+  "year": 238,
+  "region": "Asia",
+  "name": "Queen Himiko's envoys",
+  "tags": "women",
+  "value": 3,
+  "blurb": "Himiko, queen of the land of Wa in Japan, sent envoys to China and received a golden seal.",
+  "src": "Himiko",
+  "checks": [
+   "239"
+  ]
+ },
+ {
+  "id": "L912",
+  "deck": "L",
+  "year": 270,
+  "region": "Middle East",
+  "name": "Queen Zenobia of Palmyra",
+  "tags": "women",
+  "value": 5,
+  "blurb": "Zenobia ruled Palmyra and, for a few years, much of Rome's eastern lands, including Egypt.",
+  "src": "Zenobia",
+  "checks": [
+   "270",
+   "palmyra"
+  ]
+ },
+ {
+  "id": "L913",
+  "deck": "L",
+  "year": 330,
+  "region": "Europe",
+  "name": "Constantinople becomes the capital",
+  "tags": "",
+  "value": 5,
+  "blurb": "Emperor Constantine made the old city of Byzantium into his new capital, Constantinople.",
+  "src": "Constantinople",
+  "checks": [
+   "330"
+  ]
+ },
+ {
+  "id": "L914",
+  "deck": "L",
+  "year": 476,
+  "region": "Europe",
+  "name": "The western Roman Empire's last emperor",
+  "tags": "",
+  "value": 5,
+  "blurb": "The young emperor Romulus Augustulus was deposed, a date often used for the end of the Western Roman Empire.",
+  "src": "Romulus Augustulus",
+  "checks": [
+   "476"
+  ]
+ },
+ {
+  "id": "L915",
+  "deck": "L",
+  "year": 270,
+  "region": "Africa",
+  "name": "Aksum mints its own coins",
+  "tags": "first",
+  "value": 3,
+  "blurb": "King Endubis of Aksum, in what is now Ethiopia and Eritrea, was the first Aksumite king to issue coins.",
+  "src": "Endubis",
+  "checks": [
+   "coins"
+  ]
+ },
+ {
+  "id": "L916",
+  "deck": "L",
+  "year": 320,
+  "region": "Asia",
+  "name": "The Gupta Empire rises",
+  "tags": "",
+  "value": 5,
+  "blurb": "Chandragupta I was crowned and built the Gupta kingdom into an empire, the start of what is often called India's golden age.",
+  "src": "Gupta Empire",
+  "checks": [
+   "320"
+  ]
+ },
+ {
+  "id": "W901",
+  "deck": "W",
+  "year": -490,
+  "region": "Europe",
+  "name": "The Battle of Marathon",
+  "tags": "",
+  "value": 8,
+  "blurb": "Athenians defeated a Persian landing at Marathon; a later legend of a runner inspired the modern marathon.",
+  "src": "Battle of Marathon",
+  "checks": [
+   "marathon"
+  ]
+ },
+ {
+  "id": "W902",
+  "deck": "W",
+  "year": -480,
+  "region": "Europe",
+  "name": "The Battle of Thermopylae",
+  "tags": "",
+  "value": 5,
+  "blurb": "A small Greek force led by Sparta's King Leonidas held a narrow pass against the Persian army.",
+  "src": "Battle of Thermopylae",
+  "checks": [
+   "leonidas"
+  ]
+ },
+ {
+  "id": "W903",
+  "deck": "W",
+  "year": -431,
+  "region": "Europe",
+  "name": "The Peloponnesian War begins",
+  "tags": "",
+  "value": 3,
+  "blurb": "Athens and Sparta began a long war that reshaped the Greek world.",
+  "src": "Peloponnesian War",
+  "checks": [
+   "sparta"
+  ]
+ },
+ {
+  "id": "W904",
+  "deck": "W",
+  "year": -421,
+  "region": "Europe",
+  "name": "The Peace of Nicias",
+  "tags": "treaty peace",
+  "value": 3,
+  "blurb": "Athens and Sparta agreed a fifty-year peace, which lasted only a few uneasy years.",
+  "src": "Peace of Nicias",
+  "checks": [
+   "fifty"
+  ]
+ },
+ {
+  "id": "W905",
+  "deck": "W",
+  "year": -218,
+  "region": "Europe",
+  "name": "Hannibal crosses the Alps",
+  "tags": "",
+  "value": 8,
+  "blurb": "Hannibal of Carthage led his army, elephants and all, over the Alps into Italy.",
+  "src": "Hannibal's crossing of the Alps",
+  "checks": [
+   "elephants"
+  ]
+ },
+ {
+  "id": "W906",
+  "deck": "W",
+  "year": -331,
+  "region": "Middle East",
+  "name": "The Battle of Gaugamela",
+  "tags": "",
+  "value": 3,
+  "blurb": "Alexander defeated the Persian king Darius III, ending the Achaemenid Empire's power.",
+  "src": "Battle of Gaugamela",
+  "checks": [
+   "darius iii"
+  ]
+ },
+ {
+  "id": "W907",
+  "deck": "W",
+  "year": -188,
+  "region": "Middle East",
+  "name": "The Treaty of Apamea",
+  "tags": "treaty",
+  "value": 3,
+  "blurb": "After defeat by Rome, the Seleucid king Antiochus III gave up lands in Asia Minor.",
+  "src": "Treaty of Apamea",
+  "checks": [
+   "antiochus"
+  ]
+ },
+ {
+  "id": "W908",
+  "deck": "W",
+  "year": -27,
+  "region": "Europe",
+  "name": "The Pax Romana begins",
+  "tags": "peace",
+  "value": 5,
+  "blurb": "About two centuries of relative peace across the Roman world began under Augustus.",
+  "src": "Pax Romana",
+  "checks": [
+   "augustus"
+  ]
+ },
+ {
+  "id": "W909",
+  "deck": "W",
+  "year": 9,
+  "region": "Europe",
+  "name": "The Battle of the Teutoburg Forest",
+  "tags": "",
+  "value": 5,
+  "blurb": "Germanic tribes led by Arminius defeated three Roman legions, halting Rome's push across the Rhine.",
+  "src": "Battle of the Teutoburg Forest",
+  "checks": [
+   "arminius"
+  ]
+ },
+ {
+  "id": "W910",
+  "deck": "W",
+  "year": 60,
+  "region": "Europe",
+  "name": "Boudica's uprising",
+  "tags": "women",
+  "value": 5,
+  "blurb": "Queen Boudica of the Iceni led a great revolt against Roman rule in Britain.",
+  "src": "Boudica",
+  "checks": [
+   "iceni"
+  ]
+ },
+ {
+  "id": "W911",
+  "deck": "W",
+  "year": 208,
+  "region": "Asia",
+  "name": "The Battle of Red Cliffs",
+  "tags": "",
+  "value": 5,
+  "blurb": "Allied southern warlords defeated Cao Cao on the Yangtze, setting up China's Three Kingdoms.",
+  "src": "Battle of Red Cliffs",
+  "checks": [
+   "cao cao"
+  ]
+ },
+ {
+  "id": "W912",
+  "deck": "W",
+  "year": 378,
+  "region": "Europe",
+  "name": "The Battle of Adrianople",
+  "tags": "",
+  "value": 3,
+  "blurb": "Gothic forces defeated the eastern Roman army of Emperor Valens, a turning point for the empire.",
+  "src": "Battle of Adrianople",
+  "checks": [
+   "valens"
+  ]
+ },
+ {
+  "id": "W913",
+  "deck": "W",
+  "year": 451,
+  "region": "Europe",
+  "name": "The Battle of the Catalaunian Plains",
+  "tags": "",
+  "value": 3,
+  "blurb": "Roman and Visigothic forces fought Attila the Hun's army to a standstill in Gaul, and he soon withdrew.",
+  "src": "Battle of the Catalaunian Plains",
+  "checks": [
+   "attila"
+  ]
+ },
+ {
+  "id": "S901",
+  "deck": "S",
+  "year": -230,
+  "region": "Africa",
+  "name": "Eratosthenes measures the Earth",
+  "tags": "discovery",
+  "value": 8,
+  "blurb": "Using shadows in two Egyptian cities, Eratosthenes worked out the size of the Earth remarkably well.",
+  "src": "Eratosthenes",
+  "checks": [
+   "circumference"
+  ]
+ },
+ {
+  "id": "S902",
+  "deck": "S",
+  "year": -250,
+  "region": "Europe",
+  "name": "Archimedes and his eureka",
+  "tags": "discovery",
+  "value": 8,
+  "blurb": "Archimedes worked out how floating objects push water aside; legend says he shouted 'Eureka!' in his bath.",
+  "src": "Archimedes",
+  "checks": [
+   "eureka"
+  ]
+ },
+ {
+  "id": "S903",
+  "deck": "S",
+  "year": -100,
+  "region": "Europe",
+  "name": "The Antikythera mechanism",
+  "tags": "invention record",
+  "value": 8,
+  "blurb": "A bronze box of gears that tracked the sun, moon and planets, often called the first known analog computer.",
+  "src": "Antikythera mechanism",
+  "checks": [
+   "computer"
+  ]
+ },
+ {
+  "id": "S904",
+  "deck": "S",
+  "year": 105,
+  "region": "Asia",
+  "name": "Cai Lun improves paper",
+  "tags": "invention",
+  "value": 8,
+  "blurb": "The court official Cai Lun is credited with a better way to make paper from bark, rags and old fishing nets.",
+  "src": "Cai Lun",
+  "checks": [
+   "105"
+  ]
+ },
+ {
+  "id": "S905",
+  "deck": "S",
+  "year": 132,
+  "region": "Asia",
+  "name": "Zhang Heng's earthquake detector",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "Zhang Heng built a bronze vessel that dropped a ball from a dragon's mouth to signal a distant earthquake.",
+  "src": "Zhang Heng",
+  "checks": [
+   "132",
+   "seismoscope"
+  ]
+ },
+ {
+  "id": "S906",
+  "deck": "S",
+  "year": 150,
+  "region": "Africa",
+  "name": "Ptolemy's Almagest",
+  "tags": "space book",
+  "value": 5,
+  "blurb": "Ptolemy's guide to the stars and planets was accepted by astronomers for more than 1,200 years.",
+  "src": "Almagest",
+  "checks": [
+   "150"
+  ]
+ },
+ {
+  "id": "S907",
+  "deck": "S",
+  "year": -400,
+  "region": "Europe",
+  "name": "Hippocrates and the art of medicine",
+  "tags": "medicine",
+  "value": 5,
+  "blurb": "The Greek physician Hippocrates taught that illness has natural causes, and his name lives on in the Hippocratic Oath.",
+  "src": "Hippocrates",
+  "checks": [
+   "hippocratic oath"
+  ]
+ },
+ {
+  "id": "S908",
+  "deck": "S",
+  "year": -300,
+  "region": "Africa",
+  "name": "Euclid's Elements",
+  "tags": "book discovery",
+  "value": 8,
+  "blurb": "Euclid's geometry textbook from Alexandria was used in schools for more than two thousand years.",
+  "src": "Euclid's Elements",
+  "checks": [
+   "geometry"
+  ]
+ },
+ {
+  "id": "S909",
+  "deck": "S",
+  "year": -270,
+  "region": "Space",
+  "name": "A sun-centered sky",
+  "tags": "space discovery",
+  "value": 5,
+  "blurb": "Aristarchus of Samos suggested the Earth travels around the Sun, centuries before Copernicus.",
+  "src": "Aristarchus of Samos",
+  "checks": [
+   "heliocentric"
+  ]
+ },
+ {
+  "id": "S910",
+  "deck": "S",
+  "year": -135,
+  "region": "Space",
+  "name": "Hipparchus' star catalog",
+  "tags": "space discovery",
+  "value": 5,
+  "blurb": "Hipparchus mapped hundreds of stars and noticed the slow wobble of the sky called precession.",
+  "src": "Hipparchus",
+  "checks": [
+   "precession"
+  ]
+ },
+ {
+  "id": "S911",
+  "deck": "S",
+  "year": 499,
+  "region": "Asia",
+  "name": "Aryabhata's Aryabhatiya",
+  "tags": "space book",
+  "value": 5,
+  "blurb": "The astronomer Aryabhata wrote in verse about the Earth turning on its axis.",
+  "src": "Aryabhatiya",
+  "checks": [
+   "499"
+  ]
+ },
+ {
+  "id": "S912",
+  "deck": "S",
+  "year": 162,
+  "region": "Europe",
+  "name": "Galen comes to Rome",
+  "tags": "medicine",
+  "value": 3,
+  "blurb": "The physician Galen arrived in Rome, where his medical writings shaped medicine for centuries.",
+  "src": "Galen",
+  "checks": [
+   "162"
+  ]
+ },
+ {
+  "id": "S913",
+  "deck": "S",
+  "year": 50,
+  "region": "Africa",
+  "name": "Hero's steam engine",
+  "tags": "invention first",
+  "value": 5,
+  "blurb": "Hero of Alexandria described the aeolipile, a spinning ball pushed around by jets of steam.",
+  "src": "Aeolipile",
+  "checks": [
+   "hero of alexandria"
+  ]
+ },
+ {
+  "id": "S914",
+  "deck": "S",
+  "year": 400,
+  "region": "Africa",
+  "name": "Hypatia of Alexandria",
+  "tags": "women",
+  "value": 5,
+  "blurb": "Hypatia taught mathematics, astronomy and philosophy in Alexandria and became famous across the Roman world.",
+  "src": "Hypatia",
+  "checks": [
+   "astronomy"
+  ]
+ },
+ {
+  "id": "S915",
+  "deck": "S",
+  "year": 263,
+  "region": "Asia",
+  "name": "Liu Hui calculates pi",
+  "tags": "discovery",
+  "value": 3,
+  "blurb": "The mathematician Liu Hui used polygons with many sides to calculate pi with great accuracy.",
+  "src": "Liu Hui",
+  "checks": [
+   "263"
+  ]
+ },
+ {
+  "id": "P901",
+  "deck": "P",
+  "year": 80,
+  "region": "Europe",
+  "name": "The Colosseum opens",
+  "tags": "record",
+  "value": 8,
+  "blurb": "Rome's great amphitheater opened with grand inaugural games.",
+  "src": "Colosseum",
+  "checks": [
+   "80",
+   "100 days"
+  ]
+ },
+ {
+  "id": "P902",
+  "deck": "P",
+  "year": -206,
+  "region": "Asia",
+  "name": "Cuju, Chinese football",
+  "tags": "soccer",
+  "value": 5,
+  "blurb": "Players in Han China kicked a feather-stuffed ball in cuju, an early form of football.",
+  "src": "Cuju",
+  "checks": [
+   "han dynasty"
+  ]
+ },
+ {
+  "id": "P903",
+  "deck": "P",
+  "year": 79,
+  "region": "Europe",
+  "name": "Daily life frozen at Pompeii",
+  "tags": "",
+  "value": 8,
+  "blurb": "When Vesuvius erupted, the town of Pompeii was buried, preserving shops, bakeries and wall paintings.",
+  "src": "Pompeii",
+  "checks": [
+   "79",
+   "vesuvius"
+  ]
+ },
+ {
+  "id": "P904",
+  "deck": "P",
+  "year": -217,
+  "region": "Europe",
+  "name": "Saturnalia, the winter festival",
+  "tags": "",
+  "value": 3,
+  "blurb": "Romans celebrated Saturnalia in December with feasts, games and small gifts.",
+  "src": "Saturnalia",
+  "checks": [
+   "december"
+  ]
+ },
+ {
+  "id": "P905",
+  "deck": "P",
+  "year": 393,
+  "region": "Europe",
+  "name": "The last recorded ancient Olympics",
+  "tags": "record",
+  "value": 3,
+  "blurb": "The last recorded ancient Olympic Games were held after more than a thousand years of contests.",
+  "src": "Ancient Olympic Games",
+  "checks": [
+   "393"
+  ]
+ },
+ {
+  "id": "P906",
+  "deck": "P",
+  "year": 400,
+  "region": "Europe",
+  "name": "Apicius, a Roman cookbook",
+  "tags": "book",
+  "value": 3,
+  "blurb": "A Roman collection of cooking recipes survives under the name Apicius.",
+  "src": "Apicius",
+  "checks": [
+   "cookbook"
+  ]
+ },
+ {
+  "id": "A901",
+  "deck": "A",
+  "year": -447,
+  "region": "Europe",
+  "name": "The Parthenon",
+  "tags": "building",
+  "value": 8,
+  "blurb": "Athenians began a marble temple to Athena on the Acropolis, a model for buildings ever since.",
+  "src": "Parthenon",
+  "checks": [
+   "athena"
+  ]
+ },
+ {
+  "id": "A902",
+  "deck": "A",
+  "year": -209,
+  "region": "Asia",
+  "name": "The Terracotta Army",
+  "tags": "record",
+  "value": 8,
+  "blurb": "Thousands of life-size clay soldiers were buried to guard the tomb of China's first emperor.",
+  "src": "Terracotta Army",
+  "checks": [
+   "qin shi huang"
+  ]
+ },
+ {
+  "id": "A903",
+  "deck": "A",
+  "year": -221,
+  "region": "Asia",
+  "name": "The Great Wall takes shape",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "China's first emperor linked older walls into a long northern barrier, the start of the Great Wall.",
+  "src": "Great Wall of China",
+  "checks": [
+   "qin"
+  ]
+ },
+ {
+  "id": "A904",
+  "deck": "A",
+  "year": -247,
+  "region": "Africa",
+  "name": "The Lighthouse of Alexandria",
+  "tags": "building record",
+  "value": 5,
+  "blurb": "One of the Seven Wonders of the Ancient World, it guided ships into Alexandria for centuries.",
+  "src": "Lighthouse of Alexandria",
+  "checks": [
+   "seven wonders"
+  ]
+ },
+ {
+  "id": "A905",
+  "deck": "A",
+  "year": -125,
+  "region": "Europe",
+  "name": "The Venus de Milo",
+  "tags": "",
+  "value": 5,
+  "blurb": "A marble statue of the goddess Aphrodite, found on the island of Milos in 1820.",
+  "src": "Venus de Milo",
+  "checks": [
+   "1820"
+  ]
+ },
+ {
+  "id": "A906",
+  "deck": "A",
+  "year": 126,
+  "region": "Europe",
+  "name": "The Pantheon in Rome",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "Its concrete dome is still the largest unreinforced concrete dome in the world.",
+  "src": "Pantheon, Rome",
+  "checks": [
+   "dome"
+  ]
+ },
+ {
+  "id": "A907",
+  "deck": "A",
+  "year": 122,
+  "region": "Europe",
+  "name": "Hadrian's Wall",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Emperor Hadrian had a stone wall built across northern Britain, marking the edge of his empire.",
+  "src": "Hadrian's Wall",
+  "checks": [
+   "122"
+  ]
+ },
+ {
+  "id": "A908",
+  "deck": "A",
+  "year": -312,
+  "region": "Middle East",
+  "name": "Petra, the rose-red city",
+  "tags": "building",
+  "value": 5,
+  "blurb": "Petra first appears in written history; the Nabataeans later carved tombs and temples into its red sandstone cliffs.",
+  "src": "Petra",
+  "checks": [
+   "nabataean"
+  ]
+ },
+ {
+  "id": "A909",
+  "deck": "A",
+  "year": -19,
+  "region": "Europe",
+  "name": "Virgil's Aeneid",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Virgil's epic poem tells of Aeneas, a Trojan hero whose journey leads to the founding of Rome.",
+  "src": "Aeneid",
+  "checks": [
+   "virgil"
+  ]
+ },
+ {
+  "id": "A910",
+  "deck": "A",
+  "year": 8,
+  "region": "Europe",
+  "name": "Ovid's Metamorphoses",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Ovid wove hundreds of Greek and Roman myths of transformation into one long poem.",
+  "src": "Metamorphoses",
+  "checks": [
+   "ovid"
+  ]
+ },
+ {
+  "id": "A911",
+  "deck": "A",
+  "year": 200,
+  "region": "Latin America",
+  "name": "The Pyramid of the Sun",
+  "tags": "building record",
+  "value": 8,
+  "blurb": "The great pyramid of Teotihuacan is one of the largest structures of its kind in Mesoamerica.",
+  "src": "Pyramid of the Sun",
+  "checks": [
+   "teotihuacan"
+  ]
+ },
+ {
+  "id": "A912",
+  "deck": "A",
+  "year": 480,
+  "region": "Asia",
+  "name": "The Ajanta cave paintings",
+  "tags": "",
+  "value": 5,
+  "blurb": "Buddhist monks and artists filled caves in western India with glowing murals.",
+  "src": "Ajanta Caves",
+  "checks": [
+   "480"
+  ]
+ },
+ {
+  "id": "A913",
+  "deck": "A",
+  "year": 477,
+  "region": "Asia",
+  "name": "Sigiriya, the Lion Rock",
+  "tags": "building",
+  "value": 5,
+  "blurb": "King Kashyapa built a palace on top of a towering rock in Sri Lanka, entered through giant lion's paws.",
+  "src": "Sigiriya",
+  "checks": [
+   "477"
+  ]
+ },
+ {
+  "id": "A914",
+  "deck": "A",
+  "year": -350,
+  "region": "Middle East",
+  "name": "The Mausoleum at Halicarnassus",
+  "tags": "building record",
+  "value": 3,
+  "blurb": "The grand tomb of Mausolus was one of the Seven Wonders and gave us the word mausoleum.",
+  "src": "Mausoleum at Halicarnassus",
+  "checks": [
+   "mausolus"
+  ]
+ },
+ {
+  "id": "A915",
+  "deck": "A",
+  "year": -280,
+  "region": "Europe",
+  "name": "The Colossus of Rhodes",
+  "tags": "building record",
+  "value": 5,
+  "blurb": "A giant bronze statue of the sun god Helios stood near the harbor of Rhodes.",
+  "src": "Colossus of Rhodes",
+  "checks": [
+   "helios"
+  ]
+ },
+ {
+  "id": "A916",
+  "deck": "A",
+  "year": -429,
+  "region": "Europe",
+  "name": "Sophocles' Oedipus Rex",
+  "tags": "",
+  "value": 3,
+  "blurb": "Sophocles' tragedy of King Oedipus was first performed in Athens and has been adapted again and again.",
+  "src": "Oedipus Rex",
+  "checks": [
+   "sophocles"
+  ]
+ },
+ {
+  "id": "A917",
+  "deck": "A",
+  "year": 100,
+  "region": "Latin America",
+  "name": "Moche portrait pottery",
+  "tags": "",
+  "value": 3,
+  "blurb": "Moche potters in northern Peru made vessels shaped like lifelike human faces.",
+  "src": "Moche culture",
+  "checks": [
+   "ceramic"
+  ]
+ },
+ {
+  "id": "A918",
+  "deck": "A",
+  "year": 100,
+  "region": "North America",
+  "name": "The Hopewell earthworks",
+  "tags": "building",
+  "value": 3,
+  "blurb": "Hopewell communities across the Ohio valley built great geometric earthworks and traded far and wide.",
+  "src": "Hopewell tradition",
+  "checks": [
+   "ohio"
+  ]
+ },
+ {
+  "id": "E901",
+  "deck": "E",
+  "year": -138,
+  "region": "Asia",
+  "name": "Zhang Qian's journey west",
+  "tags": "voyage trade",
+  "value": 8,
+  "blurb": "Envoy Zhang Qian travelled to Central Asia for the Han court, opening routes later called the Silk Road.",
+  "src": "Zhang Qian",
+  "checks": [
+   "silk road"
+  ]
+ },
+ {
+  "id": "E902",
+  "deck": "E",
+  "year": -325,
+  "region": "Europe",
+  "name": "Pytheas sails to the far north",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "The Greek explorer Pytheas sailed around Britain and wrote of a far northern land called Thule.",
+  "src": "Pytheas",
+  "checks": [
+   "thule"
+  ]
+ },
+ {
+  "id": "E903",
+  "deck": "E",
+  "year": 166,
+  "region": "Asia",
+  "name": "Roman envoys reach Han China",
+  "tags": "voyage first",
+  "value": 3,
+  "blurb": "Chinese records describe envoys from the Roman emperor arriving at the Han court.",
+  "src": "Sino-Roman relations",
+  "checks": [
+   "166"
+  ]
+ },
+ {
+  "id": "E904",
+  "deck": "E",
+  "year": 50,
+  "region": "Africa",
+  "name": "The Periplus of the Erythraean Sea",
+  "tags": "trade book",
+  "value": 3,
+  "blurb": "A Greek-speaking merchant's guide described ports and goods from Egypt down to East Africa and India.",
+  "src": "Periplus of the Erythraean Sea",
+  "checks": [
+   "india"
+  ]
+ },
+ {
+  "id": "E905",
+  "deck": "E",
+  "year": 399,
+  "region": "Asia",
+  "name": "Faxian's pilgrimage to India",
+  "tags": "voyage",
+  "value": 5,
+  "blurb": "The monk Faxian walked from China to India and sailed home by sea, writing of all he saw.",
+  "src": "Faxian",
+  "checks": [
+   "399"
+  ]
+ },
+ {
+  "id": "E906",
+  "deck": "E",
+  "year": -312,
+  "region": "Europe",
+  "name": "The Appian Way",
+  "tags": "trade first",
+  "value": 5,
+  "blurb": "Rome's first great road ran south from the city, the model for roads across the empire.",
+  "src": "Appian Way",
+  "checks": [
+   "312"
+  ]
+ },
+ {
+  "id": "E907",
+  "deck": "E",
+  "year": -114,
+  "region": "Asia",
+  "name": "The Silk Road opens",
+  "tags": "trade",
+  "value": 8,
+  "blurb": "Caravans began carrying silk, spices and ideas between Han China and the Mediterranean.",
+  "src": "Silk Road",
+  "checks": [
+   "han"
+  ]
+ },
+ {
+  "id": "E908",
+  "deck": "E",
+  "year": 150,
+  "region": "Africa",
+  "name": "Ptolemy's Geography",
+  "tags": "book",
+  "value": 3,
+  "blurb": "Ptolemy listed thousands of places by latitude and longitude, a guide for mapmakers for centuries.",
+  "src": "Geography (Ptolemy)",
+  "checks": [
+   "latitude"
+  ]
+ },
+ {
+  "id": "I901",
+  "deck": "I",
+  "year": -399,
+  "region": "Europe",
+  "name": "The trial of Socrates",
+  "tags": "",
+  "value": 8,
+  "blurb": "Socrates, who taught by asking questions, was put on trial in Athens; his student Plato kept his ideas alive.",
+  "src": "Trial of Socrates",
+  "checks": [
+   "athens"
+  ]
+ },
+ {
+  "id": "I902",
+  "deck": "I",
+  "year": -387,
+  "region": "Europe",
+  "name": "Plato's Academy",
+  "tags": "first",
+  "value": 5,
+  "blurb": "Plato founded a school in a grove outside Athens, a name that lives on in the word academy.",
+  "src": "Platonic Academy",
+  "checks": [
+   "plato"
+  ]
+ },
+ {
+  "id": "I903",
+  "deck": "I",
+  "year": -335,
+  "region": "Europe",
+  "name": "Aristotle's Lyceum",
+  "tags": "",
+  "value": 5,
+  "blurb": "Aristotle opened his own school in Athens, studying everything from plants to politics.",
+  "src": "Aristotle",
+  "checks": [
+   "lyceum"
+  ]
+ },
+ {
+  "id": "I904",
+  "deck": "I",
+  "year": -479,
+  "region": "Asia",
+  "name": "The sayings of Confucius",
+  "tags": "book",
+  "value": 8,
+  "blurb": "After Confucius died, his students gathered his sayings into the Analects.",
+  "src": "Confucius",
+  "checks": [
+   "analects"
+  ]
+ },
+ {
+  "id": "I905",
+  "deck": "I",
+  "year": -285,
+  "region": "Africa",
+  "name": "The Library of Alexandria",
+  "tags": "book record",
+  "value": 8,
+  "blurb": "The Ptolemy kings gathered scrolls from across the known world into one of the great libraries of antiquity.",
+  "src": "Library of Alexandria",
+  "checks": [
+   "ptolemy"
+  ]
+ },
+ {
+  "id": "I906",
+  "deck": "I",
+  "year": -430,
+  "region": "Europe",
+  "name": "Herodotus' Histories",
+  "tags": "book first",
+  "value": 5,
+  "blurb": "Herodotus traveled and collected stories for his Histories, earning the title 'Father of History'.",
+  "src": "Histories (Herodotus)",
+  "checks": [
+   "herodotus"
+  ]
+ },
+ {
+  "id": "I907",
+  "deck": "I",
+  "year": 30,
+  "region": "Middle East",
+  "name": "Jesus teaches in Galilee",
+  "tags": "",
+  "value": 8,
+  "blurb": "Jesus of Nazareth taught in Galilee and Judea; his followers became the first Christians.",
+  "src": "Jesus",
+  "checks": [
+   "galilee"
+  ]
+ },
+ {
+  "id": "I908",
+  "deck": "I",
+  "year": 313,
+  "region": "Europe",
+  "name": "The Edict of Milan",
+  "tags": "rights",
+  "value": 5,
+  "blurb": "Constantine and Licinius agreed to allow Christians, and people of all faiths, to worship freely.",
+  "src": "Edict of Milan",
+  "checks": [
+   "313"
+  ]
+ },
+ {
+  "id": "I909",
+  "deck": "I",
+  "year": 325,
+  "region": "Middle East",
+  "name": "The Council of Nicaea",
+  "tags": "",
+  "value": 3,
+  "blurb": "Church leaders met at Nicaea and agreed on a shared statement of belief, the Nicene Creed.",
+  "src": "First Council of Nicaea",
+  "checks": [
+   "325",
+   "nicene creed"
+  ]
+ },
+ {
+  "id": "I910",
+  "deck": "I",
+  "year": 200,
+  "region": "Middle East",
+  "name": "The Mishnah is written down",
+  "tags": "book",
+  "value": 5,
+  "blurb": "Rabbis led by Judah ha-Nasi wrote down Jewish oral law in the Mishnah.",
+  "src": "Mishnah",
+  "checks": [
+   "judah"
+  ]
+ },
+ {
+  "id": "I911",
+  "deck": "I",
+  "year": 301,
+  "region": "Middle East",
+  "name": "Armenia adopts Christianity",
+  "tags": "first",
+  "value": 3,
+  "blurb": "Armenia is traditionally counted as the first kingdom to adopt Christianity as its state religion.",
+  "src": "Christianization of Armenia",
+  "checks": [
+   "301"
+  ]
+ }
+]

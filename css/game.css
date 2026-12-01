@@ -186,3 +186,6 @@ textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;wo
 /* test tools: only shown after five taps on the menu's title */
 .testtools{margin-top:14px;padding:4px 12px 10px;border:1.5px dashed var(--line);border-radius:14px}
 .testtools h4{margin-top:8px}
+.seg .btn.on{background:var(--brass);border-color:var(--brass);color:#3a2a14}
+.sampler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 10px}
+.sampler .btn{padding:8px 4px;font-size:13px}

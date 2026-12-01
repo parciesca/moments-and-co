@@ -234,10 +234,13 @@ function renderModal() {
     <textarea class="code" id="codein" rows="6" aria-label="Paste a save code" placeholder="MC1.…">${esc(codeDraft)}</textarea>${codeCheck && codeCheck.why ? `<p class="err">${esc(codeCheck.why)}</p>` : ''}
     ${codeCheck && codeCheck.ok ? `<p class="okline">Found <b>Chapter ${codeCheck.state.chapter}, Day ${codeCheck.state.day}</b>: ${codeCheck.state.hours} hours and ${Object.values(codeCheck.state.owned).reduce((a, b) => a + b.length, 0)} fragments. Load it in place of this shop?</p>` : ''}`,
     `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
+  const snd = MC.Sound, SL = {off:'Off', soft:'Soft', normal:'Normal'};
   if (S.modal === 'menu') h = letter('Moments & Co.', `<p>Welcome to your shop. Your progress is saved in this browser; keep a save code somewhere safe too.</p>
+    <h4>Sound</h4><div class="jump seg" role="group" aria-label="Sound">${snd.LEVELS.map(l => `<button type="button" class="btn sm${snd.level === l ? ' on' : ''}" data-a="sound" data-v="${l}" aria-pressed="${snd.level === l}">${SL[l]}</button>`).join('')}</div>
+    <p class="dc">On an iPhone, the ring/silent switch mutes the game too.</p>
     <h4>Save codes</h4><p class="dc">${R.canCode() ? 'Keep a copy of your shop as a block of text, and paste it back on any device.' : 'Save codes are ready each morning and at the evening market.'}</p>
     <div class="jump"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
-    ${testMode ? `<div class="testtools"><h4>Test tools</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div><div class="jump"><button type="button" class="btn sm" data-a="testoff">Hide test tools</button></div></div>` : ''}`,
+    ${testMode ? `<div class="testtools"><h4>Test tools</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div><h4>Sound sampler</h4><p class="dc">Tap to hear each sound. Era music comes in the next round.</p><div class="sampler">${Object.keys(snd.CUES).map(k => `<button type="button" class="btn sm" data-a="hear" data-v="${k}" title="${esc(snd.CUES[k])}">${esc(snd.LABELS[k] || k)}</button>`).join('')}</div><div class="jump"><button type="button" class="btn sm" data-a="testoff">Hide test tools</button></div></div>` : ''}`,
     `${S.finale === 'done' ? '<button type="button" class="btn" data-a="uruk">The first market</button><button type="button" class="btn" data-a="credits">Credits</button>' : ''}<button type="button" class="btn" data-a="reset">${confirmReset ? 'Yes, start over' : 'Start over'}</button><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="close">Back</button>`);
   $('modal').innerHTML = h;
   document.body.classList.toggle('locked', !!h);
@@ -289,6 +292,8 @@ function onClick(e) {
     case 'morning': S.day++; R.startPrep(); window.scrollTo({top:0}); break;
     case 'onward': MC.Sound.cue('window'); R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
     case 'testoff': setTestMode(false); break;
+    case 'sound': MC.Sound.setLevel(v); MC.Sound.hear('equip'); break;
+    case 'hear': MC.Sound.hear(v); break;
     case 'jump': if (!testMode) break; if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
     case 'quillpick': S.modal = 'quill'; break;
     case 'astro': if (R.turnAstrolabe()) MC.Sound.cue('astrolabe'); break;

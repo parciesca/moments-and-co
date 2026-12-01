@@ -2,7 +2,9 @@
 
 A cozy, phone-first shop game. The player keeps a shop outside time and sells "echoes" of history fragments (cards) to travelers. Ten chapters go back in time (Chapter 1 = 1945 to today ... Chapter 10 = 3000 to 500 BCE). Each chapter: a new street through the window, new regulars (family lines met backward through time), an Archivist owl who wants 3 echoes from one decade, and a memory that unlocks a power.
 
-The full design lives in a Claude Doc: https://claude.ai/artifact/KKm5qPovxHS3oMr47ri55e (read it with the Docs tools if you have them). `notes/` has the working log and briefs. If a brief in `notes/` covers your task, follow it.
+The full design lives in a Claude Doc: https://claude.ai/artifact/KKm5qPovxHS3oMr47ri55e (read it with the Docs tools if you have them). `notes/` has the working log (`progress-log.md`), briefs, the build history (`HISTORY.md`) and the decision log (`DECISIONS.md`). If a brief in `notes/` covers your task, follow it. Open and future work is in GitHub Issues.
+
+**Keep the paper trail:** add a line to `notes/progress-log.md` for each piece of work; add any decision that later work depends on to `notes/DECISIONS.md` (next D-number; mark replaced decisions instead of deleting them); add notable milestones to `notes/HISTORY.md`; and close or update the matching GitHub issue when work it tracks is done.
 
 ## Layout
 - `index.html`, `css/game.css`, `js/*.js`: the game. Classic scripts on a global `window.MC`, loaded in this order: `cards.js`, `chapter1.js`, `chapters23.js`, `chapter4.js` (later chapters: one file each, added before `rules.js`), `rules.js` (state and rules), `sound.js` (named sound cues, silent until the sound pass), `scene.js` (SVG stage, puppets, tweens), `ui.js` (screens, scrolling, input).

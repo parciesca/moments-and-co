@@ -1,0 +1,77 @@
+# Decision log
+
+Every design decision so far: what was chosen, what else was on the table, why, and whether it still stands. Decisions were made by Gary unless marked otherwise; "proposed" means Claude suggested it and Gary accepted it. The story of how they came about is in [HISTORY.md](HISTORY.md). Add new decisions at the bottom with the next number, and mark old ones **Replaced by D-xx** instead of deleting them.
+
+## The decision tree
+
+```mermaid
+flowchart TD
+  A["Premise: a trader of time sells fragments of history<br/>to recover their own past (D-01)"] --> B["Short deck-building day loop (D-02)"]
+  A --> C["Chapters go backward in time (D-05)"]
+  C --> C1["10 chapters, not 4 (D-06)"]
+  C1 --> C2["Customers are time travelers (D-08)"]
+  B --> E["Echo rule: a sale sells an echo (D-03)"]
+  B --> F["Decks by theme, requests on any property (D-04)"]
+  F --> F1["Street events + window display (D-14)"]
+  B --> K["Perks from memories (D-10)"]
+  K --> K2["Keepsake counter: 2 a day, then 3 (D-37)"]
+  B --> S["Stall slots: +1 in some chapters (D-11)"]
+  S --> S2["Cap at 8, market only (D-36)"]
+  A --> R["Regulars = same archetypes in every era (D-07)"]
+  R --> R1["Family lines with heirlooms (D-09)"]
+  R1 --> R2["Merchant as an 8th regular (D-13)"]
+  A --> T["Cozy and warm (D-12)"]
+  T --> P["Platform: one web page (D-15)"]
+  P --> P2["Web, split into files, animated puppets (D-29)"]
+  P2 --> P3["Phone first (D-30)"]
+  P3 --> SV["Save codes; home screen later (D-34)"]
+  A --> N["Ending: the shop was the price + the friends were the history (D-23)"]
+  N --> N1["Marlowe made the same bargain (D-24)"]
+  N --> N2["Finale at Uruk, the first ledger (D-40)"]
+```
+
+## Log
+
+| ID | Date | Decision | Alternatives considered | Why | Status |
+|---|---|---|---|---|---|
+| D-01 | Nov 29 | Premise: a trader of time sells fragments of history while trying to recover their own history. | | Gary's starting idea. | Active |
+| D-02 | Nov 29 | A short, repeatable day loop in the style of a deck-builder: prepare wares (choose how many from each deck, draws hidden), open shop, close up, market. | | Gary's brief, given shape by Claude's first design pass. | Active |
+| D-03 | Nov 29 | **The echo rule:** a sale sells an echo; the fragment returns to its deck. | A sold card is gone; cards bought back through packs | Keeps growth natural and selling guilt-free, and fits the story. Packs remain a way to grow decks. | Active |
+| D-04 | Nov 29 | Decks are themes; requests can test any property (year, region, theme, tags). | Decks by era; decks by region | Properties line up with different axes, so one request can fit wares from several decks. | Active |
+| D-05 | Nov 29 | Chapters go backward in time, starting with the 20th/21st century. | All eras open from the start | Familiar ground first; difficulty rises as the character finds their way back. | Active |
+| D-06 | Nov 29 | **Ten chapters**, today back to the ancient world. | Four chapters | "That idea alone is worth expanding from 4 chapters to 10." | Active |
+| D-07 | Nov 29 | Regulars are the same archetypes in every era: politician, soldier, inventor, athlete, artist, explorer, scholar. | One-off NPCs | Archetypes that exist in every age carry the story backward. | Active |
+| D-08 | Nov 29 | Customers are time travelers. | Customers only from the current era | Explains why an older street can still buy echoes from later eras. | Active |
+| D-09 | Nov 29 | Regulars are family lines met backward through time, with heirlooms handed down. | | Proposed: you meet descendants first, so ancestors carry brand-new versions of familiar heirlooms. | Active |
+| D-10 | Nov 29 | Each chapter's memory gives a passive perk. | | Gives the "always on the character" key fragments a job. | Changed by D-37 |
+| D-11 | Nov 29 | Extra stall slots in some chapters as padding (Chapters 3, 5, 7, 9). | | From Gary's "add stall spaces if necessary to pad". | Replaced by D-36 |
+| D-12 | Nov 29 | Tone: cozy and warm. | Mysterious and melancholy | Gary's choice. | Active |
+| D-13 | Nov 29 | Title **Moments & Co.**; currency **hours**; echoes **brighten** as they sell; **the Merchant** joins as an eighth regular. | Time Trader, The Echo Exchange, Secondhand Time; "moments" as currency | Gary's picks from the open questions. | Active |
+| D-14 | Nov 29 | After playtest 1: 8 customers a day (one more per chapter); a day needn't sell out the stall; **street events** and the **window display** make the morning choice about reading the street. | | Playtest 1 found stall-setting only a little interesting and a day a couple of customers short. | Active |
+| D-15 | Nov 29 | One self-contained web page published as a Claude artifact, with content kept as data. | A native app | Lightweight and shareable; can be wrapped as an app later. | Replaced by D-29 |
+| D-16 | Nov 29 | Choosing an earlier sale over saving a ware for the owl is a fair trade-off, so her quest pays as it does. | Make the quest pay more | "It's equal trade and not the main quest, so it should be lower value." | Active |
+| D-17 | Nov 29 | Replayability ideas for later: vary the key memories between runs; a "seed" that themes a run around one deck or character type. | | Recorded for the long term. | Later (see D-28) |
+| D-18 | Nov 29 | Draft all remaining chapters' cards slowly overnight, respecting Wikipedia's rate limits. | Wait until the checker can run | Gary was heading to bed; one chapter per session. | Done |
+| D-19 | Nov 30 | Fact-check every card through Claude's web-reading tool (each blurb checked against its article); cancel the hourly trickle. | Gary runs the checker at home; keep trickling | The workspace's address was effectively blocked by Wikipedia. Result: 743 confirmed, 129 corrected. | Done |
+| D-20 | Nov 30 | Keep the owl's memory ideas for Chapters 4–10 as drafted. | | Gary approved the drafts. | Active (Chapter 10 refined by D-40) |
+| D-21 | Nov 30 | The Ideas & Beliefs shelf opens in Chapter 5, with back-fill cards for the earlier eras. | Open it earlier | As drafted. | Active |
+| D-22 | Nov 30 | Sport & Spectacle becomes **Sport & Pastimes**. | | Early eras hold quieter pastimes: tea, cards, board games. | Active |
+| D-23 | Nov 30 | **Ending:** the shop was the price, and the friends were the history. At the end you can buy your history back (priced in hours) or keep the shop open; endless mode follows either way. | The shop was the price; the friends were the history; the Archivist is you | Combines the two warmest endings. | Active |
+| D-24 | Nov 30 | Marlowe made the same bargain at the next stall at the first market. | | Explains why he's in every era and why his hints are half-guesses. | Active |
+| D-25 | Nov 30 | The Moon landing stays the first memory; the child on your shoulders is young Priya Raman. | Another first memory | Ties the first memory to a regular family. | Active |
+| D-26 | Nov 30 | Art direction: **illustrated cozy**. | Simple paper-and-ink | Chosen after seeing quick examples of both. | Active |
+| D-27 | Nov 30 | **Phased memory reveal**, now: each echo reveals one line of the memory and one part of its picture. | Reveal the whole memory at once | Raised in the Chapter 2 feedback as a finishing touch. | Active |
+| D-28 | Nov 30 | Themed replays: later, in a light form. A theme changes which echoes the owl asks for; the memory scenes stay the same. | Fully random memories | Keeps the story intact while adding replay value. | Later |
+| D-29 | Nov 30 | Stay on the web, but as a game split into files, with characters drawn and animated in code. | A game engine; one page | The game is a personal gift where character personality (walk-ins, habits) matters; web is fine as long as it isn't an over-simplified corner. | Active |
+| D-30 | Nov 30 | Phone first, sometimes a tablet. Reference games: Tiny Bookshop, Ori, Kirby. | | Where and how the game will be played. | Active |
+| D-31 | Nov 30 | A quiet calendar Easter egg: the shop's calendar always reads JUNE 12. | A central theme | "An Easter egg, not some central theme." | Active |
+| D-32 | Nov 30 | On small screens the view follows the story: walk-in, then request and wares, then the reaction. The player's own scrolling always wins. | Leave scrolling to the player | From phone testing on a small phone. | Active |
+| D-33 | Nov 30 | A shopper's personal detail is a bonus wish after the request, about family or hobbies, true to their era; greetings follow the time of day; job titles are gender-neutral. | | A shopper's line didn't connect to the request in testing. | Active |
+| D-34 | Nov 30 | Saves: **paste-in save codes** now; a home-screen install later. | Browser storage only; cloud saves through a Claude account | Gary wanted something that relies on neither browser storage nor an AI subscription, and suggested old-school passcodes. | Active |
+| D-35 | Nov 30 | The owl asks for **3 echoes in every chapter**. | 5–6 with compound conditions in later chapters | Keeps later chapters from dragging; the right card is already harder to have on hand. | Active |
+| D-36 | Nov 30 | The stall **tops out at 8**, grown only through the market (30/60/100 hours). Wares show their **tags** again. | One extra slot in Chapters 3, 5, 7, 9 | Four rows of wares won't fit on a phone; some scrolling while choosing is fine. Cheaper slots keep the pace. | Active |
+| D-37 | Nov 30 | Powers become **keepsakes on a counter**: a new one each chapter, but the counter holds 2 a day through Chapter 5 and 3 from Chapter 6. | All powers always on | Nine always-on powers would clutter the screen and make requests automatic; a daily choice keeps them meaningful. | Active |
+| D-38 | Nov 30 | **Sound** after the chapters, as its own pass; named sound cues and era moods are in place now. | Before the chapters | Sound sits on top of existing moments and needs listening on a real phone. | Active |
+| D-39 | Nov 30 | Hard history is told honestly; the regulars' stories stay personal and hopeful without pretending it away. Religions are described factually and respectfully. | | Older eras pass through slavery, conquest and colonization. | Active |
+| D-40 | Nov 30 | **Finale at Uruk, around 3200 BCE**: the first market, where writing began as ledgers (the Clay Tablet is your first ledger). Babylon stays as Chapter 10's memory. Your first customer there is the oldest Raman: a traveler from the east carrying lapis lazuli. | Finale at Babylon | Babylon (570s BCE) isn't "the first market". Indus trade with Mesopotamia came later (about 2600–1900 BCE), so the Indus trader belongs to Chapter 10 instead. | Active |
+| D-41 | Nov 30 | The code lives in this GitHub repo; Chapters 5–10 are built overnight in four milestones from a written brief, publishing after each. | Build in the chat | A fresh session can pick up from the repo and the brief. | Active |

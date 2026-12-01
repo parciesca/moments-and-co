@@ -76,6 +76,10 @@ Then **the choice**: buy your history back (priced in hours: reachable after a f
 
 Sound, sharing settings, hosting, the repo's settings, the old three-chapter prototype artifact, the test shortcuts in the menu (extend them to Chapters 1 to 10), and the decisions above.
 
+## Paper trail
+
+As you go, add any decision that later work depends on to `notes/DECISIONS.md` (the next D-number, with alternatives and why), and when the last milestone is done add a short "Night of Nov 30 – Dec 1" section to `notes/HISTORY.md` and a row to its published-versions table. Comment on GitHub issue #6 with each chapter's simulated days to memory, and on issue #4 with a link to the morning report.
+
 ## Morning report
 
 When the last milestone is done (or a session stops early), write `notes/overnight-report.md` for Gary: what's playable, what to test first, every place where you made a judgment call on hard history or the finale (quote the lines, so he can review them quickly), and anything left over. Keep it short and plain.

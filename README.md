@@ -7,4 +7,6 @@ Plain HTML, CSS and JavaScript with no build step: open `index.html` in a browse
 - `index.html`, `css/`, `js/`: the game
 - `content/cards/`: the fragment cards for all ten chapters, each checked against a Wikipedia article
 - `tools/`: card build, balance simulation and browser tests
-- `notes/`: working notes
+- `notes/`: working notes, including [how the game was built](notes/HISTORY.md) and the [decision log](notes/DECISIONS.md)
+
+Open and future work is tracked in [Issues](https://github.com/parciesca/moments-and-co/issues).

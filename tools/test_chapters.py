@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-import os, pathlib
+import os, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / 'index.html').as_uri()
 OUT = pathlib.Path(__file__).resolve().parent / 'out'
@@ -8,8 +8,11 @@ OUT.mkdir(exist_ok=True)
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 FIT = """() => { const R = MC.rules, S = R.S, c = S.shop.cur; if (!c.spec) return -1; const req = R.buildReq(c.spec);
   const w = R.avail().find(x => req.test(R.FX[x.id])); return w ? w.i : -1; }"""
+# usage: python3 test_chapters.py [chapters, e.g. 5 or 1,2,3] [width height]
+CHS = [int(x) for x in sys.argv[1].split(',')] if len(sys.argv) > 1 else None
+W, H = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (390, 844)
 async def run(b, ch):
-    pg = await b.new_page(viewport={'width':390,'height':844}, device_scale_factor=2)
+    pg = await b.new_page(viewport={'width':W,'height':H}, device_scale_factor=2)
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append('console:'+m.text) if m.type=='error' else None)
     await pg.goto(URL); await pg.wait_for_timeout(400)
     await pg.evaluate(f"() => {{ MC.rules.jumpTo({ch}); MC.rules.S.arch.given = []; MC.rules.save(); }}")
@@ -26,8 +29,8 @@ async def run(b, ch):
         info = await pg.evaluate("() => { const S = MC.rules.S; return S.phase === 'shop' ? {t:S.shop.cur.type, done:S.shop.cur.done, rid:S.shop.cur.rid||''} : {phase:S.phase}; }")
         if 'phase' in info: break
         if not info['done']:
-            if info['t'] in ('regular','trader') and habits < 3:
-                await pg.wait_for_timeout(3000); await pg.screenshot(path=f"out/e{ch}-4-{info['t']}-{info['rid'] or 'marlowe'}.png"); habits += 1
+            if info['t'] in ('regular','trader') and habits < 4:
+                await pg.wait_for_timeout(3000); await pg.screenshot(path=f"{OUT}/e{ch}-4-{info['t']}-{info['rid'] or 'marlowe'}.png"); habits += 1
             if info['t'] == 'archivist':
                 await pg.evaluate("""() => { const R = MC.rules, S = R.S, req = R.buildReq(S.shop.cur.spec);
                   if (!R.avail().some(x => req.test(R.FX[x.id]))) { const f = R.LIB.find(f => req.test(f)); S.shop.stall[0] = {id:f.id, sold:false}; } }""")
@@ -52,9 +55,12 @@ async def run(b, ch):
     st = await pg.evaluate("() => { const S = MC.rules.S; return {ch:S.chapter, day:S.day, given:S.arch.given.length, done:S.arch.done, perks:S.perks, onward:!!document.querySelector('[data-a=onward]')}; }")
     print(ch, st, 'errors', errs)
     await pg.close()
+async def count_chapters(b):
+    pg = await b.new_page(); await pg.goto(URL); n = await pg.evaluate("() => MC.rules.ERAS.length"); await pg.close(); return n
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--no-sandbox'])
-        for ch in (1,2,3,4): await run(b, ch)
+        n = await count_chapters(b)
+        for ch in (CHS or range(1, n + 1)): await run(b, ch)
         await b.close()
 asyncio.run(main())

@@ -1,10 +1,11 @@
 const fs = require('fs'), vm = require('vm');
 globalThis.window = globalThis;
 globalThis.localStorage = {getItem(){return null}, setItem(){}};
-for (const f of ['cards','chapter1','chapters23','chapter4','rules']) vm.runInThisContext(fs.readFileSync(require('path').join(__dirname, '..', 'js', f + '.js'),'utf8'), {filename:f});
+const CH_FILES = require('fs').readdirSync(require('path').join(__dirname, '..', 'js')).filter(f => /^chapter\d+\.js$/.test(f) && f !== 'chapter1.js').sort((a, b) => parseInt(a.slice(7)) - parseInt(b.slice(7))).map(f => f.slice(0, -3));
+for (const f of ['cards','chapter1','chapters23',...CH_FILES,'rules']) vm.runInThisContext(fs.readFileSync(require('path').join(__dirname, '..', 'js', f + '.js'),'utf8'), {filename:f});
 const R = MC.rules, out = {}, seen = new Set();
 let wishes = 0, seekers = 0, tipsPossible = 0;
-for (let ch = 1; ch <= 4; ch++) {
+for (let ch = 1; ch <= R.ERAS.length; ch++) {
   out[ch] = [];
   for (let g = 0; g < 30; g++) {
     R.S = R.newGame(); R.jumpTo(ch); R.S.modal = null; R.startPrep();
@@ -25,5 +26,5 @@ for (let ch = 1; ch <= 4; ch++) {
     }
   }
 }
-for (let ch = 1; ch <= 4; ch++) { console.log(`\n=== Chapter ${ch} (${out[ch].length} distinct) ===`); out[ch].slice(0, 22).forEach(l => console.log(l)); }
+for (let ch = +(process.argv[2] || 1); ch <= R.ERAS.length; ch++) { console.log(`\n=== Chapter ${ch} (${out[ch].length} distinct) ===`); out[ch].slice(0, 22).forEach(l => console.log(l)); }
 console.log(`\nseekers ${seekers}, with a wish ${wishes} (${(100*wishes/seekers).toFixed(0)}%), wish payable with today's wares ${tipsPossible} (${(100*tipsPossible/Math.max(1,wishes)).toFixed(0)}% of wishes)`);

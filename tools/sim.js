@@ -1,13 +1,14 @@
 const fs = require('fs'), vm = require('vm');
 globalThis.window = globalThis;
 globalThis.localStorage = {getItem(){return null}, setItem(){}};
-for (const f of ['cards','chapter1','chapters23','chapter4','rules']) vm.runInThisContext(fs.readFileSync(require('path').join(__dirname, '..', 'js', f + '.js'),'utf8'), {filename:f});
+const CH_FILES = require('fs').readdirSync(require('path').join(__dirname, '..', 'js')).filter(f => /^chapter\d+\.js$/.test(f) && f !== 'chapter1.js').sort((a, b) => parseInt(a.slice(7)) - parseInt(b.slice(7))).map(f => f.slice(0, -3));
+for (const f of ['cards','chapter1','chapters23',...CH_FILES,'rules']) vm.runInThisContext(fs.readFileSync(require('path').join(__dirname, '..', 'js', f + '.js'),'utf8'), {filename:f});
 const R = MC.rules;
 const st = {}; const add = (ch, k, v) => { st[ch] = st[ch] || {}; (st[ch][k] = st[ch][k] || []).push(v); };
 let errors = 0;
 for (let g = 0; g < 200; g++) {
   R.S = R.newGame(); R.startPrep(); let chDays = 0;
-  for (let day = 1; day <= 45 && R.S.chapter <= 4; day++) {
+  for (let day = 1; day <= 120 && R.S.chapter <= R.ERAS.length; day++) {
     const S = R.S, ch = S.chapter; chDays++;
     // smart-ish: put 1 slot on the window display when the street pool allows
     S.alloc.X = Math.min(S.day === S.chapterStart ? 3 : 1, S.drawOrder.X.length);
@@ -33,7 +34,7 @@ for (let g = 0; g < 200; g++) {
     // a real player grows the stall when they can (it tops out at 8)
     const sp = R.SLOT_PRICES[S.slotsBought]; if (sp !== undefined && S.hours >= sp + 10) R.buy('slot');
     for (const id of S.market.singles) R.buy('single', id);
-    if (S.chapter === 4 && S.hours > 30) R.buy('era', 4);
+    if (S.chapter >= 4 && S.hours > 30) R.buy('era', S.chapter);
     if (S.arch.done) { add(ch, 'days', chDays); add(ch, 'regsDone', Object.values(S.regs).reduce((a,b)=>a+b,0) + '/' + Object.keys(S.regs).length*2); chDays = 0; }
     S.day++;
     if (S.arch.done && R.ERAS[S.chapter]) R.advanceChapter();

@@ -1,12 +1,14 @@
-/* Game rules and state for Chapters 1 to 4. No drawing here: ui.js renders, scene.js animates. */
+/* Game rules and state for every chapter. No drawing here: ui.js renders, scene.js animates. */
 (function () {
 const MC = window.MC;
 const {DECKS, START, REGION_Q, REGION_NAME, TAG_NOUN, DECK_NOUN, HINTS, MERCHANT} = MC;
 const DK = Object.fromEntries(DECKS.map(d => [d.id, d]));
 const LIB = MC.CARDS.map(c => ({...c, tags: Array.isArray(c.tags) ? c.tags : (c.tags ? c.tags.split(' ') : [])}));
 const FX = Object.fromEntries(LIB.map(f => [f.id, f]));
-const ERAS = [MC.ERA1, MC.ERA2, MC.ERA3, MC.ERA4];
-const ERA_SPANS = [[1945, 2100], [1900, 1944], [1815, 1899], [1750, 1814]];
+/* Every chapter file adds an MC.ERAn; the game runs as far back as the chapters that exist. */
+const ERAS = Array.from({length:10}, (_, i) => MC['ERA' + (i + 1)]).filter(Boolean);
+/* Years by era. BCE years are negative, so "older" always means a smaller number. */
+const ERA_SPANS = [[1945, 2100], [1900, 1944], [1815, 1899], [1750, 1814], [1600, 1749], [1450, 1599], [1000, 1449], [500, 999], [-500, 499], [-3000, -501]];
 const PRICE_BASE = {3:8, 5:11, 8:18}, PACK_BASE = 19, SLOT_PRICES = [30, 60, 100];
 
 let rng = Math.random;
@@ -20,7 +22,8 @@ const packPrice = () => inflate(PACK_BASE);
 const shine = id => Math.min(3, Math.floor((S.soldCount[id] || 0) / 3));
 const worth = f => f.value + shine(f.id);
 const ownedAll = () => DECKS.flatMap(d => S.owned[d.id]);
-const eraOf = f => f.year >= 1945 ? 1 : f.year >= 1900 ? 2 : f.year >= 1815 ? 3 : f.year >= 1750 ? 4 : 5;
+const eraOf = f => { const i = ERA_SPANS.findIndex(([a]) => f.year >= a); return i < 0 ? ERA_SPANS.length : i + 1; };
+const an = w => /^[aeiou]/i.test(w) ? 'an' : 'a';
 const ERA = () => ERAS[S.chapter - 1];
 const unlocked = () => DECKS.filter(d => d.ch <= S.chapter);
 const inPlay = f => DK[f.deck].ch <= S.chapter && eraOf(f) <= S.chapter;
@@ -40,7 +43,7 @@ function buildReq(s) {
     case 'before': return {qual:`from before ${s.v}`, text:`anything from before ${s.v}`, test:f => f.year < s.v, miss:f => `${f.year} is a bit late for me. I need something before ${s.v}`};
     case 'after': return {qual:`from ${s.v} or later`, text:`something from ${s.v} or later`, test:f => f.year >= s.v, miss:f => `${f.year} is a little early. I need ${s.v} or later`};
     case 'region': return {qual:REGION_Q[s.v], text:`something ${REGION_Q[s.v]}`, test:f => f.region === s.v, miss:f => `${where(f.region)}, and I'm hoping for something ${REGION_Q[s.v]}`};
-    case 'deck': return {noun:DECK_NOUN[s.v], text:DECK_NOUN[s.v], test:f => f.deck === s.v, miss:f => `that's more of a ${DK[f.deck].short} piece, and I'm after ${DECK_NOUN[s.v]}`};
+    case 'deck': return {noun:DECK_NOUN[s.v], text:DECK_NOUN[s.v], test:f => f.deck === s.v, miss:f => `that's more of ${an(DK[f.deck].short)} ${DK[f.deck].short} piece, and I'm after ${DECK_NOUN[s.v]}`};
     case 'tag': return {noun:TAG_NOUN[s.v], text:TAG_NOUN[s.v], test:f => f.tags.includes(s.v), miss:() => `it isn't quite ${TAG_NOUN[s.v]}`};
     case 'future': return {qual:'from my future', text:'something from my future', test:f => f.year > s.v, miss:f => f.year === s.v ? "that's happening this very year. I'm after my future" : `that's from ${f.year}, which is already my past`};
     case 'life': return {qual:'from my lifetime', pre:`I was born in ${s.b}.`, text:'something from my own lifetime', test:f => f.year >= s.b && f.year <= s.v, miss:f => f.year > s.v ? `that's from ${f.year}, which hasn't happened yet for me` : `that's from ${f.year}, before I was born`};
@@ -48,7 +51,7 @@ function buildReq(s) {
     case 'fresh': { const A = buildReq(s.a); return {text:A.text, test:f => A.test(f) && !s.ids.includes(f.id), miss:f => s.ids.includes(f.id) ? "you've already given me that one" : A.miss(f)}; }
   }
 }
-const CUTS = [1760, 1780, 1800, 1820, 1850, 1880, 1900, 1920, 1940, 1960, 1980, 2000];
+const CUTS = [1600, 1620, 1640, 1660, 1680, 1700, 1720, 1740, 1760, 1780, 1800, 1820, 1850, 1880, 1900, 1920, 1940, 1960, 1980, 2000];
 function eraSpec(f) {
   const r = rng();
   if (r < 0.2) { const c = CUTS.filter(x => x > f.year && x - f.year <= 25); if (c.length) return {k:'before', v:c[0]}; }
@@ -70,22 +73,29 @@ function themedSpec(ev, f) {
 /* ---------- state ---------- */
 const KEY = 'moments-and-co-anim-v1';
 function newGame() {
-  return {v:3, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, X:0},
+  return {v:4, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
     phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), regTurn:0, merchant:0, merchantCh:0,
     arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
-    shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
+    dayQueue:null, spyLooked:false, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
 function migrate(s) {
   if (s.v === 1) Object.assign(s, {v:2, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[]});
   /* v3: the stall grows only from the market (5 + up to 3 bought), and powers are chosen each morning. */
   if (s.v === 2) Object.assign(s, {v:3, slots:Math.min(s.slots, 5 + (s.slotsBought || 0)), equipped:[]});
+  /* v4: the Ideas & Beliefs shelf (Chapter 5) and the Spyglass's look ahead at the day. */
+  if (s.v === 3) Object.assign(s, {v:4, dayQueue:null, spyLooked:false});
+  /* Every shelf exists in every save, even ones that open later. */
+  s.owned = s.owned || {}; s.alloc = s.alloc || {};
+  for (const d of DECKS) { if (!Array.isArray(s.owned[d.id])) s.owned[d.id] = []; if (s.alloc[d.id] == null) s.alloc[d.id] = 0; }
+  if (!Array.isArray(s.perks)) s.perks = [];
+  if (!Array.isArray(s.equipped)) s.equipped = [];
   return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v >= 1 && s.v <= 3 && s.owned) return migrate(s); } catch (e) {} return null; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v >= 1 && s.v <= 4 && s.owned) return migrate(s); } catch (e) {} return null; }
 
 /* ---------- powers: every memory unlocks one; the counter holds 2 a day through Chapter 5, then 3 ---------- */
-const PERKS = () => Object.fromEntries(ERAS.map(e => [e.memory.perk, {id:e.memory.perk, name:e.memory.perkName, text:e.memory.perkText, ch:e.ch}]));
+const PERKS = () => Object.fromEntries(ERAS.filter(e => e.memory.perk).map(e => [e.memory.perk, {id:e.memory.perk, name:e.memory.perkName, text:e.memory.perkText, short:e.memory.perkShort, ch:e.ch}]));
 const perkSlots = () => S.chapter <= 5 ? 2 : 3;
 const choosing = () => S.perks.length > perkSlots();
 /* Is this power on the counter today? */
@@ -102,10 +112,11 @@ function equip(p) {
   else if (S.equipped.length < perkSlots()) S.equipped.push(p);
   if (!has('quill')) S.quill = null;
   if (!has('peek')) S.peek = null;
+  if (has('spyglass') && !S.dayQueue) prepSpyglass();
 }
 
 /* ---------- save codes: the whole shop as text to copy somewhere safe and paste back later ---------- */
-const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate'];
+const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate', 'dayQueue', 'spyLooked'];
 function checksum(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 function toB64(bytes) { let b = ''; for (let i = 0; i < bytes.length; i += 4096) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function fromB64(t) { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
@@ -131,7 +142,7 @@ async function readCode(text) {
     }
     const s = JSON.parse(new TextDecoder().decode(bytes));
     if (!s || !s.owned || !Number.isInteger(s.chapter) || !(s.v >= 1)) return {why:"That code didn't open properly. Copy the whole block and try again."};
-    if (s.v > 3 || s.chapter > ERAS.length) return {why:'That code comes from a newer version of the game. Reload the page and try again.'};
+    if (s.v > 4 || s.chapter > ERAS.length) return {why:'That code comes from a newer version of the game. Reload the page and try again.'};
     return {ok:true, state:migrate(s)};
   } catch (e) { return {why:"That code didn't open properly. Copy the whole block and try again."}; }
 }
@@ -149,9 +160,11 @@ function advanceChapter() {
   S.chapter++; S.chapterStart = S.day;
   const era = ERA(), crate = [], dec = f => Math.floor(f.year / 10) * 10 === era.goal.decade;
   S.arch = {given:[], done:false}; S.regs = Object.fromEntries(regOrder().map(k => [k, 0])); S.regTurn = 0; S.merchantCh = 0;
+  /* era.crateGoal caps how many of the Archivist's echoes come in the crate, so later chapters still take some finding. */
+  let goalLeft = era.crateGoal == null ? Infinity : era.crateGoal;
   for (const d of unlocked()) {
     const pool = unowned().filter(f => f.deck === d.id);
-    const fresh = shuffle(pool.filter(f => eraOf(f) === S.chapter)).sort((a, b) => dec(b) - dec(a));
+    const fresh = shuffle(pool.filter(f => eraOf(f) === S.chapter)).sort((a, b) => dec(b) - dec(a)).filter(f => !dec(f) || goalLeft-- > 0);
     const older = shuffle(pool.filter(f => eraOf(f) < S.chapter));
     const take = d.ch === S.chapter ? [...fresh.slice(0, 3), ...older.slice(0, 3)] : fresh.slice(0, 2);
     take.forEach(f => { S.owned[f.deck].push(f.id); crate.push(f.id); });
@@ -188,8 +201,9 @@ const streetPool = () => ownedAll().filter(id => fitsStreet(FX[id]));
 function startPrep() {
   fillCounter();
   S.phase = 'prep'; S.peek = null; S.peekUsed = false; S.watchUsed = false; S.lampUsed = false; S.lampFor = null; S.quill = null; S.quillUsed = false;
-  S.detail = null; S.detailIdx = null; S.shop = null;
+  S.detail = null; S.detailIdx = null; S.shop = null; S.dayQueue = null; S.spyLooked = false;
   S.event = pickEvent();
+  if (has('spyglass')) prepSpyglass();
   S.drawOrder = Object.fromEntries(DECKS.map(d => [d.id, shuffle(S.owned[d.id])]));
   S.drawOrder.X = shuffle(streetPool());
   for (const d of DECKS) S.alloc[d.id] = Math.min(S.alloc[d.id] || 0, S.owned[d.id].length);
@@ -202,14 +216,12 @@ function upcomingRegulars() {
   for (let i = 0; i < order.length && out.length < 2; i++) { const rid = order[(S.regTurn + i) % order.length]; if ((S.regs[rid] || 0) < REGS()[rid].steps.length) out.push(rid); }
   return out;
 }
-function nextRegular() {
-  const rid = upcomingRegulars()[0] || null;
-  if (rid) S.regTurn = (regOrder().indexOf(rid) + 1) % regOrder().length;
-  return rid;
-}
+/* The day's line of customers. The regulars' turn moves on only when the shop opens,
+   so the Spyglass can build the day early without skipping anyone. */
 function buildQueue() {
-  const rid = nextRegular(), r2 = nextRegular(), rid2 = r2 !== rid ? r2 : null;
-  if (S.day === 1 && S.chapter === 1) return [{type:'seeker'}, {type:'browser'}, {type:'regular', rid}, {type:'seeker'}, {type:'archivist'}, {type:'regular', rid:rid2}, {type:'browser'}, {type:'seeker'}];
+  const order = regOrder(), ups = upcomingRegulars(), rid = ups[0] || null, rid2 = ups[1] || null;
+  const last = rid2 || rid, turn = last ? (order.indexOf(last) + 1) % order.length : S.regTurn;
+  if (S.day === 1 && S.chapter === 1) return {turn, queue:[{type:'seeker'}, {type:'browser'}, {type:'regular', rid}, {type:'seeker'}, {type:'archivist'}, {type:'regular', rid:rid2}, {type:'browser'}, {type:'seeker'}]};
   const q = [];
   if (rid) q.push({type:'regular', rid});
   if (rid2) q.push({type:'regular', rid:rid2});
@@ -219,8 +231,17 @@ function buildQueue() {
   while (specials.length + fill.length < per) fill.push({type: rng() < 0.4 ? 'browser' : 'seeker'});
   const spots = shuffle([1, 2, 3, 4, 5, 6]).slice(0, specials.length).sort((a, b) => a - b), out = [fill.shift()];
   for (let pos = 1; out.length < per; pos++) out.push(spots.includes(pos) ? specials.shift() : fill.shift() || specials.shift());
-  return out;
+  return {queue:out, turn};
 }
+/* The Spyglass: the day is set early, and the first two shoppers' requests are written in advance,
+   leaning on the whole collection (the stall isn't drawn yet). */
+function prepSpyglass() {
+  const dq = buildQueue(), wares = ownedAll().map(id => FX[id]);
+  let n = 0;
+  for (const q of dq.queue) if (q.type === 'seeker' && n < 2) { q.pre = seekerSpec(wares); n++; }
+  S.dayQueue = dq;
+}
+const spyglassView = () => S.dayQueue && has('spyglass') ? S.dayQueue.queue.map((q, i) => q.pre ? {...q.pre, at:i + 1} : null).filter(Boolean) : [];
 function openShop() {
   const stall = [], used = new Set(), put = id => { used.add(id); stall.push({id, sold:false}); };
   const alloc = {...S.alloc};
@@ -234,7 +255,10 @@ function openShop() {
     const pool = S.drawOrder[d.id].filter(id => !used.has(id));
     for (let i = 0; i < (alloc[d.id] || 0); i++) { const id = pool[i] || shuffle(ownedAll()).find(x => !used.has(x)); if (id) put(id); }
   }
-  S.shop = {stall, queue:buildQueue(), ci:0, cur:null, earned:0, tips:0, street:0, sales:0, brightened:[], gifts:[], soldOut:false};
+  const dq = S.dayQueue || buildQueue();
+  if (!has('spyglass')) dq.queue.forEach(q => { delete q.pre; });
+  S.regTurn = dq.turn; S.dayQueue = null;
+  S.shop = {stall, queue:dq.queue, ci:0, cur:null, earned:0, tips:0, street:0, sales:0, brightened:[], gifts:[], soldOut:false};
   S.phase = 'shop'; S.detail = null;
   arrive();
 }
@@ -274,24 +298,7 @@ function arrive() {
   if (q.type === 'archivist' && S.arch.done) q.type = c.type = 'seeker';
   if (c.type === 'browser') Object.assign(c, randomPerson(), {say:pick(MC.BROWSE)});
   else if (c.type === 'seeker') {
-    const w = avail();
-    const evReq = S.event && buildReq(S.event.spec), m = evReq ? w.filter(x => evReq.test(FX[x.id])) : [];
-    if (S.event && rng() < 0.4 && (m.length || rng() < 0.5)) {
-      const f = m.length ? FX[pick(m).id] : pick(LIVE().filter(evReq.test));
-      c.spec = themedSpec(S.event.spec, f); c.themed = true;
-    } else {
-      const f = w.length && rng() < 0.8 ? FX[pick(w).id] : pick(LIVE());
-      const d = S.day - (S.chapterStart || 1) + 1 + (S.chapter - 1) * 2;
-      c.spec = genSpec(f, d >= 3 && rng() < (d >= 5 ? 0.4 : 0.25));
-    }
-    Object.assign(c, randomPerson(), {greet:greeting()});
-    const loc = ERA().local;
-    if (loc && rng() < 0.35) {
-      c.from = `a ${pick(loc.jobs)} from just down the street, ${loc.year}`; c.local = true;
-      const born = loc.year - 20 - Math.floor(rng() * 30);
-      const rel = shuffle([{k:'future', v:loc.year}, {k:'life', v:loc.year, b:born}]).find(sp => w.some(x => buildReq(sp).test(FX[x.id])));
-      if (rel && rng() < 0.6) { c.spec = rel; c.themed = false; }
-    }
+    Object.assign(c, q.pre || seekerSpec(avail().map(x => FX[x.id])), {greet:greeting()});
     c.hint = c.spec.k === 'future' || c.spec.k === 'life' ? -1 : chooseHint(c.spec, personYear(c));
   } else if (c.type === 'regular') {
     const R = REGS()[q.rid];
@@ -302,6 +309,36 @@ function arrive() {
   sh.cur = c; S.detail = null; S.detailIdx = null;
   c.line = speech(c);
 }
+/* A shopper and what they'll ask for, leaning on the given wares (the stall, or for the Spyglass the whole collection). */
+function seekerSpec(w) {
+  const o = randomPerson();
+  const evReq = S.event && buildReq(S.event.spec), m = evReq ? w.filter(evReq.test) : [];
+  if (S.event && rng() < 0.4 && (m.length || rng() < 0.5)) {
+    const f = m.length ? pick(m) : pick(LIVE().filter(evReq.test));
+    o.spec = themedSpec(S.event.spec, f); o.themed = true;
+  } else {
+    const f = w.length && rng() < 0.8 ? pick(w) : pick(LIVE());
+    const d = S.day - (S.chapterStart || 1) + 1 + (S.chapter - 1) * 2;
+    o.spec = genSpec(f, d >= 3 && rng() < (d >= 5 ? 0.4 : 0.25));
+  }
+  const loc = ERA().local;
+  if (loc && rng() < 0.35) {
+    const job = pick(loc.jobs);
+    o.from = `${an(job)} ${job} from just down the street, ${loc.year}`; o.local = true;
+    const born = loc.year - 20 - Math.floor(rng() * 30);
+    const rel = shuffle([{k:'future', v:loc.year}, {k:'life', v:loc.year, b:born}]).find(sp => w.some(buildReq(sp).test));
+    if (rel && rng() < 0.6) { o.spec = rel; o.themed = false; }
+    /* Neighbors only know their own past: anything they name by year or theme has to have happened by their time. */
+    else for (let k = 0; k < 6 && !knownBy(o.spec, loc.year); k++) {
+      const past = w.filter(f => f.year <= loc.year), f = past.length && rng() < 0.8 ? pick(past) : pick(LIVE().filter(f => f.year <= loc.year));
+      o.spec = genSpec(f, false); o.themed = false;
+    }
+    if (!knownBy(o.spec, loc.year)) { o.spec = {k:'future', v:loc.year}; o.themed = false; }
+  }
+  return o;
+}
+const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp.b, y) : ['decade', 'before', 'after'].includes(sp.k) && sp.v > y;
+const knownBy = (sp, y) => sp.k === 'future' || sp.k === 'life' || (!laterThan(sp, y) && LIVE().some(f => f.year <= y && buildReq(sp).test(f)));
 function speech(c) {
   if (c.type === 'browser') return c.say;
   if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
@@ -431,6 +468,6 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
-  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore,
+  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

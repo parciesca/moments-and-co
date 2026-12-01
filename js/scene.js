@@ -5,6 +5,10 @@
 const MC = window.MC;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cue = n => MC.Sound && MC.Sound.cue(n);
+/* Art for Chapters 5 and on lives in js/artN.js, loaded before this file. Each registers here:
+   scenes (the street through the window), vehicles (traffic), hats, memories (the picture in three parts). */
+const ART = MC.Art = MC.Art || {};
+for (const k of ['scenes', 'vehicles', 'hats', 'memories']) ART[k] = ART[k] || {};
 
 /* ---------- colour helpers ---------- */
 function shade(hex, k) {
@@ -75,6 +79,7 @@ function hatSVG(L) {
     case 'bonnet': return `<path d="M-24 -68 C-28 -106 28 -106 24 -68 L18 -68 C18 -92 -18 -92 -18 -68Z" fill="${hc}"/><path d="M-17 -66 L-21 -54 M17 -66 L21 -54" stroke="${shade(hc, 0.35)}" stroke-width="3" stroke-linecap="round"/>`;
     case 'tricorne': return `<path d="M-28 -92 Q-20 -100 -14 -110 Q0 -104 14 -110 Q20 -100 28 -92 Q0 -84 -28 -92Z" fill="${hc}"/><path d="M-26 -92 Q0 -86 26 -92" stroke="${L.band || '#c9a15a'}" stroke-width="1.6" fill="none"/>`;
     case 'mobcap': return `<path d="M-23 -82 C-26 -108 26 -108 23 -82 C14 -88 -14 -88 -23 -82Z" fill="${hc}"/><path d="M-24 -82 Q-18 -78 -12 -82 Q-6 -78 0 -82 Q6 -78 12 -82 Q18 -78 24 -82" stroke="${shade(hc, -0.12)}" stroke-width="2" fill="none"/><rect x="-20" y="-89" width="40" height="3" rx="1.5" fill="${L.band || '#c0504a'}"/>`;
+    default: { const h = ART.hats[L.hat]; if (h) return h(L, hc); }
   }
   return '';
 }
@@ -102,10 +107,11 @@ function puppetSVG(L) {
   if (L.prop === 'disc') s += `<path d="M-9 -66 Q0 -47 9 -66" stroke="#8a6a4a" stroke-width="1.4" fill="none"/><circle cx="0" cy="-45" r="5.5" fill="#c9a77e" stroke="#8a6a4a" stroke-width=".8"/><path class="pGlint" d="${SPARK}" transform="translate(3 -48)" fill="#fff" opacity="0"/>`;
   if (L.prop === 'token') s += `<path d="M-9 -66 Q0 -47 9 -66" stroke="#6b4428" stroke-width="1.4" fill="none"/><circle cx="0" cy="-45" r="6" fill="#e8a93c" stroke="#b07a22" stroke-width="1"/><circle cx="0" cy="-45" r="2.4" fill="none" stroke="#b07a22" stroke-width=".9"/><path class="pGlint" d="${SPARK}" transform="translate(3 -48)" fill="#fff" opacity="0"/>`;
   if (L.prop === 'map') s += `<g class="pMap" opacity="0"><rect x="-18" y="-44" width="36" height="22" rx="2" fill="#f3e4c8" stroke="#b9a37f"/><path d="M-12 -36 q6 -4 10 1 t9 3 M-10 -28 q8 2 16 -2" stroke="#7a6450" stroke-width="1" fill="none"/><circle cx="8" cy="-31" r="1.6" fill="#c0504a"/></g>`;
+  if (L.prop === 'book') s += `<g class="pBook" opacity="0"><path d="M-17 -42 L0 -38.5 L17 -42 L17 -22 L0 -18.5 L-17 -22Z" fill="#7a3e48"/><path d="M-15 -40 L0 -37 L0 -21 L-15 -24Z M15 -40 L0 -37 L0 -21 L15 -24Z" fill="#fbf3e2"/><path d="M-12 -35 l9 1.8 M-12 -31 l9 1.8 M-12 -27 l7 1.4 M3 -33.2 l9 -1.8 M3 -29.2 l9 -1.8" stroke="#b9a37f" stroke-width=".8"/><path class="pPage" d="M0 -37 L14.5 -40 L14.5 -24 L0 -21Z" fill="#fffaf0" stroke="#d9c3a0" stroke-width=".6"/></g>`;
   if (L.acc === 'brooch') s += `<circle cx="-18" cy="-50" r="3.8" fill="#e8a93c"/><circle cx="-18" cy="-50" r="1.6" fill="#fff3c4"/><path class="pGlint" d="${SPARK}" transform="translate(-15 -53)" fill="#fff" opacity="0"/>`;
   s += `<g class="pHandL"><circle cx="-31" cy="-24" r="8.5" fill="${mitt}"/></g>`;
   s += `<g class="pHead"><g transform="translate(0 -90) scale(1.32) translate(0 78)">${headSVG(L)}</g></g>`;
-  s += `<g class="pHandR"><circle cx="31" cy="-24" r="8.5" fill="${mitt}"/>${L.prop === 'stone' ? `<g class="pStone" opacity="0"><ellipse cx="29" cy="-31" rx="5" ry="3.6" fill="#8d8a84"/><ellipse cx="28" cy="-32.2" rx="2" ry="1.1" fill="#b8b4ac"/></g>` : ''}${L.watch ? `<g class="pWatch" opacity="0"><path d="M31 -32 q6 -6 10 2" stroke="#c99a3a" stroke-width="1.2" fill="none"/><circle cx="31" cy="-36" r="5" fill="#e8a93c"/><circle cx="31" cy="-36" r="3.4" fill="#fff8e1"/><path d="M31 -36 v-2.4 M31 -36 h2" stroke="#3a2a1e" stroke-width=".8"/></g>` : ''}</g>`;
+  s += `<g class="pHandR"><circle cx="31" cy="-24" r="8.5" fill="${mitt}"/>${L.prop === 'lens' ? `<g class="pLens" opacity="0"><path d="M31 -31 L31 -21" stroke="#7a4e2e" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="-37" r="6.2" fill="#dff1f7" fill-opacity=".55" stroke="#b07a22" stroke-width="1.8"/><path d="M28 -40 q2 -2 4 -1.6" stroke="#fff" stroke-width="1" fill="none"/></g>` : ''}${L.prop === 'stone' ? `<g class="pStone" opacity="0"><ellipse cx="29" cy="-31" rx="5" ry="3.6" fill="#8d8a84"/><ellipse cx="28" cy="-32.2" rx="2" ry="1.1" fill="#b8b4ac"/></g>` : ''}${L.watch ? `<g class="pWatch" opacity="0"><path d="M31 -32 q6 -6 10 2" stroke="#c99a3a" stroke-width="1.2" fill="none"/><circle cx="31" cy="-36" r="5" fill="#e8a93c"/><circle cx="31" cy="-36" r="3.4" fill="#fff8e1"/><path d="M31 -36 v-2.4 M31 -36 h2" stroke="#3a2a1e" stroke-width=".8"/></g>` : ''}</g>`;
   s += `<g class="pPuff" opacity="0"><circle cx="30" cy="-128" r="10" fill="#fffdf6" stroke="#e0cda8"/><text x="30" y="-123.5" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="14" fill="#7a6450">?</text></g>`;
   s += `</g></g>`;
   return s;
@@ -161,8 +167,10 @@ const SCENES = {
   gaslight:{base:'#a99a94', road:'#8a8178', curb:'#b9ad9c', walk:'#d6c7ae', vehicles:['cab']},
   printers:{base:'#cdb08a', road:'#9b8f7c', curb:'#b8a88e', walk:'#d9c7a5', vehicles:['cart','cab']}
 };
+const sceneDef = n => SCENES[n] || ART.scenes[n] || SCENES.main;
 const winLights = pts => `<g class="lit" fill="#ffd27a">${pts.map(([x, y, w = 6, h = 7]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</g>`;
 function streetSVG(sc) {
+  if (ART.scenes[sc]) return ART.scenes[sc].street();
   if (sc === 'jazz') return `<path d="M20 46 L204 54" stroke="#3a2e2a" stroke-width=".8"/>
     <rect class="b" x="22" y="74" width="34" height="56"/><rect class="bd" x="21" y="71" width="36" height="4"/>
     <path d="M66 58 V46 M78 58 V46" stroke="#3a2e2a" stroke-width="1.2"/><rect x="64" y="36" width="16" height="12" rx="3" fill="#7a5a44"/><path d="M63 37 L72 30 L81 37Z" fill="#5a4030"/>
@@ -197,6 +205,7 @@ function streetSVG(sc) {
     ${winLights([[30,92],[42,92],[30,106],[64,76],[80,76],[64,88],[104,98],[132,80],[148,80],[132,94],[156,94],[176,96],[190,96],[176,110]])}`;
 }
 function frontSVG(sc) {
+  if (ART.scenes[sc]) return ART.scenes[sc].front ? ART.scenes[sc].front() : '';
   if (sc === 'gaslight') return `<rect x="187" y="112" width="2.4" height="40" fill="#2a2622"/><path d="M184 112 L192.4 112 L190.8 104 L185.6 104Z" fill="#2a2622"/><circle class="lit" cx="188.2" cy="108" r="9" fill="url(#glowG)"/><rect class="glow" x="186" y="105" width="4.4" height="6" fill="#ffe7a8"/>`;
   if (sc === 'printers') return `<rect x="30" y="118" width="2" height="34" fill="#3a2e2a"/><path d="M27 118 h8 l-1 -7 h-6z" fill="#3a2e2a"/><circle class="lit" cx="31" cy="115" r="8" fill="url(#glowG)"/><rect class="glow" x="29.2" y="112" width="3.6" height="5" fill="#ffd27a"/>`;
   return '';
@@ -204,6 +213,7 @@ function frontSVG(sc) {
 const HORSE = `<ellipse cx="0" cy="-14" rx="13" ry="6.5" fill="#7a5236"/><path d="M9 -17 L17 -28 L24 -26 L22 -22 L15 -15Z" fill="#7a5236"/><path d="M-12 -17 q-6 3 -4 9" stroke="#4a3022" stroke-width="2" fill="none"/>
   <path d="M-8 -9 V0 M-3 -9 V0 M5 -9 V0 M9 -9 V0" stroke="#5a3a26" stroke-width="2"/><circle cx="19" cy="-25.5" r=".9" fill="#2a1c14"/>`;
 function vehicleSVG(kind) {
+  if (ART.vehicles[kind]) return ART.vehicles[kind].svg();
   const col = pickR(['#5fa8a0','#e7a33e','#c8553d','#8fb3d9','#f0d9a0']);
   switch (kind) {
     case 'oldcar': { const c = pickR(['#2a2622','#3d5a4a','#5a2f3a']); return `<path d="M-20 -3 V-10 H-12 L-10 -19 H8 L10 -10 H20 V-3Z" fill="${c}"/><rect x="-8" y="-17" width="8" height="6" fill="#dff1f7"/><rect x="2" y="-17" width="6" height="6" fill="#dff1f7"/><circle cx="-12" cy="0" r="4.2" fill="none" stroke="#2a2622" stroke-width="1.8"/><circle cx="12" cy="0" r="4.2" fill="none" stroke="#2a2622" stroke-width="1.8"/><path d="M-12 -4 V4 M-16 0 H-8 M12 -4 V4 M8 0 H16" stroke="#2a2622" stroke-width=".7"/>`; }
@@ -248,7 +258,7 @@ function memory4(lit, cls) { const on = i => lit >= i ? ' on' : '';
     <path d="M23 78 Q27 74.5 31 78" stroke="#ffd27a" stroke-width="1" fill="none"/><rect x="20" y="86" width="9" height="4" fill="#f8f1e4"/><path d="M33 86 L38 79" stroke="#f8f1e4" stroke-width="1.2"/>
     <path d="M76 78 H112 L108 72 H80Z" fill="#2f5d62"/><rect x="80" y="86" width="30" height="12" fill="#9b6842"/><circle cx="95" cy="80" r="4.5" fill="#3d3550"/><path d="M87 92 Q87 85 95 85 Q103 85 103 92Z" fill="#3d3550"/>
     <path d="M89 74 L95 69 L101 74Z" fill="#2a1c24" transform="rotate(-18 95 72) translate(1 -3)"/><path d="M102 86 L104 77" stroke="#3d3550" stroke-width="2.4" stroke-linecap="round"/><path d="M91 78 Q95 74.5 99 78" stroke="#9cc4ee" stroke-width="1" fill="none"/></g>`; }
-function memoryArt(ch, lit, cls = 'mp') { return [memory1, memory2, memory3, memory4][(ch || 1) - 1](lit, cls); }
+function memoryArt(ch, lit, cls = 'mp') { const f = [memory1, memory2, memory3, memory4][(ch || 1) - 1] || ART.memories[ch]; return f ? f(lit, cls) : ''; }
 
 /* ---------- the stage ---------- */
 let root, svgEl, els = {}, lastT = null;
@@ -273,7 +283,7 @@ function stageSVG() {
    <circle id="sun" cx="60" cy="60" r="10" fill="#fff3c4" opacity=".95"/>
    <g id="balloons"></g>
    <g id="bld"></g>
-   <rect id="road" x="20" y="128" width="184" height="12" fill="#9a9084"/><rect id="curb" x="20" y="126" width="184" height="3" fill="#cdbca2"/>
+   <rect id="road" x="20" y="128" width="184" height="12" fill="#9a9084"/><rect id="curb" x="20" y="126" width="184" height="3" fill="#cdbca2"/><g id="roadDeco"></g>
    <g id="cars"></g>
    <rect id="walk" x="20" y="140" width="184" height="14" fill="#e2cfae"/><g id="front"></g>
    <g id="walkers"></g>
@@ -310,9 +320,9 @@ function makePuppet(L, host, scale = 1) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.innerHTML = puppetSVG(L); host.appendChild(g);
   const q = c => g.querySelector(c);
-  return {g, el:{root:q('.pRoot'), head:q('.pHead'), eyes:q('.pEyes'), happy:q('.pHappy'), mc:q('.pMouthC'), mo:q('.pMouthO'), hr:q('.pHandR'), hl:q('.pHandL'), hat:q('.pHat'), gog:q('.pGog'), glint:q('.pGlint'), watch:q('.pWatch'), puff:q('.pPuff'), glasses:q('.pGlasses'), stone:q('.pStone'), map:q('.pMap')},
+  return {g, el:{root:q('.pRoot'), head:q('.pHead'), eyes:q('.pEyes'), happy:q('.pHappy'), mc:q('.pMouthC'), mo:q('.pMouthO'), hr:q('.pHandR'), hl:q('.pHandL'), hat:q('.pHat'), gog:q('.pGog'), glint:q('.pGlint'), watch:q('.pWatch'), puff:q('.pPuff'), glasses:q('.pGlasses'), stone:q('.pStone'), map:q('.pMap'), book:q('.pBook'), page:q('.pPage'), lens:q('.pLens')},
     prop:L.prop || null, gogs:L.acc === 'goggles', specs:L.acc === 'glasses',
-    x:0, y:0, sc:scale, sx:1, sy:1, rot:0, oy:0, head:0, lx:0, ly:0, blink:1, happy:0, talk:0, hx:0, hy:0, lhx:0, lhy:0, hatY:0, hatRot:0, gog:0, glint:0, watch:0, puff:0, op:1, glassY:0, stone:0, map:0,
+    x:0, y:0, sc:scale, sx:1, sy:1, rot:0, oy:0, head:0, lx:0, ly:0, blink:1, happy:0, talk:0, hx:0, hy:0, lhx:0, lhy:0, hatY:0, hatRot:0, gog:0, glint:0, watch:0, puff:0, op:1, glassY:0, stone:0, map:0, book:0, page:0, lens:0,
     walking:false, phase:Math.random() * 6, nextBlink:now + rand(1, 3), busy:0, habit:null, nextHabit:0, kind:'person'};
 }
 function renderPuppet(p) {
@@ -334,6 +344,8 @@ function renderPuppet(p) {
   e.puff.setAttribute('opacity', p.puff.toFixed(2));
   if (e.glasses) e.glasses.setAttribute('transform', `translate(0 ${p.glassY.toFixed(2)})`);
   if (e.stone) e.stone.setAttribute('opacity', p.stone.toFixed(2));
+  if (e.book) { e.book.setAttribute('opacity', p.book.toFixed(2)); e.page.setAttribute('transform', `scale(${(1 - 2 * p.page).toFixed(3)} 1)`); }
+  if (e.lens) e.lens.setAttribute('opacity', p.lens.toFixed(2));
   if (e.map) { e.map.setAttribute('opacity', p.map.toFixed(2)); e.map.setAttribute('transform', `translate(0 -33) scale(${(0.4 + 0.6 * p.map).toFixed(2)} 1) translate(0 33)`); }
 }
 function updatePuppet(p, dt) {
@@ -355,7 +367,8 @@ async function runHabit(p) {
         for (let i = 0; i < 3; i++) { await tw(p, {hx:-22, hy:-11}, 140); await tw(p, {hx:-27, hy:-15}, 140); }
         p.glint = 0; tw(p, {glint:1}, 160).then(() => wait(260)).then(() => tw(p, {glint:0}, 300));
         await tw(p, {hx:0, hy:0, ly:0}, 360); break;
-      case 'eyewear': case 'goggles': // every Raman: fusses with their eyewear before looking closely
+      case 'eyewear': case 'goggles': // every Raman: fusses with their eyewear before looking closely (a hand lens, before spectacles)
+        if (p.prop === 'lens') { await tw(p, {hx:-22, hy:-53, lens:1}, 360); await tw(p, {head:-5, ly:1}, 240); await wait(900); await tw(p, {head:4, lx:1.2}, 300); await wait(500); await tw(p, {hx:0, hy:0, lens:0, head:0, ly:0, lx:0}, 380); break; }
         if (!p.gogs) { await tw(p, {hx:-24, hy:-58}, 320); await tw(p, {glassY:-1.6}, 140); await tw(p, {glassY:0}, 160); await tw(p, {hx:0, hy:0}, 300);
           await tw(p, {head:-6, ly:1}, 240); await wait(700); await tw(p, {head:0, ly:0}, 260); break; }
         await tw(p, {hx:-14, hy:-58}, 300); await tw(p, {gog:13}, 220, 'out'); await tw(p, {hx:0, hy:0}, 300);
@@ -371,6 +384,10 @@ async function runHabit(p) {
       case 'drum': // every Bell: taps out a rhythm on the counter
         for (let i = 0; i < 6; i++) { await tw(p, i % 2 ? {hy:6, lhy:-3} : {hy:-3, lhy:6}, 120, 'out'); }
         await tw(p, {hy:0, lhy:0, head:5}, 160); await tw(p, {head:-4}, 200); await tw(p, {head:0}, 200); break;
+      case 'pages': // every Reed: opens the family's little book and turns a page or two
+        await tw(p, {hx:-14, hy:-4, lhx:14, lhy:-4, book:1, ly:1.6, head:-4}, 340, 'out');
+        for (let i = 0; i < 2; i++) { await wait(700); await tw(p, {page:1}, 420); p.page = 0; }
+        await wait(600); await tw(p, {book:0, hx:0, hy:0, lhx:0, lhy:0, ly:0, head:0}, 320); break;
       case 'map': // every Finch: unrolls the family map for a look
         await tw(p, {hx:-12, hy:-8, lhx:12, lhy:-8}, 280); await tw(p, {map:1, ly:1.6}, 320, 'out'); await wait(1100);
         await tw(p, {head:6}, 220); await tw(p, {head:0}, 220); await tw(p, {map:0, ly:0}, 260); await tw(p, {hx:0, hy:0, lhx:0, lhy:0}, 280); break;
@@ -468,20 +485,23 @@ function spawnWalker() {
   tw(p, {x:dir > 0 ? 216 : 8}, rand(6500, 9500), 'lin').then(() => { walkers.splice(walkers.indexOf(p), 1); p.g.remove(); });
 }
 function spawnCar() {
-  const kind = pickR((SCENES[sceneName] || SCENES.main).vehicles), g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), dir = Math.random() < 0.5 ? 1 : -1;
+  const kind = pickR(sceneDef(sceneName).vehicles), g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), dir = Math.random() < 0.5 ? 1 : -1;
   g.innerHTML = `<g transform="scale(${dir} 1)">${vehicleSVG(kind)}</g>`;
   els.cars.appendChild(g);
-  const horse = kind === 'cab' || kind === 'cart', c = {x:dir > 0 ? -50 : 270};
-  const tick = () => { const bob = horse ? Math.abs(Math.sin(c.x * 0.35)) * -1.2 : 0; g.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(138 + bob).toFixed(1)})`); if (g.isConnected) requestAnimationFrame(tick); };
-  tick(); tw(c, {x:dir > 0 ? 270 : -50}, horse ? rand(7000, 9000) : kind === 'tram' ? rand(6000, 7500) : rand(3200, 4600), 'lin').then(() => g.remove());
+  const V = ART.vehicles[kind], horse = kind === 'cab' || kind === 'cart', c = {x:dir > 0 ? -50 : 270};
+  const tick = () => { const bob = V && V.bob ? V.bob(c.x, now) : horse ? Math.abs(Math.sin(c.x * 0.35)) * -1.2 : 0; g.setAttribute('transform', `translate(${c.x.toFixed(1)} ${((V && V.y || 138) + bob).toFixed(1)})`); if (g.isConnected) requestAnimationFrame(tick); };
+  tick(); tw(c, {x:dir > 0 ? 270 : -50}, V ? rand(V.ms[0], V.ms[1]) : horse ? rand(7000, 9000) : kind === 'tram' ? rand(6000, 7500) : rand(3200, 4600), 'lin').then(() => g.remove());
 }
-function spawnBalloon() {
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.innerHTML = `<path d="M0 14 C-9 13 -11 -2 -6 -7 C-3 -10 3 -10 6 -7 C11 -2 9 13 0 14Z" fill="#3f5fa0"/><path d="M-8 0 Q0 2 8 0 M-9 6 Q0 8 9 6" stroke="#e7a33e" stroke-width="1.2" fill="none"/><path d="M-2 14 L-2 18 M2 14 L2 18" stroke="#7a4e2e" stroke-width=".6"/><rect x="-3" y="18" width="6" height="3" fill="#7a4e2e"/>`;
+const BALLOON = {svg:() => `<path d="M0 14 C-9 13 -11 -2 -6 -7 C-3 -10 3 -10 6 -7 C11 -2 9 13 0 14Z" fill="#3f5fa0"/><path d="M-8 0 Q0 2 8 0 M-9 6 Q0 8 9 6" stroke="#e7a33e" stroke-width="1.2" fill="none"/><path d="M-2 14 L-2 18 M2 14 L2 18" stroke="#7a4e2e" stroke-width=".6"/><rect x="-3" y="18" width="6" height="3" fill="#7a4e2e"/>`,
+  every:[30, 50], ms:[22000, 30000], y:[50, 70], rise:30, scale:[0.6, 0.9], one:true};
+/* Something drifting across the sky: a balloon over Paris, gulls over a canal. Scenes name theirs as `flyer`. */
+function spawnFlyer(F) {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), dir = F.both && Math.random() < 0.5 ? -1 : 1;
+  g.innerHTML = `<g transform="scale(${dir} 1)">${F.svg()}</g>`;
   els.balloons.appendChild(g);
-  const c = {x:-10, y:rand(50, 70)}, s0 = rand(0.6, 0.9);
-  const tick = () => { g.setAttribute('transform', `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) scale(${s0})`); if (g.isConnected) requestAnimationFrame(tick); };
-  tick(); tw(c, {x:230, y:c.y - 30}, rand(22000, 30000), 'lin').then(() => g.remove());
+  const c = {x:dir > 0 ? -10 : 234, y:rand(F.y[0], F.y[1]), t:0}, s0 = rand(F.scale[0], F.scale[1]);
+  const tick = () => { const fy = F.flap ? Math.sin(now * F.flap + c.y) * 1.5 : 0; g.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(c.y + fy).toFixed(1)}) scale(${s0})`); if (g.isConnected) requestAnimationFrame(tick); };
+  tick(); tw(c, {x:dir > 0 ? 234 : -10, y:c.y - (F.rise || 0)}, rand(F.ms[0], F.ms[1]), 'lin').then(() => g.remove());
 }
 let nextWalker = 0, nextCar = 0, nextBalloon = 0, streetBusy = 1;
 
@@ -576,7 +596,8 @@ function frame(ts) {
   if (streetBusy > 0 && !document.hidden) {
     if (now > nextWalker) { nextWalker = now + rand(2.5, 6) / streetBusy; if (walkers.length < 3) spawnWalker(); }
     if (now > nextCar) { nextCar = now + rand(9, 16) / streetBusy; spawnCar(); }
-    if (sceneName === 'printers' && now > nextBalloon) { nextBalloon = now + rand(30, 50); if (!els.balloons.children.length) spawnBalloon(); }
+    const F = sceneName === 'printers' ? BALLOON : sceneDef(sceneName).flyer;
+    if (F && now > nextBalloon) { nextBalloon = now + rand(F.every[0], F.every[1]); if (!F.one || !els.balloons.children.length) spawnFlyer(F); }
   }
   for (const p of people) renderPuppet(p);
   for (const w of walkers) renderPuppet(w);
@@ -588,8 +609,9 @@ function frame(ts) {
 let sceneName = 'main', sceneHats = ['none'];
 function setScene(name, hats, ch) {
   if (MC.Sound) MC.Sound.setMood((MC.rules.ERAS[(ch || 1) - 1] || {}).mood || name);
-  sceneName = SCENES[name] ? name : 'main'; sceneHats = hats || ['none'];
+  sceneName = SCENES[name] || ART.scenes[name] ? name : 'main'; sceneHats = hats || ['none'];
   els.bld.innerHTML = streetSVG(sceneName); els.front.innerHTML = frontSVG(sceneName);
+  els.roadDeco.innerHTML = ART.scenes[sceneName] && ART.scenes[sceneName].roadDeco ? ART.scenes[sceneName].roadDeco() : '';
   els.cars.innerHTML = ''; els.balloons.innerHTML = '';
   els.memArt.innerHTML = memoryArt(ch, 0);
   lastT = null;
@@ -601,11 +623,12 @@ function setTime(t, open) {
   els.skyTop.setAttribute('stop-color', top); els.skyBot.setAttribute('stop-color', bot);
   els.sun.setAttribute('cx', (40 + t * 140).toFixed(1)); els.sun.setAttribute('cy', (50 + Math.abs(t - 0.45) * 70).toFixed(1));
   els.sun.setAttribute('fill', t > 0.9 ? '#f3ecd2' : '#fff3c4');
-  const SC = SCENES[sceneName] || SCENES.main, b = mix(SC.base, '#2f2740', t);
+  const SC = sceneDef(sceneName), b = mix(SC.base, '#2f2740', t);
   svgEl.querySelectorAll('#bld .b').forEach((r, i) => r.setAttribute('fill', shade(b, i % 2 ? -0.08 : 0.04)));
   svgEl.querySelectorAll('#bld .bd').forEach(r => r.setAttribute('fill', shade(b, -0.22)));
-  svgEl.querySelectorAll('#bld .lit, #front .lit').forEach(r => r.setAttribute('opacity', lit.toFixed(2)));
-  svgEl.querySelectorAll('#bld .glow, #front .glow').forEach(r => r.setAttribute('opacity', (0.35 + lit * 0.65).toFixed(2)));
+  svgEl.querySelectorAll('#bld .lit, #front .lit, #roadDeco .lit').forEach(r => r.setAttribute('opacity', lit.toFixed(2)));
+  svgEl.querySelectorAll('#bld .glow, #front .glow, #roadDeco .glow').forEach(r => r.setAttribute('opacity', (0.35 + lit * 0.65).toFixed(2)));
+  if (SC.tint) SC.tint(svgEl, t, lit);
   els.road.setAttribute('fill', mix(SC.road, '#4a4558', t)); els.curb.setAttribute('fill', mix(SC.curb, '#5a5468', t)); els.walk.setAttribute('fill', mix(SC.walk, '#6a6070', t * 0.8));
   els.lampGlow.setAttribute('opacity', (0.3 + lit * 0.6).toFixed(2));
   if (els.open !== undefined && els.signTxt.textContent !== (open ? 'Open' : 'Closed')) cue(open ? 'open' : 'close');
@@ -631,7 +654,7 @@ let lastDay = null, lastPhase = null, lastChapter = null;
 const Scene = {
   mount(host) {
     root = host; host.innerHTML = stageSVG(); svgEl = host.querySelector('svg');
-    for (const id of ['skyTop','skyBot','sun','bld','front','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
+    for (const id of ['skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
     const q = c => els.owl.querySelector(c);
     owl.el = {root:q('.oRoot'), head:q('.oHead'), eyes:q('.oEyes'), shut:q('.oShut'), wl:q('.oWingL'), wr:q('.oWingR'), zz:q('.oZz'), beak:q('.oBeak')};
     requestAnimationFrame(frame);
@@ -657,4 +680,6 @@ const Scene = {
   ready() { return queue; }
 };
 MC.Scene = Scene;
+/* Shared drawing helpers for the art files (used when they draw, after this file has loaded). */
+ART.lib = {shade, mix, crowdRow, winLights, HORSE, SPARK, part:(cls, i, lit) => `${cls} ${cls}${i}${lit >= i ? ' on' : ''}`};
 })();

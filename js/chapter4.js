@@ -13,7 +13,7 @@ MC.ERA4 = {ch:4, label:'1750 to 1815', scene:'printers', mood:'printers-row', cu
     'Paris, November 1783. In a crowded château garden, a great painted balloon strains at its ropes above a crackling fire.',
     'You stand at a little stall at the edge of the crowd, a quill in your hand, writing a sale into your ledger. At the next stall, a man in a tricorne hat is doing exactly the same.',
     "The ropes fall away, and two men rise over the rooftops of Paris. The man at the next stall tips his hat to you. \"Same as always,\" he says. You know that face. Marlowe. Even then."],
-   next:'That is the end of this test. Keep trading in Chapter 4 as long as you like.'},
+   next:"Whenever you're ready, your window will open onto 1600 to 1750."},
   arrive:['Hoo. Good morning. Mind the ink.',
    "Overnight the street turned to cobbles and printing presses: pamphlets pasted on every wall, lanterns on iron brackets, and a balloon drifting over the rooftops. It's 1789 out there, and everyone is arguing about something.",
    'Your memories keep running backward: 1969, 1927, 1851. The next one is older still. Bring me three echoes from the 1780s.'],

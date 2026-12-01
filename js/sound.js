@@ -24,6 +24,7 @@ const CUES = {
   lamp: 'the gas lamp lighting',
   watch: 'the pocket watch being wound',
   quill: 'a quill scratching',
+  spyglass: 'a brass spyglass sliding open',
   equip: 'a keepsake set on the counter',
   window: 'the window opening onto a new era',
 };

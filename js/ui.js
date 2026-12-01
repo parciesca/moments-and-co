@@ -92,7 +92,7 @@ function renderPrep() {
   const onward = S.arch.done && next ? `<div class="onward"><b>Your window is ready to open onto ${esc(next.label)}.</b><p>Stay as long as you like: your regulars still have stories to finish here.</p><button type="button" class="btn pri" data-a="onward">Open the window</button></div>` : '';
   const tip = !S.arch.done && ev.spec.k === 'decade' && ev.spec.v === g.decade && xpool ? `<p class="tip">Today's street fits the Archivist's ${g.decade}s. Fill the window display to put more of them on your stall.</p>` : '';
   const quill = R.has('quill') ? `<div class="perkline"><b>The Quill.</b> ${S.quill ? `${card(S.quill)}<button type="button" class="linkbtn" data-a="quillpick">Choose another</button>` : `Choose one fragment to put on your stall today. <button type="button" class="linkbtn" data-a="quillpick">Choose</button>`}</div>` : '';
-  return `<section class="sheet">${onward}<h2>Good morning</h2>${counter()}
+  return `<section class="sheet">${onward}<h2>Good morning</h2>${counter()}${spyglass()}
    <div class="street" style="--ev:${ev.color}"><b>On the street: ${esc(ev.name)}</b><p>${esc(ev.desc)} Wares that fit earn 2 extra hours.</p>${expect.length ? `<p class="also">Expected today</p><ul>${expect.join('')}</ul>` : ''}</div>
    ${tip}<h3>Fill your stall</h3><p class="lead">Choose how many of your ${S.slots} slots come from each shelf. You'll see what you drew when you open.</p>${quill}
    <div class="panel">${rows}<div class="slots" aria-label="${R.allocSum()} of ${S.slots} slots set">${slots.join('')}<em>${R.allocSum()} of ${S.slots}</em></div></div>${peeked}</section>`;
@@ -115,6 +115,14 @@ function renderShop() {
   const grid = sh.stall.map((w, i) => card(w.id, {action:'sel', arg:i, sel:c.sel === i, sold:w.sold, lit:c.bought === i || c.sold === i || (glow && !w.sold && glow.test(FX[w.id])), street:true})).join('');
   const lamp = R.has('lamp') && !S.lampUsed && !c.done && c.spec ? ' <button type="button" class="linkbtn" data-a="lamp">Light the gas lamp</button>' : '';
   return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? 'Tap a ware to offer in trade.' : 'Tap a ware, then Offer.') : 'Tap any ware to read about it.'}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
+}
+/* The Spyglass: the day's first two shoppers, seen while the stall is still being set. */
+function spyglass() {
+  if (!R.has('spyglass')) return '';
+  if (!S.spyLooked) return `<div class="perkline"><b>The Spyglass.</b> See what the day's first two shoppers will ask for. <button type="button" class="linkbtn" data-a="spy">Look through it</button></div>`;
+  const say = sp => sp.k === 'life' ? `something from their own lifetime, ${sp.b} to ${sp.v}` : sp.k === 'future' ? `something from their future, after ${sp.v}` : R.buildReq(sp).text;
+  const v = R.spyglassView();
+  return `<div class="perkline"><b>The Spyglass.</b> ${v.length ? `Through the glass:<ul class="spy">${v.map(q => `<li>Customer ${q.at}, <b>${esc(q.name)}</b> (${esc(q.from)}), wants ${esc(say(q.spec))}.</li>`).join('')}</ul>` : 'No shoppers with requests in sight today.'}</div>`;
 }
 /* Keepsakes: one from each memory. The counter holds 2 a day through Chapter 5, then 3. */
 const SHORT = {peek:'See what comes next off a shelf', watch:'Swap one unsold ware for another', lamp:'Light up every ware that fits a request', quill:'Choose one ware for the stall yourself'};
@@ -167,14 +175,14 @@ function renderModal() {
     <p>I'll come down from my shelf each day for an echo from the ${R.ERA().goal.decade}s. Bring me ${R.ERA().goal.n}, and we'll wake your first memory.</p>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>');
   if (S.modal === 'memory') h = letter(m.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(m.title)}, ${esc(m.date)}">${Scene.memoryArt(S.chapter, 3, 'mm')}</svg></div>
     <p class="memdate">${esc(m.date)}</p>${m.lines.map((l, i) => `<p class="memory" style="animation-delay:${0.4 + i * 1.1}s">${esc(l)}</p>`).join('')}
-    <div class="perkbox" style="animation-delay:${0.4 + m.lines.length * 1.1}s"><b>Keepsake found: ${esc(m.perkName)}.</b> ${esc(m.perkText)}${R.choosing() ? ' It goes on your counter tomorrow morning.' : ''}</div><p class="dc">${esc(m.next)}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the counter</button>', 'memletter');
+    ${m.perk ? `<div class="perkbox" style="animation-delay:${0.4 + m.lines.length * 1.1}s"><b>Keepsake found: ${esc(m.perkName)}.</b> ${esc(m.perkText)}${R.choosing() ? ' It goes on your counter tomorrow morning.' : ''}</div>` : ''}<p class="dc">${esc(R.ERAS[S.chapter] ? m.next : `That's as far back as the window goes for now. Keep trading in Chapter ${S.chapter} as long as you like.`)}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the counter</button>', 'memletter');
   if (S.modal === 'summary') { const sh = S.shop;
     const br = sh.brightened.length ? `<p>Glowing brighter: ${sh.brightened.map(id => `<b>${esc(FX[id].name)}</b> (+${R.shine(id)})`).join(', ')}.</p>` : '';
     h = letter(`Day ${S.day} is done`, `<p>${sh.soldOut ? 'You sold out before the last customers arrived. ' : ''}You sold ${sh.sales} ${sh.sales === 1 ? 'echo' : 'echoes'} and earned <b>${R.hrs(sh.earned)}</b>${sh.tips ? `, including ${R.hrs(sh.tips)} in tips` : ''}.${sh.street ? ` The ${esc(S.event.name)} added ${R.hrs(sh.street)}.` : ''}</p>${br}<p>Overnight, every echo drifts back to its shelf.</p>`, '<button type="button" class="btn pri" data-a="market">To the evening market</button>'); }
   if (S.modal === 'chapter') { const e = R.ERA();
     h = letter('The window has changed', `${e.arrive.map(t => `<p>${esc(t)}</p>`).join('')}
     <h4>New in Chapter ${S.chapter}</h4><ul>${DECKS.filter(d => d.ch === S.chapter).map(d => `<li>A new shelf: ${esc(d.name)}.</li>`).join('')}
-    <li>Fragments from ${esc(e.label)} join the market.</li>${e.eraPacks ? '<li>Era packs join the evening market: three fragments from any one era.</li>' : ''}<li>Your regulars' families have been coming here longer than you'd think.</li>
+    <li>Fragments from ${esc(e.label)} join the market.</li>${e.eraPacks ? '<li>Era packs join the evening market: three fragments from any one era.</li>' : ''}<li>Your regulars' families have been coming here longer than you'd think.</li>${(e.news || []).map(t => `<li>${esc(t)}</li>`).join('')}
     ${e.local ? `<li>Locals from ${e.local.year} ask for things relative to their own time.</li>` : ''}${e.slotBonus ? '<li>One more stall slot.</li>' : ''}<li>${e.customers} customers a day.</li></ul>
     <h4>A welcome crate for your shelves</h4><div class="mkgrid">${(S.crate || []).map(id => card(id)).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>'); }
   if (S.modal === 'quill') h = letter('The Quill', `<p>Choose one fragment to put on today's stall. It takes one of your slots.</p>` +
@@ -193,10 +201,10 @@ function renderModal() {
     <textarea class="code" id="codein" rows="6" aria-label="Paste a save code" placeholder="MC1.…">${esc(codeDraft)}</textarea>${codeCheck && codeCheck.why ? `<p class="err">${esc(codeCheck.why)}</p>` : ''}
     ${codeCheck && codeCheck.ok ? `<p class="okline">Found <b>Chapter ${codeCheck.state.chapter}, Day ${codeCheck.state.day}</b>: ${codeCheck.state.hours} hours and ${Object.values(codeCheck.state.owned).reduce((a, b) => a + b.length, 0)} fragments. Load it in place of this shop?</p>` : ''}`,
     `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
-  if (S.modal === 'menu') h = letter('Moments & Co.', `<p>A test of the animated game, Chapters 1 to 4. Your progress is saved in this browser.</p>
+  if (S.modal === 'menu') h = letter('Moments & Co.', `<p>A test of the animated game, Chapters 1 to ${R.ERAS.length}. Your progress is saved in this browser.</p>
     <h4>Save codes</h4><p class="dc">${R.canCode() ? 'Keep a copy of your shop as a block of text, and paste it back on any device.' : 'Save codes are ready each morning and at the evening market.'}</p>
     <div class="jump"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
-    <h4>Test shortcuts</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${[1, 2, 3, 4].map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div>`,
+    <h4>Test shortcuts</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div>`,
     `<button type="button" class="btn" data-a="reset">${confirmReset ? 'Yes, start over' : 'Start over'}</button><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="close">Back</button>`);
   $('modal').innerHTML = h;
   document.body.classList.toggle('locked', !!h);
@@ -249,6 +257,7 @@ function onClick(e) {
     case 'onward': MC.Sound.cue('window'); R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
     case 'jump': if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
     case 'quillpick': S.modal = 'quill'; break;
+    case 'spy': if (R.has('spyglass')) { S.spyLooked = true; MC.Sound.cue('spyglass'); } break;
     case 'equip': R.equip(v); MC.Sound.cue('equip'); break;
     case 'code':
       if (!R.canCode()) break;
@@ -306,6 +315,7 @@ function boot() {
   addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) playerScrolled(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && R.S.modal && !['summary', 'memory'].includes(R.S.modal)) { R.S.modal = null; render(); } });
   render();
+  MC.UI = {render};
 }
 boot();
 })();

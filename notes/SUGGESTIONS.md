@@ -75,7 +75,7 @@ As it stands, two stray taps ("Chapter 3", then "Yes, start") replace a whole sh
 ### 8. Threads through time
 **What:** the collection also groups fragments by tags that run through all of history. A thread lights one bead for each era you've collected, and a full thread earns a kind word from the owl rather than a new power. The data is already there: book, voyage, discovery, building, peace, invention, trade, women and medicine all appear in fragments from all ten eras ("book" alone tags 98 fragments).
 
-**Why:** connections across the centuries make history a story rather than a list, and they reward curiosity without testing anyone. Kitfox's essay on coziness warns that rewards from outside the game can undermine the coziness, which is why the prize is only a kind word.
+**Why:** connections across the centuries make history a story rather than a list, and they reward curiosity without testing anyone. Kitfox's essay on coziness warns that extrinsic rewards (prizes for doing something, rather than the pleasure of doing it) undermine coziness, which is why the prize is only a kind word.
 
 **Effort:** medium. **Touches:** D-04 (requests can test any property), D-37 (no new keepsake) and issue #3 (a thread is a ready-made theme for themed replays).
 
@@ -105,7 +105,7 @@ As it stands, two stray taps ("Chapter 3", then "Yes, start") replace a whole sh
 
 **Why:** endless mode is light on purpose, but after a few weeks it has no goals at all. A gentle, optional goal keeps it worth opening without adding pressure.
 
-**Effort:** medium. **Touches:** D-55 (the owl dozes; this wakes her sometimes), D-35 (three echoes) and issue #3 (it shares the code for themes).
+**Effort:** medium. **Touches:** it would change D-55 a little (there the owl dozes for good; this wakes her now and then), D-35 (three echoes) and issue #3 (it shares the code for themes).
 
 ## Long term
 

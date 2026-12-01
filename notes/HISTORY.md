@@ -168,6 +168,17 @@ He also caught a shopper whose personal line didn't connect to their request. Th
 
 Gary scheduled the overnight build for midnight, with follow-up runs at 2, 4 and 6 a.m., and asked for this history so the repo keeps the paper trail. The decisions are numbered in [DECISIONS.md](DECISIONS.md), and open work became GitHub issues #1–#6: the sound pass, hosting with a home-screen install, themed replays, reviewing the overnight writing, a real-phone playtest, and the owl's pacing.
 
+## Night of Nov 30 – Dec 1: Chapters 5 to 10 and the ending
+
+The first scheduled run (from midnight Central) built all four milestones of the brief, one after another, publishing after each:
+
+- **Chapter 5** (1600–1750), an Amsterdam canal market in 1686: the Ideas & Beliefs shelf, a new family of regulars (the Reeds, scholars who carry a little book with a question in it: where does a moment go when it's over?), the Spyglass, and the Frost Fair on the frozen Thames. The art moved into one file per chapter (`js/artN.js`).
+- **Chapters 6 and 7**: a workshop street in Florence (the Compass, landmark packs) and a caravanserai on the Silk Road (the Wax Seal, requests with three properties).
+- **Chapters 8 and 9**: the booksellers' market of Baghdad (the Astrolabe, echoes up to +4) and a Roman forum (the Bronze Coin). The owl now asks by the century, and years before the common era read "270 BCE".
+- **Chapter 10 and the ending**: a riverside bazaar on the Euphrates, the blue gate of Babylon, then the first market at Uruk, the choice (buy your history back or keep the shop open), the families' heirlooms on the counter, the credits ("For Kirsten."), and an endless mode where the window shows a different era each day.
+
+Every family appears in every chapter, Marlowe's hints grow more certain, and each chapter takes about 5 to 7 simulated days. The morning report is [overnight-report.md](overnight-report.md); the decisions made along the way are D-42 to D-56.
+
 ---
 
 ## Published versions so far
@@ -180,3 +191,7 @@ Gary scheduled the overnight build for midnight, with follow-up runs at 2, 4 and
 | Nov 30 19:45 | Animated Chapters 1–4 | version 1796089186 |
 | Nov 30 20:05 | Scrolling that follows the story, shopper lines rewritten | version 1796090708 |
 | Nov 30 20:47 | Save codes, keepsake counter, tags, 8-slot stall, sound cues | version 1796093229 |
+| Dec 1 00:25 | Chapter 5: Amsterdam, the Scholar, the Spyglass | version 1796106312 |
+| Dec 1 00:41 | Chapters 6 and 7: Florence, the Silk Road | version 1796107270 |
+| Dec 1 00:58 | Chapters 8 and 9: Baghdad, Rome; centuries and BCE years | version 1796108271 |
+| Dec 1 01:19 | Chapter 10, the finale, the credits and endless mode | version 1796109578 |

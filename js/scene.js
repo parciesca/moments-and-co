@@ -260,7 +260,7 @@ function memory4(lit, cls) { const on = i => lit >= i ? ' on' : '';
     <path d="M23 78 Q27 74.5 31 78" stroke="#ffd27a" stroke-width="1" fill="none"/><rect x="20" y="86" width="9" height="4" fill="#f8f1e4"/><path d="M33 86 L38 79" stroke="#f8f1e4" stroke-width="1.2"/>
     <path d="M76 78 H112 L108 72 H80Z" fill="#2f5d62"/><rect x="80" y="86" width="30" height="12" fill="#9b6842"/><circle cx="95" cy="80" r="4.5" fill="#3d3550"/><path d="M87 92 Q87 85 95 85 Q103 85 103 92Z" fill="#3d3550"/>
     <path d="M89 74 L95 69 L101 74Z" fill="#2a1c24" transform="rotate(-18 95 72) translate(1 -3)"/><path d="M102 86 L104 77" stroke="#3d3550" stroke-width="2.4" stroke-linecap="round"/><path d="M91 78 Q95 74.5 99 78" stroke="#9cc4ee" stroke-width="1" fill="none"/></g>`; }
-function memoryArt(ch, lit, cls = 'mp') { const f = [memory1, memory2, memory3, memory4][(ch || 1) - 1] || ART.memories[ch]; return f ? f(lit, cls) : ''; }
+function memoryArt(ch, lit, cls = 'mp') { const f = (typeof ch === 'number' && [memory1, memory2, memory3, memory4][(ch || 1) - 1]) || ART.memories[ch]; return f ? f(lit, cls) : ''; }
 
 /* ---------- the stage ---------- */
 let root, svgEl, els = {}, lastT = null;
@@ -476,7 +476,7 @@ async function toFrame(x, y, part) {
   const tick = () => { fl.setAttribute('opacity', f.o.toFixed(2)); if (f.o > 0.001 || f.run) requestAnimationFrame(tick); };
   f.run = true; tick(); await tw(f, {o:0.85}, 180); lightMemory(part); await tw(f, {o:0}, 700); f.run = false;
 }
-function lightMemory(n) { for (let i = 1; i <= 3; i++) { const g = svgEl.querySelector(`#memFrame .mp${i}`); if (g) g.classList.toggle('on', n >= i); } }
+function lightMemory(n) { for (let i = 1; i <= 4; i++) { const g = svgEl.querySelector(`#memFrame .mp${i}`); if (g) g.classList.toggle('on', n >= i); } }
 
 /* life passing the window */
 const walkers = [];
@@ -663,15 +663,16 @@ const Scene = {
   },
   /* Called after every render with the game state. */
   sync(S) {
-    if (S.chapter !== lastChapter) { const E = MC.rules.ERA(); lastChapter = S.chapter; setScene(E.scene, E.hats, S.chapter); }
+    { const E = MC.rules.ERA(), endless = MC.rules.endlessOn(), key = E.ch + (endless ? 'e' : '');
+      if (key !== lastChapter) { lastChapter = key; setScene(E.scene, E.hats, endless ? 11 : E.ch); } }
     let t = 0.04, open = false, c = null;
     if (S.phase === 'shop') { t = 0.05 + 0.85 * S.shop.ci / S.shop.queue.length; open = true; c = S.shop.cur; }
     if (S.phase === 'closed') t = 0.92;
     if (S.phase === 'market') t = 1;
     setTime(t, open);
     setEvent(S.phase === 'prep' || S.phase === 'shop' ? S.event : null);
-    owl.mode = S.phase === 'closed' || S.phase === 'market' ? 'doze' : 'awake';
-    if (S.arch) lightMemory(S.arch.given.length - (Scene.pendingMemory ? 1 : 0));
+    owl.mode = S.phase === 'closed' || S.phase === 'market' || MC.rules.endlessOn() ? 'doze' : 'awake';
+    if (S.arch) lightMemory(MC.rules.endlessOn() ? 4 : S.arch.given.length - (Scene.pendingMemory ? 1 : 0));
     if (S.phase === 'prep' && lastDay !== null && S.day !== lastDay) tearCalendar();
     lastDay = S.day; lastPhase = S.phase;
     setCustomer(c);

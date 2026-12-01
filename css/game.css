@@ -179,3 +179,6 @@ textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;wo
 .landmark{position:absolute;right:6px;top:10px;font:600 10.5px var(--round);color:#7a4e2e;background:#fff1c9;border:1px solid var(--brass);border-radius:6px;padding:0 5px}
 .coinon{color:#9a6a1a;font-weight:800}
 .bce{font-size:.56em;letter-spacing:.02em}
+.credletter .credits{text-align:center;padding:10px 0 4px}.credletter .credits p{margin:10px 0}.credletter .ded{font:600 24px var(--round);color:#ffd27a}
+.credletter h3{text-align:center}
+.memart .mm4{animation-delay:3.4s}

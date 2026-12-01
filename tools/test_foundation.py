@@ -66,7 +66,7 @@ async def main():
         # an old v2 save with the Chapter 3 bonus slot
         await pg.evaluate("() => { const s = JSON.parse(JSON.stringify(MC.rules.S)); s.v = 2; s.slots = 9; s.slotsBought = 3; delete s.equipped; localStorage.setItem('moments-and-co-anim-v1', JSON.stringify(s)); }")
         await pg.reload(); await pg.wait_for_timeout(400)
-        ok["old save keeps 8 slots"] = await pg.evaluate("() => MC.rules.S.v === 4 && MC.rules.S.slots === 8 && Array.isArray(MC.rules.S.owned.I)")
+        ok["old save keeps 8 slots"] = await pg.evaluate("() => MC.rules.S.v === MC.rules.newGame().v && MC.rules.S.slots === 8 && Array.isArray(MC.rules.S.owned.I)")
         for k, v in ok.items(): print(('PASS' if v else 'FAIL'), k)
         print('cues', sorted(set(cues)))
         print('errors', errs)

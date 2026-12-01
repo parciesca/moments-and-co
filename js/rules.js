@@ -42,7 +42,11 @@ function periodLabel(u, v) {
 const goalSpec = (e = ERA()) => e.goal.decade != null ? {k:'decade', v:e.goal.decade} : {k:e.goal.unit, v:e.goal.v};
 const goalLabel = (e = ERA()) => periodLabel(goalSpec(e).k, goalSpec(e).v);
 const goalTest = (f, e = ERA()) => periodOf(f.year, goalSpec(e).k) === goalSpec(e).v;
-const ERA = () => ERAS[S.chapter - 1];
+/* Endless mode starts the morning after the finale: the window then shows a different era's street each day. */
+const endlessOn = () => !!(S && S.endless && S.endlessFrom != null && S.day >= S.endlessFrom);
+const ERA = () => endlessOn() ? ERAS[(S.day - S.endlessFrom) % ERAS.length] : ERAS[S.chapter - 1];
+/* In endless mode the regulars drop in with short asks that can repeat forever. */
+const regStep = rid => endlessOn() ? MC.ENDLESS[rid] : REGS()[rid].steps[S.regs[rid] || 0];
 const unlocked = () => DECKS.filter(d => d.ch <= S.chapter);
 const inPlay = f => DK[f.deck].ch <= S.chapter && eraOf(f) <= S.chapter;
 const LIVE = () => LIB.filter(inPlay);
@@ -104,10 +108,10 @@ function themedSpec(ev, f) {
 /* ---------- state ---------- */
 const KEY = 'moments-and-co-anim-v1';
 function newGame() {
-  return {v:4, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
+  return {v:5, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
     phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), regTurn:0, merchant:0, merchantCh:0,
     arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
-    dayQueue:null, spyLooked:false, coinUsed:false, coinFor:null, astroUsed:false, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
+    dayQueue:null, spyLooked:false, coinUsed:false, coinFor:null, astroUsed:false, finale:null, ending:null, historyPrice:null, endless:false, endlessFrom:null, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
 function migrate(s) {
   if (s.v === 1) Object.assign(s, {v:2, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[]});
@@ -115,6 +119,8 @@ function migrate(s) {
   if (s.v === 2) Object.assign(s, {v:3, slots:Math.min(s.slots, 5 + (s.slotsBought || 0)), equipped:[]});
   /* v4: the Ideas & Beliefs shelf (Chapter 5) and the Spyglass's look ahead at the day. */
   if (s.v === 3) Object.assign(s, {v:4, dayQueue:null, spyLooked:false});
+  /* v5: the finale, the choice and endless mode. */
+  if (s.v === 4) Object.assign(s, {v:5, finale:null, ending:null, historyPrice:null, endless:false, endlessFrom:null});
   /* Every shelf exists in every save, even ones that open later. */
   s.owned = s.owned || {}; s.alloc = s.alloc || {};
   for (const d of DECKS) { if (!Array.isArray(s.owned[d.id])) s.owned[d.id] = []; if (s.alloc[d.id] == null) s.alloc[d.id] = 0; }
@@ -123,7 +129,7 @@ function migrate(s) {
   return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v >= 1 && s.v <= 4 && s.owned) return migrate(s); } catch (e) {} return null; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v >= 1 && s.v <= 5 && s.owned) return migrate(s); } catch (e) {} return null; }
 
 /* ---------- powers: every memory unlocks one; the counter holds 2 a day through Chapter 5, then 3 ---------- */
 const PERKS = () => Object.fromEntries(ERAS.filter(e => e.memory.perk).map(e => [e.memory.perk, {id:e.memory.perk, name:e.memory.perkName, text:e.memory.perkText, short:e.memory.perkShort, ch:e.ch}]));
@@ -173,7 +179,7 @@ async function readCode(text) {
     }
     const s = JSON.parse(new TextDecoder().decode(bytes));
     if (!s || !s.owned || !Number.isInteger(s.chapter) || !(s.v >= 1)) return {why:"That code didn't open properly. Copy the whole block and try again."};
-    if (s.v > 4 || s.chapter > ERAS.length) return {why:'That code comes from a newer version of the game. Reload the page and try again.'};
+    if (s.v > 5 || s.chapter > ERAS.length) return {why:'That code comes from a newer version of the game. Reload the page and try again.'};
     return {ok:true, state:migrate(s)};
   } catch (e) { return {why:"That code didn't open properly. Copy the whole block and try again."}; }
 }
@@ -244,7 +250,7 @@ function startPrep() {
 }
 function upcomingRegulars() {
   const order = regOrder(), out = [];
-  for (let i = 0; i < order.length && out.length < 2; i++) { const rid = order[(S.regTurn + i) % order.length]; if ((S.regs[rid] || 0) < REGS()[rid].steps.length) out.push(rid); }
+  for (let i = 0; i < order.length && out.length < 2; i++) { const rid = order[(S.regTurn + i) % order.length]; if (endlessOn() ? MC.ENDLESS && MC.ENDLESS[rid] : (S.regs[rid] || 0) < REGS()[rid].steps.length) out.push(rid); }
   return out;
 }
 /* The day's line of customers. The regulars' turn moves on only when the shop opens,
@@ -329,7 +335,7 @@ function arrive() {
       Object.assign(c, {name:MERCHANT.name, from:MERCHANT.from, look:{...MERCHANT.look, ...(ERA().merchantLook || {})}, habit:MERCHANT.habit, offer:two ? two[0] : pick(pool).id, offers:two});
     }
   }
-  if (q.type === 'regular' && (!q.rid || !REGS()[q.rid] || S.regs[q.rid] >= REGS()[q.rid].steps.length)) q.type = c.type = 'seeker';
+  if (q.type === 'regular' && (!q.rid || !REGS()[q.rid] || !regStep(q.rid))) q.type = c.type = 'seeker';
   if (q.type === 'archivist' && S.arch.done) q.type = c.type = 'seeker';
   if (c.type === 'browser') Object.assign(c, randomPerson(), {say:pick(MC.BROWSE)});
   else if (c.type === 'seeker') {
@@ -337,7 +343,7 @@ function arrive() {
     c.hint = c.spec.k === 'future' || c.spec.k === 'life' ? -1 : chooseHint(c.spec, personYear(c));
   } else if (c.type === 'regular') {
     const R = REGS()[q.rid];
-    Object.assign(c, {rid:q.rid, name:R.name, from:R.from, look:R.look, habit:MC.HABITS[q.rid], step:S.regs[q.rid], spec:R.steps[S.regs[q.rid]].spec});
+    Object.assign(c, {rid:q.rid, name:R.name, from:R.from, look:R.look, habit:MC.HABITS[q.rid], step:S.regs[q.rid] || 0, spec:regStep(q.rid).spec, endless:endlessOn()});
   } else if (c.type === 'archivist') {
     Object.assign(c, {name:'The Archivist', from:'an owl of no particular century', look:{owl:true}, spec:{k:'fresh', a:goalSpec(), ids:S.arch.given.slice()}});
   }
@@ -377,8 +383,8 @@ const knownBy = (sp, y) => sp.k === 'future' || sp.k === 'life' || (!laterThan(s
 function speech(c) {
   if (c.type === 'browser') return c.say;
   if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
-  if (c.type === 'regular') return REGS()[c.rid].steps[c.step].ask;
-  if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${yr(FX[id].year)})`, L = ERA().merchant, line = L[Math.min(S.merchantCh || 0, L.length - 1)];
+  if (c.type === 'regular') return c.endless ? MC.ENDLESS[c.rid].ask : REGS()[c.rid].steps[c.step].ask;
+  if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${yr(FX[id].year)})`, L = endlessOn() && S.ending && MC.ENDLESS_MERCHANT ? MC.ENDLESS_MERCHANT[S.ending] : ERA().merchant, line = endlessOn() ? pick(L) : L[Math.min(S.merchantCh || 0, L.length - 1)];
     return c.offers ? line.replace(/\{o\},?/, `${nm(c.offers[0])}, or my ${nm(c.offers[1])},`) : line.replace('{o}', nm(c.offer)); }
   if (c.type === 'archivist') { const g = ERA().goal; return S.arch.given.length === 0 ? ERA().archivist
     : `Hoo, hello again. Another echo from ${goalLabel()}, if you have one? A different one, please. That will make ${S.arch.given.length + 1} of ${g.n}.`; }
@@ -434,7 +440,8 @@ function act(a, arg) {
       c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
       const out = {kind:'sold', slot, tip:!!tip};
       if (c.type === 'seeker') c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : '');
-      if (c.type === 'regular') {
+      if (c.type === 'regular' && c.endless) c.msg = MC.ENDLESS[c.rid].thanks;
+      else if (c.type === 'regular') {
         const R = REGS()[c.rid], st = R.steps[c.step];
         S.regs[c.rid]++; c.msg = st.thanks;
         if (st.gift) { const g = giveGift(R.deck); if (g) c.gift = `A gift from ${R.name.split(' ')[0]}: ${g.name} (${yr(g.year)}) joins your ${DK[g.deck].short} shelf.`; }
@@ -445,7 +452,9 @@ function act(a, arg) {
         c.memLine = m.lines[Math.min(n, m.lines.length) - 1];
         c.msg = n >= g.n ? 'Hoo. That is the last one. Close your eyes a moment...' : `Hoo. Splendid. ${n} of ${g.n}. Something stirs...`;
         out.memory = n;
-        if (n >= g.n) { S.arch.done = true; if (!S.perks.includes(m.perk)) { S.perks.push(m.perk); S.newPerk = m.perk; } S.codeNudge = true; S.modal = 'memory'; out.memoryDone = true; }
+        if (n >= g.n) { S.arch.done = true; if (m.perk && !S.perks.includes(m.perk)) { S.perks.push(m.perk); S.newPerk = m.perk; } S.codeNudge = true; S.modal = 'memory'; out.memoryDone = true;
+          /* The last chapter's memory leads to the finale. */
+          if (ERA().finale && !S.finale) S.finale = 'ask'; }
       }
       return out; }
     case 'decline': {
@@ -496,6 +505,20 @@ function genMarket() {
   const hint = !S.arch.done && pool.find(f => goalTest(f));
   S.market = {singles:(hint ? [hint, ...pool.filter(f => f !== hint)] : pool).slice(0, n).map(f => f.id), hint:hint ? hint.id : null};
 }
+/* ---------- the finale: the first market, the choice, and the shop that stays open ---------- */
+/* Seeing the first market starts endless mode the next morning. The price of your history is set once, a few days' trading away. */
+function seeFinale() {
+  if (!S.historyPrice) S.historyPrice = Math.ceil((Math.max(0, S.hours) + 150) / 10) * 10;
+  if (!S.endless) { S.endless = true; S.endlessFrom = S.day + 1; }
+  if (S.finale === 'ask') S.finale = 'seen';
+}
+function choose(kind) {
+  if (S.ending) return false;
+  if (kind === 'buy') { if (S.hours < S.historyPrice) return false; S.hours -= S.historyPrice; S.ending = 'bought'; }
+  else if (kind === 'keep') S.ending = 'kept';
+  else return false;
+  S.finale = 'done'; return true;
+}
 /* The Astrolabe: once a day, turn it for a fresh set of singles at the market. */
 function turnAstrolabe() { if (S.phase !== 'market' || !has('astrolabe') || S.astroUsed) return false; S.astroUsed = true; genMarket(); return true; }
 const eraPackPool = n => unowned().filter(f => eraOf(f) === n);
@@ -522,6 +545,6 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
   PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since,
-  yr, periodOf, periodLabel, goalSpec, goalLabel, goalTest, turnAstrolabe,
+  yr, periodOf, periodLabel, goalSpec, goalLabel, goalTest, turnAstrolabe, endlessOn, seeFinale, choose,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

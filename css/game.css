@@ -152,6 +152,17 @@ button.card:active{transform:scale(.96)}
 .crow .y{font:600 16px var(--round)}
 .crow small{display:block;color:var(--soft);font-size:12.5px}
 
+/* tags on a ware, the keepsake counter, save codes */
+.tg{font-size:11px;line-height:1.25;color:var(--teal);font-weight:700;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.counter{margin:12px 0 4px}.counter h3{margin:0}.counter .dc{margin:2px 0 8px}
+.keeps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.keep{display:flex;flex-direction:column;gap:1px;text-align:left;padding:9px 11px;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel);color:var(--soft);font-size:12.5px;line-height:1.3;cursor:pointer}
+.keep b{font:600 15px var(--round);color:var(--ink)}
+.keep.on{border:1.5px solid var(--brass);background:#fff6df;color:var(--ink);box-shadow:0 0 0 3px var(--brass2) inset,0 0 14px rgba(242,193,78,.35)}
+div.keep{cursor:default}
+.keep:disabled{opacity:.55;cursor:not-allowed}
+textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#fffdf7;color:var(--ink);resize:vertical}
+.err{color:var(--coral);font-weight:700;font-size:14.5px}.okline{font-size:15px}
 /* Tall screens have room below the wares, so a ware's story opens there and nothing above it moves. */
 @media (min-height:900px){.sheet{display:flex;flex-direction:column}.sheet .stall{order:1}.sheet .detail{order:2;margin:12px 0 0}}
 /* Short screens: a little tighter, so the request and both rows of wares fit together. */

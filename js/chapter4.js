@@ -3,7 +3,7 @@ window.MC = window.MC || {};
 MC.HABITS.art = 'drum';
 MC.HABITS.exp = 'map';
 
-MC.ERA4 = {ch:4, label:'1750 to 1815', scene:'printers', customers:11, eraPacks:true,
+MC.ERA4 = {ch:4, label:'1750 to 1815', scene:'printers', mood:'printers-row', customers:11, eraPacks:true,
   hats:['tricorne','tricorne','mobcap','mobcap','bonnet','none','cap','sunhat'], goal:{decade:1780, n:3},
   local:{year:1789, jobs:["printer's apprentice",'pamphleteer','wigmaker','chimney sweep','bookseller','baker','coach driver','tailor','lamplighter','fishmonger']},
   merchantLook:{hat:'tricorne', hatColor:'#2a1c24'},

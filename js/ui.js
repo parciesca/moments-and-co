@@ -5,6 +5,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = id => document.getElementById(id);
 const glass = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h8M3 13h8M4 1c0 4 6 4 6 6s-6 2-6 6M10 1c0 4-6 4-6 6s6 2 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 let S, talkKey = null, holdMemory = false, confirmReset = false, confirmJump = null;
+let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null;
+const canShare = typeof navigator.share === 'function';
 
 /* The view follows the story on small screens: the stage when something happens,
    the request and the wares when it's time to choose. Any scroll by the player stops it. */
@@ -46,6 +48,7 @@ function showWhole(el) {
 function revealRequest(c) {
   clearTimeout(revealTimer);
   const asked = performance.now();
+  setTimeout(() => MC.Sound.cue('talk'), c.type === 'archivist' ? 1450 : 1100);
   revealTimer = setTimeout(() => {
     const S = R.S;
     if (userAt > asked || S.modal || S.phase !== 'shop' || !S.shop || S.shop.cur.key !== c.key || S.shop.cur.done) return;
@@ -59,7 +62,8 @@ function card(id, o = {}) {
   const f = FX[id], d = DK[f.deck], b = R.shine(id);
   const cls = `card${o.sel ? ' sel' : ''}${o.sold ? ' sold' : ''}${o.lit ? ' lit' : ''}`;
   const fit = o.street && R.fitsStreet(f) ? `<i class="fit" style="--ev:${S.event.color}" title="Fits today's street"></i>` : '';
-  const inner = `<span class="yr">${f.year}</span><span class="nm">${esc(f.name)}</span><span class="meta">${esc(d.short)} · ${esc(f.region)}</span>${fit}
+  const tags = f.tags.length ? `<span class="tg">${f.tags.map(esc).join(' · ')}</span>` : '';
+  const inner = `<span class="yr">${f.year}</span><span class="nm">${esc(f.name)}</span>${tags}<span class="meta">${esc(d.short)} · ${esc(f.region)}</span>${fit}
     ${o.sold ? '<span class="stamp">Sold</span>' : b ? `<span class="bright" title="This echo has grown brighter">+${b}</span>` : ''}`;
   if (o.action) return `<button type="button" class="${cls}" style="--dc:${d.color}" data-a="${o.action}" data-v="${esc(o.arg)}" aria-pressed="${!!o.sel}" aria-label="${esc(`${f.name}, ${f.year}, ${f.region}, ${d.short}${o.sold ? ', sold' : ''}`)}">${inner}</button>`;
   return `<div class="${cls}" style="--dc:${d.color}">${inner}</div>`;
@@ -72,7 +76,7 @@ function renderTop() {
    <button type="button" class="pill btnpill" data-a="menu" aria-label="Menu">Menu</button></div>`;
 }
 function renderPrep() {
-  const ev = S.event, xn = S.alloc.X || 0, xpool = S.drawOrder.X.length, peek = S.perks.includes('peek') && !S.peekUsed;
+  const ev = S.event, xn = S.alloc.X || 0, xpool = S.drawOrder.X.length, peek = R.has('peek') && !S.peekUsed;
   const row = (k, name, sub, n, max, color) => `<div class="deckrow" style="--dc:${color}"><span class="sw"></span>
      <div><div class="dn">${esc(name)}</div><div class="dc">${sub}${peek && max ? ` · <button type="button" class="linkbtn" data-a="peek" data-v="${k}">Peek</button>` : ''}</div></div>
      <div class="stepper"><button type="button" class="round" data-a="dec" data-v="${k}" ${n ? '' : 'disabled'} aria-label="One fewer from ${esc(name)}">−</button><b aria-live="polite">${n}</b><button type="button" class="round" data-a="inc" data-v="${k}" ${R.allocSum() < S.slots && n < max ? '' : 'disabled'} aria-label="One more from ${esc(name)}">+</button></div></div>`;
@@ -87,8 +91,8 @@ function renderPrep() {
   const next = R.ERAS[S.chapter], g = R.ERA().goal;
   const onward = S.arch.done && next ? `<div class="onward"><b>Your window is ready to open onto ${esc(next.label)}.</b><p>Stay as long as you like: your regulars still have stories to finish here.</p><button type="button" class="btn pri" data-a="onward">Open the window</button></div>` : '';
   const tip = !S.arch.done && ev.spec.k === 'decade' && ev.spec.v === g.decade && xpool ? `<p class="tip">Today's street fits the Archivist's ${g.decade}s. Fill the window display to put more of them on your stall.</p>` : '';
-  const quill = S.perks.includes('quill') ? `<div class="perkline"><b>The Quill.</b> ${S.quill ? `${card(S.quill)}<button type="button" class="linkbtn" data-a="quillpick">Choose another</button>` : `Choose one fragment to put on your stall today. <button type="button" class="linkbtn" data-a="quillpick">Choose</button>`}</div>` : '';
-  return `<section class="sheet">${onward}<h2>Good morning</h2>
+  const quill = R.has('quill') ? `<div class="perkline"><b>The Quill.</b> ${S.quill ? `${card(S.quill)}<button type="button" class="linkbtn" data-a="quillpick">Choose another</button>` : `Choose one fragment to put on your stall today. <button type="button" class="linkbtn" data-a="quillpick">Choose</button>`}</div>` : '';
+  return `<section class="sheet">${onward}<h2>Good morning</h2>${counter()}
    <div class="street" style="--ev:${ev.color}"><b>On the street: ${esc(ev.name)}</b><p>${esc(ev.desc)} Wares that fit earn 2 extra hours.</p>${expect.length ? `<p class="also">Expected today</p><ul>${expect.join('')}</ul>` : ''}</div>
    ${tip}<h3>Fill your stall</h3><p class="lead">Choose how many of your ${S.slots} slots come from each shelf. You'll see what you drew when you open.</p>${quill}
    <div class="panel">${rows}<div class="slots" aria-label="${R.allocSum()} of ${S.slots} slots set">${slots.join('')}<em>${R.allocSum()} of ${S.slots}</em></div></div>${peeked}</section>`;
@@ -105,12 +109,23 @@ function renderShop() {
     ${c.msg ? `<p class="reply">${esc(c.msg)}</p>` : ''}${mem}${c.pay ? `<span class="pay">${esc(c.pay)}</span>` : ''}${c.gift ? `<p class="note"><span class="pay gift">Gift</span> ${esc(c.gift)}</p>` : ''}
     ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}</section>`;
   const d = S.detail && FX[S.detail];
-  const canWatch = S.perks.includes('watch') && !S.watchUsed && S.detailIdx != null && sh.stall[S.detailIdx] && !sh.stall[S.detailIdx].sold && sh.stall[S.detailIdx].id === S.detail;
+  const canWatch = R.has('watch') && !S.watchUsed && S.detailIdx != null && sh.stall[S.detailIdx] && !sh.stall[S.detailIdx].sold && sh.stall[S.detailIdx].id === S.detail;
   const detail = d ? `<div class="detail"><b>${esc(d.name)}, ${d.year}.</b> ${esc(d.blurb)}${d.src ? ` <a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}${canWatch ? `<div><button type="button" class="linkbtn" data-a="redraw" data-v="${S.detailIdx}">Wind the Pocket Watch: swap this ware for another</button></div>` : ''}</div>` : '';
   const glow = S.lampFor === sh.ci && !c.done && c.spec ? R.buildReq(c.spec) : null;
   const grid = sh.stall.map((w, i) => card(w.id, {action:'sel', arg:i, sel:c.sel === i, sold:w.sold, lit:c.bought === i || c.sold === i || (glow && !w.sold && glow.test(FX[w.id])), street:true})).join('');
-  const lamp = S.perks.includes('lamp') && !S.lampUsed && !c.done && c.spec ? ' <button type="button" class="linkbtn" data-a="lamp">Light the gas lamp</button>' : '';
+  const lamp = R.has('lamp') && !S.lampUsed && !c.done && c.spec ? ' <button type="button" class="linkbtn" data-a="lamp">Light the gas lamp</button>' : '';
   return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? 'Tap a ware to offer in trade.' : 'Tap a ware, then Offer.') : 'Tap any ware to read about it.'}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
+}
+/* Keepsakes: one from each memory. The counter holds 2 a day through Chapter 5, then 3. */
+const SHORT = {peek:'See what comes next off a shelf', watch:'Swap one unsold ware for another', lamp:'Light up every ware that fits a request', quill:'Choose one ware for the stall yourself'};
+function counter() {
+  if (!S.perks.length) return '';
+  const P = R.PERKS(), pick = R.choosing(), n = R.perkSlots(), full = S.equipped.length >= n;
+  const chips = S.perks.map(p => { const k = P[p], on = R.has(p), short = (k && (k.short || SHORT[p])) || '';
+    const body = `<b>${esc(k ? k.name : p)}</b><span>${esc(short)}</span>`;
+    return pick ? `<button type="button" class="keep${on ? ' on' : ''}" data-a="equip" data-v="${p}" aria-pressed="${on}" ${!on && full ? 'disabled' : ''}>${body}</button>` : `<div class="keep on">${body}</div>`; }).join('');
+  const lead = pick ? (full ? `Your counter holds ${n} keepsakes. Tap one to put it away, then choose another.` : `Choose ${n - S.equipped.length} more to bring today.`) : 'Your keepsakes are all on the counter today.';
+  return `<div class="counter"><h3>On the counter</h3><p class="dc">${lead}</p><div class="keeps">${chips}</div></div>`;
 }
 function renderMarket() {
   const singles = S.market.singles.map(id => `<div class="mk">${S.market.hint === id ? '<span class="owlpick">The Archivist left this for you</span>' : ''}${card(id)}<button type="button" class="btn sm" data-a="buy1" data-v="${id}" ${S.hours < R.price(FX[id].value) ? 'disabled' : ''}>${R.price(FX[id].value)} hours</button></div>`).join('');
@@ -119,7 +134,8 @@ function renderMarket() {
   const eras = S.chapter >= 4 ? Array.from({length:S.chapter}, (_, k) => S.chapter - k).map(n => { const left = R.eraPackPool(n).length;
     return `<div class="packrow" style="--dc:var(--plum)"><div><b>${esc(R.eraLabel(n))} pack</b><span>3 random fragments from that era · ${left} left to find</span></div><button type="button" class="btn sm" data-a="era" data-v="${n}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${R.packPrice()} hours</button></div>`; }).join('') : '';
   const sp = R.SLOT_PRICES[S.slotsBought];
-  return `<section class="sheet"><h2>The evening market</h2><p class="lead">Spend your hours on new fragments. They join your shelves for tomorrow.</p>
+  const nudge = S.codeNudge ? `<div class="onward"><b>A memory came back today.</b><p>A good moment to keep a save code somewhere safe, like Notes or an email to yourself.</p><button type="button" class="btn pri" data-a="code">Get my save code</button></div>` : '';
+  return `<section class="sheet">${nudge}<h2>The evening market</h2><p class="lead">Spend your hours on new fragments. They join your shelves for tomorrow.</p>
    <div class="mkgrid">${singles || '<p class="lead">You have collected every fragment in this era!</p>'}</div>
    <h3>Sealed packs</h3><div class="packs">${packs}</div>${eras ? `<h3>Era packs</h3><div class="packs">${eras}</div>` : ''}
    <h3>A bigger stall</h3><div class="packrow" style="--dc:var(--brass)"><div><b>${S.slots} slots</b><span>${sp !== undefined ? 'Add one more slot' : 'Your stall is as big as it gets'}</span></div>${sp !== undefined ? `<button type="button" class="btn sm" data-a="slot" ${S.hours < sp ? 'disabled' : ''}>${sp} hours</button>` : ''}</div></section>`;
@@ -151,7 +167,7 @@ function renderModal() {
     <p>I'll come down from my shelf each day for an echo from the ${R.ERA().goal.decade}s. Bring me ${R.ERA().goal.n}, and we'll wake your first memory.</p>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>');
   if (S.modal === 'memory') h = letter(m.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(m.title)}, ${esc(m.date)}">${Scene.memoryArt(S.chapter, 3, 'mm')}</svg></div>
     <p class="memdate">${esc(m.date)}</p>${m.lines.map((l, i) => `<p class="memory" style="animation-delay:${0.4 + i * 1.1}s">${esc(l)}</p>`).join('')}
-    <div class="perkbox" style="animation-delay:${0.4 + m.lines.length * 1.1}s"><b>Perk unlocked: ${esc(m.perkName)}.</b> ${esc(m.perkText)}</div><p class="dc">${esc(m.next)}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the counter</button>', 'memletter');
+    <div class="perkbox" style="animation-delay:${0.4 + m.lines.length * 1.1}s"><b>Keepsake found: ${esc(m.perkName)}.</b> ${esc(m.perkText)}${R.choosing() ? ' It goes on your counter tomorrow morning.' : ''}</div><p class="dc">${esc(m.next)}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the counter</button>', 'memletter');
   if (S.modal === 'summary') { const sh = S.shop;
     const br = sh.brightened.length ? `<p>Glowing brighter: ${sh.brightened.map(id => `<b>${esc(FX[id].name)}</b> (+${R.shine(id)})`).join(', ')}.</p>` : '';
     h = letter(`Day ${S.day} is done`, `<p>${sh.soldOut ? 'You sold out before the last customers arrived. ' : ''}You sold ${sh.sales} ${sh.sales === 1 ? 'echo' : 'echoes'} and earned <b>${R.hrs(sh.earned)}</b>${sh.tips ? `, including ${R.hrs(sh.tips)} in tips` : ''}.${sh.street ? ` The ${esc(S.event.name)} added ${R.hrs(sh.street)}.` : ''}</p>${br}<p>Overnight, every echo drifts back to its shelf.</p>`, '<button type="button" class="btn pri" data-a="market">To the evening market</button>'); }
@@ -170,7 +186,16 @@ function renderModal() {
     R.unlocked().map(d => `<h4 style="color:${d.color}">${esc(d.name)} · ${S.owned[d.id].length}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
       `<div class="crow"><span class="y">${f.year}</span><span>${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span>${S.phase === 'shop' ? '' : `<button type="button" class="btn sm" data-a="arch" data-v="${f.id}" ${S.owned[d.id].length > 3 ? '' : 'disabled'}>Archive</button>`}</div>`).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
-  if (S.modal === 'menu') h = letter('Moments & Co.', `<p>A test of the animated game, Chapters 1 to 4. Your progress is saved in this browser.</p><h4>How to play</h4>${HOWTO}
+  if (S.modal === 'code') h = letter('Your save code', `<p>Copy this somewhere safe, like Notes or an email to yourself. Paste it into <b>Menu → Load a save code</b> on any phone or browser to pick up ${S.phase === 'market' ? "from tonight's market" : 'from this morning'}.</p>
+    <textarea class="code" id="codeout" readonly rows="6" aria-label="Your save code">${esc(codeText || 'Writing it out…')}</textarea>${codeMsg ? `<p class="dc">${esc(codeMsg)}</p>` : ''}`,
+    `<button type="button" class="btn" data-a="close">Close</button>${canShare ? '<button type="button" class="btn" data-a="sharecode">Share…</button>' : ''}<button type="button" class="btn pri" data-a="copycode" ${codeText ? '' : 'disabled'}>Copy</button>`);
+  if (S.modal === 'codein') h = letter('Load a save code', `<p>Paste a save code below. It replaces the shop on this device.</p>
+    <textarea class="code" id="codein" rows="6" aria-label="Paste a save code" placeholder="MC1.…">${esc(codeDraft)}</textarea>${codeCheck && codeCheck.why ? `<p class="err">${esc(codeCheck.why)}</p>` : ''}
+    ${codeCheck && codeCheck.ok ? `<p class="okline">Found <b>Chapter ${codeCheck.state.chapter}, Day ${codeCheck.state.day}</b>: ${codeCheck.state.hours} hours and ${Object.values(codeCheck.state.owned).reduce((a, b) => a + b.length, 0)} fragments. Load it in place of this shop?</p>` : ''}`,
+    `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
+  if (S.modal === 'menu') h = letter('Moments & Co.', `<p>A test of the animated game, Chapters 1 to 4. Your progress is saved in this browser.</p>
+    <h4>Save codes</h4><p class="dc">${R.canCode() ? 'Keep a copy of your shop as a block of text, and paste it back on any device.' : 'Save codes are ready each morning and at the evening market.'}</p>
+    <div class="jump"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
     <h4>Test shortcuts</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${[1, 2, 3, 4].map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div>`,
     `<button type="button" class="btn" data-a="reset">${confirmReset ? 'Yes, start over' : 'Start over'}</button><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="close">Back</button>`);
   $('modal').innerHTML = h;
@@ -192,8 +217,10 @@ function follow(out) {
   else if (out.kind === 'miss') showWhole(talk && (talk.querySelector('.note') || talk.querySelector('.reply')));
   else if (['sold', 'swapped', 'gaveup', 'declined'].includes(out.kind)) frame(talk, talk);
 }
+const CUE_FOR = {sold:'sold', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select'};
 function react(out) {
   if (!out) return;
+  if (MC.Sound) { if (CUE_FOR[out.kind]) MC.Sound.cue(CUE_FOR[out.kind]); if (out.tip) MC.Sound.cue('tip'); if (out.memoryDone) MC.Sound.cue('memory'); }
   if (out.memoryDone) { holdMemory = true; R.S.modal = null; }
   Scene.react(out, R.S.shop && R.S.shop.cur).then(async () => {
     if (holdMemory) { holdMemory = false; await new Promise(r => setTimeout(r, 400)); R.S.modal = 'memory'; render(); }
@@ -219,14 +246,30 @@ function onClick(e) {
     case 'open': R.openShop(); glide(0); break;
     case 'market': S.modal = null; S.phase = 'market'; R.genMarket(); window.scrollTo({top:0}); break;
     case 'morning': S.day++; R.startPrep(); window.scrollTo({top:0}); break;
-    case 'onward': R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
+    case 'onward': MC.Sound.cue('window'); R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
     case 'jump': if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
     case 'quillpick': S.modal = 'quill'; break;
-    case 'quill': S.quill = v; S.modal = null; break;
-    case 'era': R.buy('era', v); break;
-    case 'buy1': R.buy('single', v); break;
-    case 'pack': R.buy('pack', v); break;
-    case 'slot': R.buy('slot'); break;
+    case 'equip': R.equip(v); MC.Sound.cue('equip'); break;
+    case 'code':
+      if (!R.canCode()) break;
+      S.modal = 'code'; S.codeNudge = false; codeText = ''; codeMsg = '';
+      R.makeCode().then(t => { codeText = t; render(); }, () => { codeMsg = "Sorry, the code couldn't be written out on this browser."; render(); });
+      break;
+    case 'copycode': copyCode(); break;
+    case 'sharecode': navigator.share({title:'Moments & Co. save code', text:codeText}).catch(() => {}); break;
+    case 'codein': S.modal = 'codein'; codeCheck = null; break;
+    case 'readcode': {
+      const t = codeDraft;
+      R.readCode(t).then(r => { if (t === codeDraft) { codeCheck = r; render(); } });
+      break; }
+    case 'usecode':
+      if (codeCheck && codeCheck.ok) { R.restore(codeCheck.state); codeCheck = null; codeDraft = ''; talkKey = null; Scene.reset && Scene.reset(); window.scrollTo({top:0}); }
+      break;
+    case 'quill': S.quill = v; S.modal = null; MC.Sound.cue('quill'); break;
+    case 'era': R.buy('era', v); MC.Sound.cue('pack'); break;
+    case 'buy1': R.buy('single', v); MC.Sound.cue('coin'); break;
+    case 'pack': R.buy('pack', v); MC.Sound.cue('pack'); break;
+    case 'slot': R.buy('slot'); MC.Sound.cue('coin'); break;
     case 'arch': R.archive(v); break;
     case 'next': R.act('next'); glide(0); break;
     default: out = R.act(a, v); react(out);
@@ -243,12 +286,21 @@ function onClick(e) {
   }
   if (out) follow(out);
 }
+/* Copy the save code: the clipboard if the browser allows it here, otherwise select the text so a long press copies it. */
+function copyCode() {
+  const done = () => { codeMsg = 'Copied. Paste it somewhere safe.'; render(); };
+  const fallback = () => { const ta = $('codeout'); if (ta) { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); }
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    codeMsg = ok ? 'Copied. Paste it somewhere safe.' : 'Your browser blocked copying here. Press and hold the code, then choose Copy.'; render(); if (!ok) { const t = $('codeout'); if (t) t.select(); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(codeText).then(done, fallback); else fallback();
+}
 function boot() {
   R.S = R.load() || R.newGame();
   if (!R.S.drawOrder) R.startPrep();
   if (R.S.modal === 'memory' && !R.S.arch.done) R.S.modal = null;
   Scene.mount($('stage'));
   document.addEventListener('click', onClick);
+  document.addEventListener('input', e => { if (e.target.id === 'codein') { codeDraft = e.target.value; if (codeCheck) { codeCheck = null; render(); const t = $('codein'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } } } });
   addEventListener('touchmove', playerScrolled, {passive:true});
   addEventListener('wheel', playerScrolled, {passive:true});
   addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) playerScrolled(); });

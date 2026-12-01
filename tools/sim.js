@@ -13,6 +13,8 @@ for (let g = 0; g < 200; g++) {
     S.alloc.X = Math.min(S.day === S.chapterStart ? 3 : 1, S.drawOrder.X.length);
     while (R.allocSum() > S.slots) { const d = Object.keys(S.alloc).filter(k=>k!=='X').sort((a,b)=>S.alloc[b]-S.alloc[a])[0]; S.alloc[d]--; }
     while (R.allocSum() < S.slots) { const d = R.unlocked().map(x=>x.id).find(k => (S.alloc[k]||0) < S.owned[k].length && (S.alloc[k]||0) < 3); if (!d) break; S.alloc[d] = (S.alloc[d]||0)+1; }
+    // the Quill: put one of the Archivist's decade on the stall
+    if (R.has && R.has('quill') && !S.arch.done) { const g = R.ERA().goal.decade; const f = R.ownedAll().map(id => R.FX[id]).find(f => Math.floor(f.year / 10) * 10 === g && !S.arch.given.includes(f.id)); if (f) S.quill = f.id; }
     R.openShop(); let asked = 0, ans = 0;
     for (let guard = 0; guard < 60 && S.phase === 'shop'; guard++) {
       const c = S.shop.cur;
@@ -27,7 +29,10 @@ for (let g = 0; g < 200; g++) {
       R.act('next');
     }
     add(ch, 'answer', asked ? ans / asked : 1); add(ch, 'hours', S.shop.earned);
-    R.genMarket(); for (const id of S.market.singles) R.buy('single', id);
+    R.genMarket();
+    // a real player grows the stall when they can (it tops out at 8)
+    const sp = R.SLOT_PRICES[S.slotsBought]; if (sp !== undefined && S.hours >= sp + 10) R.buy('slot');
+    for (const id of S.market.singles) R.buy('single', id);
     if (S.chapter === 4 && S.hours > 30) R.buy('era', 4);
     if (S.arch.done) { add(ch, 'days', chDays); add(ch, 'regsDone', Object.values(S.regs).reduce((a,b)=>a+b,0) + '/' + Object.keys(S.regs).length*2); chDays = 0; }
     S.day++;

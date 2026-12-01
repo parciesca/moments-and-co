@@ -4,6 +4,7 @@ MC.ERA2 = {
  "ch": 2,
  "label": "1900 to 1945",
  "scene": "jazz",
+ "mood": "jazz-age",
  "customers": 9,
  "hats": [
   "none",
@@ -349,8 +350,8 @@ MC.ERA3 = {
  "ch": 3,
  "label": "1815 to 1900",
  "scene": "gaslight",
+ "mood": "gaslight",
  "customers": 10,
- "slotBonus": 1,
  "hats": [
   "top",
   "top",

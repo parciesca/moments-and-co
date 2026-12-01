@@ -4,6 +4,7 @@
 (function () {
 const MC = window.MC;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cue = n => MC.Sound && MC.Sound.cue(n);
 
 /* ---------- colour helpers ---------- */
 function shade(hex, k) {
@@ -413,6 +414,7 @@ async function owlIdle() {
 }
 async function owlHop(to) {
   const host = to === 'counter' ? els.owlCounter : els.owl;
+  cue('owlHop');
   owl.busy++; owl.flapping = true;
   const from = {x:owl.x, y:owl.y, sc:owl.sc}, dest = to === 'counter' ? COUNTER : PERCH, s = {u:0};
   if (to === 'counter') els.owlCounter.appendChild(owl.el.root);
@@ -441,6 +443,7 @@ function burst(x, y, n = 10) {
   }
 }
 async function toFrame(x, y, part) {
+  cue('motes');
   const n = RM ? 2 : 7, cx = 237, cy = 50, jobs = [];
   for (let i = 0; i < n; i++) {
     const m = addMote(x + rand(-10, 10), y), s = {u:0}, c = {x:x + rand(20, 70), y:y - rand(110, 150)}, a = {x:m.x, y:m.y};
@@ -486,6 +489,7 @@ let nextWalker = 0, nextCar = 0, nextBalloon = 0, streetBusy = 1;
 let cur = null, curKey = null, queue = Promise.resolve();
 const people = [];
 function bellRing() {
+  cue('bell');
   if (RM) return; const b = els.bell.querySelector('.bellIn'), s = {a:0}; let k = 0;
   const run = async () => { for (const a of [16, -13, 9, -6, 3, 0]) await tw(s, {a}, 90); };
   const tick = () => { b.setAttribute('transform', `rotate(${s.a.toFixed(1)} 0 -13)`); if (k++ < 80) requestAnimationFrame(tick); };
@@ -583,6 +587,7 @@ function frame(ts) {
 /* ---------- public API ---------- */
 let sceneName = 'main', sceneHats = ['none'];
 function setScene(name, hats, ch) {
+  if (MC.Sound) MC.Sound.setMood((MC.rules.ERAS[(ch || 1) - 1] || {}).mood || name);
   sceneName = SCENES[name] ? name : 'main'; sceneHats = hats || ['none'];
   els.bld.innerHTML = streetSVG(sceneName); els.front.innerHTML = frontSVG(sceneName);
   els.cars.innerHTML = ''; els.balloons.innerHTML = '';
@@ -603,6 +608,7 @@ function setTime(t, open) {
   svgEl.querySelectorAll('#bld .glow, #front .glow').forEach(r => r.setAttribute('opacity', (0.35 + lit * 0.65).toFixed(2)));
   els.road.setAttribute('fill', mix(SC.road, '#4a4558', t)); els.curb.setAttribute('fill', mix(SC.curb, '#5a5468', t)); els.walk.setAttribute('fill', mix(SC.walk, '#6a6070', t * 0.8));
   els.lampGlow.setAttribute('opacity', (0.3 + lit * 0.6).toFixed(2));
+  if (els.open !== undefined && els.signTxt.textContent !== (open ? 'Open' : 'Closed')) cue(open ? 'open' : 'close');
   els.signTxt.textContent = open ? 'Open' : 'Closed'; els.signTxt.setAttribute('fill', open ? '#2f7f6e' : '#a0333b');
   streetBusy = open ? 1.3 : t >= 0.9 ? 0.35 : 0.8;
 }
@@ -614,6 +620,7 @@ function setEvent(ev) {
   els.bunting.innerHTML = s;
 }
 async function tearCalendar() {
+  cue('calendar');
   if (RM) return;
   const page = els.calPage.cloneNode(true); els.calFall.appendChild(page);
   const s = {y:0, r:0, o:1};

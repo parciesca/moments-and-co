@@ -44,7 +44,7 @@ MC.FOOD = {id:'food', name:'Food fair: {R}', color:'#a5573a', desc:'Food stalls 
 /* Habits run in the family: every generation of a family shares one. */
 MC.HABITS = {sol:'polish', inv:'eyewear', ath:'stretch', pol:'lapels', art:'drum', exp:'map', merchant:'hat'};
 
-MC.ERA1 = {ch:1, label:'1945 to today', scene:'main', customers:8, hats:['none','none','none','top','bowler','cap','beret','sunhat'], goal:{decade:1960, n:3}, local:null,
+MC.ERA1 = {ch:1, label:'1945 to today', scene:'main', mood:'main-street', customers:8, hats:['none','none','none','top','bowler','cap','beret','sunhat'], goal:{decade:1960, n:3}, local:null,
   archivist:'Hoo. Your first memory sleeps somewhere in the 1960s. Bring me echoes from that decade, one a day, and we shall wake it. Have you one now?',
   memory:{title:'Everyone Looked Up', date:'July 20, 1969', perk:'peek', perkName:'Peek', perkText:'Once a day, while preparing your wares, look at the next fragment waiting in any deck or in the window display.',
    lines:[

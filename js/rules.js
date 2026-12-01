@@ -7,7 +7,7 @@ const LIB = MC.CARDS.map(c => ({...c, tags: Array.isArray(c.tags) ? c.tags : (c.
 const FX = Object.fromEntries(LIB.map(f => [f.id, f]));
 const ERAS = [MC.ERA1, MC.ERA2, MC.ERA3, MC.ERA4];
 const ERA_SPANS = [[1945, 2100], [1900, 1944], [1815, 1899], [1750, 1814]];
-const PRICE_BASE = {3:8, 5:11, 8:18}, PACK_BASE = 19, SLOT_PRICES = [40, 80, 150];
+const PRICE_BASE = {3:8, 5:11, 8:18}, PACK_BASE = 19, SLOT_PRICES = [30, 60, 100];
 
 let rng = Math.random;
 let S = null;
@@ -70,17 +70,79 @@ function themedSpec(ev, f) {
 /* ---------- state ---------- */
 const KEY = 'moments-and-co-anim-v1';
 function newGame() {
-  return {v:2, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, X:0},
+  return {v:3, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, X:0},
     phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), regTurn:0, merchant:0, merchantCh:0,
-    arch:{given:[], done:false}, perks:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
+    arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
     shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
 function migrate(s) {
   if (s.v === 1) Object.assign(s, {v:2, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[]});
+  /* v3: the stall grows only from the market (5 + up to 3 bought), and powers are chosen each morning. */
+  if (s.v === 2) Object.assign(s, {v:3, slots:Math.min(s.slots, 5 + (s.slotsBought || 0)), equipped:[]});
   return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && (s.v === 1 || s.v === 2) && s.owned) return migrate(s); } catch (e) {} return null; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v >= 1 && s.v <= 3 && s.owned) return migrate(s); } catch (e) {} return null; }
+
+/* ---------- powers: every memory unlocks one; the counter holds 2 a day through Chapter 5, then 3 ---------- */
+const PERKS = () => Object.fromEntries(ERAS.map(e => [e.memory.perk, {id:e.memory.perk, name:e.memory.perkName, text:e.memory.perkText, ch:e.ch}]));
+const perkSlots = () => S.chapter <= 5 ? 2 : 3;
+const choosing = () => S.perks.length > perkSlots();
+/* Is this power on the counter today? */
+const has = p => S.perks.includes(p) && (!choosing() || S.equipped.includes(p));
+function fillCounter() {
+  /* A power just unlocked goes on the counter the next morning, so the player gets to try it. */
+  if (S.newPerk) { S.equipped = [S.newPerk, ...(S.equipped || []).filter(p => p !== S.newPerk)]; S.newPerk = null; }
+  S.equipped = (S.equipped || []).filter(p => S.perks.includes(p)).slice(0, perkSlots());
+  for (const p of [...S.perks].reverse()) if (S.equipped.length < perkSlots() && !S.equipped.includes(p)) S.equipped.push(p);
+}
+function equip(p) {
+  if (S.phase !== 'prep' || !S.perks.includes(p)) return;
+  if (S.equipped.includes(p)) S.equipped = S.equipped.filter(x => x !== p);
+  else if (S.equipped.length < perkSlots()) S.equipped.push(p);
+  if (!has('quill')) S.quill = null;
+  if (!has('peek')) S.peek = null;
+}
+
+/* ---------- save codes: the whole shop as text to copy somewhere safe and paste back later ---------- */
+const CODE_SKIP = ['drawOrder', 'shop', 'market', 'packReveal', 'detail', 'detailIdx', 'peek', 'quill', 'event', 'modal', 'crate'];
+function checksum(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+function toB64(bytes) { let b = ''; for (let i = 0; i < bytes.length; i += 4096) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096)); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function fromB64(t) { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+const through = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+/* Save codes work in the morning and at the evening market; in the shop the day is still being written. */
+const canCode = () => S.phase === 'prep' || S.phase === 'market';
+async function makeCode() {
+  const keep = {}; for (const k in S) if (!CODE_SKIP.includes(k)) keep[k] = S[k];
+  const json = new TextEncoder().encode(JSON.stringify(keep));
+  const zip = typeof CompressionStream === 'function', head = zip ? 'MC1' : 'MC0';
+  const body = toB64(zip ? await through(json, new CompressionStream('deflate-raw')) : json);
+  return `${head}.${body}.${checksum(head + body)}`;
+}
+async function readCode(text) {
+  const t = String(text || '').replace(/\s+/g, ''), m = /^(MC[01])\.([A-Za-z0-9_-]+)\.([0-9a-z]+)$/.exec(t);
+  if (!m) return {why:"That doesn't look like a Moments & Co. save code. It starts with MC1."};
+  if (checksum(m[1] + m[2]) !== m[3]) return {why:'Part of the code seems to be missing or changed. Copy the whole block and try again.'};
+  try {
+    let bytes = fromB64(m[2]);
+    if (m[1] === 'MC1') {
+      if (typeof DecompressionStream !== 'function') return {why:"This browser is too old to open save codes. Try the latest Safari or Chrome."};
+      bytes = await through(bytes, new DecompressionStream('deflate-raw'));
+    }
+    const s = JSON.parse(new TextDecoder().decode(bytes));
+    if (!s || !s.owned || !Number.isInteger(s.chapter) || !(s.v >= 1)) return {why:"That code didn't open properly. Copy the whole block and try again."};
+    if (s.v > 3 || s.chapter > ERAS.length) return {why:'That code comes from a newer version of the game. Reload the page and try again.'};
+    return {ok:true, state:migrate(s)};
+  } catch (e) { return {why:"That code didn't open properly. Copy the whole block and try again."}; }
+}
+/* Put a saved shop back: the morning of its day, or the evening market if that's where it was saved. */
+function restore(state) {
+  const at = state.phase;
+  S = Object.assign(newGame(), state, {modal:null});
+  if (at === 'market') { S.phase = 'market'; S.shop = null; genMarket(); }
+  else startPrep();
+  save();
+}
 
 /* ---------- chapters ---------- */
 function advanceChapter() {
@@ -94,10 +156,9 @@ function advanceChapter() {
     const take = d.ch === S.chapter ? [...fresh.slice(0, 3), ...older.slice(0, 3)] : fresh.slice(0, 2);
     take.forEach(f => { S.owned[f.deck].push(f.id); crate.push(f.id); });
   }
-  if (era.slotBonus) S.slots += era.slotBonus;
   const freshDeck = DECKS.find(d => d.ch === S.chapter);
   if (freshDeck) {
-    if (!era.slotBonus) { const big = unlocked().filter(d => d !== freshDeck).sort((x, y) => (S.alloc[y.id] || 0) - (S.alloc[x.id] || 0))[0]; if (big && S.alloc[big.id] > 0) S.alloc[big.id]--; }
+    { const big = unlocked().filter(d => d !== freshDeck).sort((x, y) => (S.alloc[y.id] || 0) - (S.alloc[x.id] || 0))[0]; if (big && S.alloc[big.id] > 0) S.alloc[big.id]--; }
     S.alloc[freshDeck.id] = (S.alloc[freshDeck.id] || 0) + 1;
   }
   S.crate = crate; S.modal = 'chapter';
@@ -125,6 +186,7 @@ function pickEvent() {
 const allocSum = () => DECKS.reduce((n, d) => n + (S.alloc[d.id] || 0), 0) + (S.alloc.X || 0);
 const streetPool = () => ownedAll().filter(id => fitsStreet(FX[id]));
 function startPrep() {
+  fillCounter();
   S.phase = 'prep'; S.peek = null; S.peekUsed = false; S.watchUsed = false; S.lampUsed = false; S.lampFor = null; S.quill = null; S.quillUsed = false;
   S.detail = null; S.detailIdx = null; S.shop = null;
   S.event = pickEvent();
@@ -162,7 +224,7 @@ function buildQueue() {
 function openShop() {
   const stall = [], used = new Set(), put = id => { used.add(id); stall.push({id, sold:false}); };
   const alloc = {...S.alloc};
-  if (S.quill && ownedAll().includes(S.quill)) {
+  if (S.quill && has('quill') && ownedAll().includes(S.quill)) {
     put(S.quill);
     const d = FX[S.quill].deck, k = alloc[d] > 0 ? d : ['X', ...DECKS.map(x => x.id)].sort((a, b) => (alloc[b] || 0) - (alloc[a] || 0))[0];
     alloc[k]--;
@@ -307,7 +369,7 @@ function act(a, arg) {
         c.memLine = m.lines[Math.min(n, m.lines.length) - 1];
         c.msg = n >= g.n ? 'Hoo. That is the last one. Close your eyes a moment...' : `Hoo. Splendid. ${n} of ${g.n}. Something stirs...`;
         out.memory = n;
-        if (n >= g.n) { S.arch.done = true; if (!S.perks.includes(m.perk)) S.perks.push(m.perk); S.modal = 'memory'; out.memoryDone = true; }
+        if (n >= g.n) { S.arch.done = true; if (!S.perks.includes(m.perk)) { S.perks.push(m.perk); S.newPerk = m.perk; } S.codeNudge = true; S.modal = 'memory'; out.memoryDone = true; }
       }
       return out; }
     case 'decline': {
@@ -326,10 +388,10 @@ function act(a, arg) {
       c.msg = `A pleasure. ${gave.name} goes with me, and ${got.name} is on your stall now.`;
       return {kind:'swapped', slot}; }
     case 'lamp':
-      if (!S.lampUsed && c && !c.done && c.spec) { S.lampUsed = true; S.lampFor = sh.ci; return {kind:'lamp'}; }
+      if (has('lamp') && !S.lampUsed && c && !c.done && c.spec) { S.lampUsed = true; S.lampFor = sh.ci; return {kind:'lamp'}; }
       return null;
     case 'redraw': {
-      const i = +arg, old = sh.stall[i]; if (!old || old.sold || S.watchUsed) return null;
+      const i = +arg, old = sh.stall[i]; if (!has('watch') || !old || old.sold || S.watchUsed) return null;
       const inStall = new Set(sh.stall.map(w => w.id));
       let pool = S.owned[FX[old.id].deck].filter(id => !inStall.has(id)); if (!pool.length) pool = ownedAll().filter(id => !inStall.has(id));
       if (!pool.length) return null;
@@ -369,5 +431,6 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
+  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

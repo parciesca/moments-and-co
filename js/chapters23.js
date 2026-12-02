@@ -38,6 +38,7 @@ MC.ERA2 = {
  "archivist": "Hoo. Your next memory is older. It sleeps in the 1920s, right outside that window. Bring me echoes from that decade, one a day. Have you one now?",
  "memory": {
   "title": "The Lights at Le Bourget",
+  "souvenir": "a little silver plane",
   "date": "May 21, 1927",
   "perk": "watch",
   "perkName": "Pocket Watch",
@@ -384,6 +385,7 @@ MC.ERA3 = {
  "archivist": "Hoo. This one is strange, even for me. Your next memory sleeps in the 1850s. Bring me echoes from that decade, one a day. Have you one now?",
  "memory": {
   "title": "The Crystal Palace",
+  "souvenir": "a glass palace under a dome",
   "date": "May 1, 1851",
   "perk": "lamp",
   "perkName": "Gas Lamp",

@@ -16,7 +16,7 @@ MC.ERA5 = {ch:5, label:'1600 to 1750', scene:'canal', mood:'canal-market', custo
   merchantLook:{hat:'plumed', hatColor:'#2a1c24'},
   news:['A new family of regulars: the Reeds, who collect ideas and keep asking the same question.'],
   archivist:'Hoo. Boats where the carts should be. Your next memory is a cold one; it sleeps in the 1680s, and I can almost hear the ice. Bring me echoes from that decade, one a day. Have you one now?',
-  memory:{title:'The Frost Fair', date:'January 1684', perk:'spyglass', perkName:'The Spyglass', perkShort:'See the first two requests early',
+  memory:{title:'The Frost Fair', date:'January 1684', souvenir:"the printer's card with your shop's name on it", perk:'spyglass', perkName:'The Spyglass', perkShort:'See the first two requests early',
    perkText:'Foresight. While you set your stall, look through the Spyglass to see what the first two shoppers of the day will ask for.',
    lines:[
     'London, January 1684. The Thames has frozen so hard that a street of booths and tents runs right across the river, and half the city is out on the ice.',

@@ -7,7 +7,7 @@ MC.ERA7 = {ch:7, label:'1000 to 1450', scene:'caravanserai', mood:'caravanserai'
   merchantLook:{hat:'turban', hatColor:'#2a1c24'},
   news:['Some shoppers now ask for three things at once, like a great voyage, from Asia, from the 1270s.'],
   archivist:'Hoo. Camels. I did not expect camels. Your next memory sleeps in the 1270s, on a road that runs from Venice to the far edge of the world. Bring me echoes from that decade, one a day. Have you one now?',
-  memory:{title:'The Caravanserai', date:'1272', perk:'seal', perkName:'The Wax Seal', perkShort:'Keep one ware back from browsers',
+  memory:{title:'The Caravanserai', date:'1272', souvenir:'a caravan bell', perk:'seal', perkName:'The Wax Seal', perkShort:'Keep one ware back from browsers',
    perkText:"Reserve. During the shop day, tap a ware and press the seal: browsers will leave it alone, so it's still there when the right customer comes.",
    lines:[
     'Persia, 1272. A square courtyard of mud brick and blue tile, camels kneeling in the dust, and travelers from a dozen lands unloading silk, carpets and spices.',

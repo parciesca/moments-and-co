@@ -8,7 +8,7 @@ MC.ERA10 = {ch:10, label:'3000 to 500 BCE', scene:'euphrates', mood:'euphrates',
   merchantLook:{hat:'turban', hatColor:'#7a3e48'},
   news:['This is the oldest window: some fragments are nearly 5,000 years old.'],
   archivist:'Hoo. The river. We have come all the way back to the river. My last memory for you sleeps in the 500s BCE, below a great blue gate. Bring me echoes from that century, one a day. Have you one now?',
-  memory:{title:'The Blue Gate', date:'Babylon, the 570s BCE',
+  memory:{title:'The Blue Gate', date:'Babylon, the 570s BCE', souvenir:'a blue tile with a striding bull, from a potter beneath the gate',
    lines:[
     'Babylon, the 570s BCE. A great gate glazed deep blue, with bulls and dragons striding across its bricks, and a market spilling out on the road beneath it.',
     'Traders from every river and road are calling out their prices. In the shade, a scribe presses tallies into soft clay with the cut end of a reed.',

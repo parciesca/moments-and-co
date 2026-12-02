@@ -218,3 +218,4 @@ The midnight run built all four milestones by 1:19 a.m.: Chapters 5 to 10, each 
 | Dec 2 09:26 | Sound wakes on the first tap on iPhones | version 1796225161 |
 | Dec 2 16:08 | The family album; Chapter 6+ veils no longer cover faces | version 1796227695 |
 | Dec 2 16:30 | Shoppers who come back | version 1796229057 |
+| Dec 2 17:05 | Souvenirs on the shelves | version 1796231141 |

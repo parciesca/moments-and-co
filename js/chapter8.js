@@ -7,7 +7,7 @@ MC.ERA8 = {ch:8, label:'500 to 1000', scene:'baghdad', mood:'paper-market', cust
   merchantLook:{hat:'turban', hatColor:'#3d6b4f'},
   news:['The owl asks by the century now, not the decade: we are very far back.', 'Echoes you sell often can now grow as bright as +4.'],
   archivist:'Hoo. Paper everywhere, and arguments in every language. Your next memory sleeps in the 800s: a whole century this time, because we are very far back now. Bring me echoes from it, one a day. Have you one now?',
-  memory:{title:'The Paper Sellers', date:'Baghdad, around 830', perk:'astrolabe', perkName:'The Astrolabe', perkShort:'One more at market, and a free refresh',
+  memory:{title:'The Paper Sellers', date:'Baghdad, around 830', souvenir:'a bundle of Baghdad paper, tied with string', perk:'astrolabe', perkName:'The Astrolabe', perkShort:'One more at market, and a free refresh',
    perkText:'The evening market shows one extra fragment, and once a day you can turn the astrolabe to bring out a fresh set for free.',
    lines:[
     'Baghdad, around 830. A long covered market of paper sellers and copyists, where a new book can be copied in a day and argued over by nightfall.',

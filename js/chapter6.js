@@ -8,7 +8,7 @@ MC.ERA6 = {ch:6, label:'1450 to 1600', scene:'florence', mood:'workshop-street',
   merchantLook:{hat:'chaperon', hatColor:'#7a3e48'},
   news:['Sealed packs now always hold a landmark: one of the most famous fragments, worth the most hours.'],
   archivist:'Hoo. Paint, sawdust and bells. Your next memory sleeps in the 1490s, on a street very like this one. Bring me echoes from that decade, one a day. Have you one now?',
-  memory:{title:'The Workshop Street', date:'Spring 1492', perk:'compass', perkName:'The Compass', perkShort:'Marlowe offers two to choose from',
+  memory:{title:'The Workshop Street', date:'Spring 1492', souvenir:'a little gilded painting on an easel', perk:'compass', perkName:'The Compass', perkShort:'Marlowe offers two to choose from',
    perkText:'When Marlowe comes to trade, he brings two fragments instead of one, and you choose which one you want.',
    lines:[
     'Florence, spring 1492. A narrow street of open workshops: a goldsmith tapping at a ring, apprentices grinding colors for a painter, a printer hanging wet pages up to dry.',

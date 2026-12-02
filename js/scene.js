@@ -305,6 +305,7 @@ function stageSVG() {
   <g transform="translate(220 104)"><rect x="0" y="-16" width="8" height="16" fill="#5a7fb5"/><rect x="9" y="-20" width="7" height="20" fill="#c0504a"/><rect x="17" y="-14" width="9" height="14" fill="#e7a33e"/><rect x="27" y="-18" width="6" height="18" fill="#3f9482" transform="rotate(10 30 0)"/></g>
   <g transform="translate(284 104)"><path d="M-7 0 L-6 -10 H6 L7 0Z" fill="#c8553d"/><path d="M0 -10 C-10 -16 -9 -26 -2 -24 C-4 -18 -1 -13 0 -10 C1 -14 6 -22 10 -20 C8 -14 3 -11 0 -10Z" fill="#5f9a5b"/></g>
   <g id="jars"></g>
+  <g id="souv" pointer-events="none"></g>
   <path d="M178 0 V14" stroke="#4a3a2e" stroke-width="1.5"/><circle id="lampGlow" cx="178" cy="30" r="56" fill="url(#glowG)" opacity=".35"/><path d="M163 27 Q178 8 193 27Z" fill="#2f7f6e"/><circle cx="178" cy="28" r="4" fill="#fff3c4"/>
   <g id="owl">${owlSVG()}</g>
   <g id="cust"></g>
@@ -654,6 +655,53 @@ async function tearCalendar() {
   const tick = () => { page.setAttribute('transform', `translate(0 ${s.y.toFixed(1)}) rotate(${s.r.toFixed(1)} 270 40)`); page.setAttribute('opacity', s.o.toFixed(2)); if (page.isConnected) requestAnimationFrame(tick); };
   tick(); await wait(500); await tw(s, {r:-8}, 160); await tw(s, {y:70, r:28, o:0}, 900, 'in'); page.remove();
 }
+/* ---------- souvenirs ----------
+   One small object from each memory, for looks only (D-66). Standing ones are drawn from the middle of
+   their base; hanging ones from the point they hang from, and sway a little. */
+const SOUV = {
+ 1:{at:[264, 104], svg:`<rect x="-9" y="-15" width="18" height="13.5" rx="2.6" fill="#8a5a3c"/><rect x="-7.2" y="-13.2" width="11" height="9.6" rx="1.6" fill="#33405e"/>
+   <path d="M-7.2 -6.2 Q-1.7 -9 3.8 -6.2 V-3.6 H-7.2Z" fill="#c9cdd6"/><rect x="-2.6" y="-10.4" width="1.5" height="3" rx=".7" fill="#fff"/><circle cx="1.8" cy="-11" r=".5" fill="#fff" opacity=".8"/>
+   <circle cx="6" cy="-11" r="1" fill="#e8a93c"/><circle cx="6" cy="-7.4" r="1" fill="#e8a93c"/><path d="M-6 -1.6 V0 M6 -1.6 V0" stroke="#5a3a26" stroke-width="1.4"/>
+   <path d="M-1 -15 L-5 -22 M1 -15 L4.5 -21.5" stroke="#6a6a6a" stroke-width=".8" stroke-linecap="round"/>`},
+ 2:{at:[92, 0], hang:true, svg:`<path d="M0 0 V6" stroke="#8a7a6a" stroke-width=".6"/><g transform="translate(0 11)">
+   <path d="M-13 -0.6 L-14.4 -6.4 L-11.2 -6.4 L-8.4 -1.6Z" fill="#c3c9d2"/><path d="M-13 -1 Q-6 -3.2 8 -3 Q12.6 -2.6 12.6 0 Q12.6 2.4 8 2.4 Q-4 2.2 -13 0.6Z" fill="#e3e7ed"/>
+   <rect x="-5" y="-5.2" width="14" height="2.2" rx="1.1" fill="#b8bfc9"/><path d="M13.4 -3.6 V3.6" stroke="#6a6a6a" stroke-width="1.1" stroke-linecap="round"/>
+   <path d="M2 2.4 L0.6 5 M5 2.4 L6.4 5" stroke="#8a8f98" stroke-width=".7"/><circle cx="0.6" cy="5.4" r="1.1" fill="#4a4a4a"/><circle cx="6.4" cy="5.4" r="1.1" fill="#4a4a4a"/><circle cx="9.6" cy="-0.6" r=".8" fill="#9aa3b0"/></g>`},
+ 3:{at:[36, 148], svg:`<rect x="-8.5" y="-2.6" width="17" height="2.6" rx="1" fill="#8a5a3c"/>
+   <path d="M-6 -2.6 V-7 H-3 V-9.4 Q0 -12.6 3 -9.4 V-7 H6 V-2.6Z" fill="#d6ecef" stroke="#9cc3cb" stroke-width=".6"/><path d="M-4.5 -2.6 V-6.4 M-1.5 -2.6 V-8.6 M1.5 -2.6 V-8.6 M4.5 -2.6 V-6.4" stroke="#9cc3cb" stroke-width=".5"/>
+   <path d="M-7.2 -2.6 V-10 Q-7.2 -17.4 0 -17.4 Q7.2 -17.4 7.2 -10 V-2.6" fill="#ffffff" fill-opacity=".28" stroke="#bcd9e0" stroke-width=".8"/>
+   <path d="M-4.6 -12.6 Q-3.6 -15.4 -1 -15.8" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="0" cy="-18.2" r="1.1" fill="#8a5a3c"/>`},
+ 4:{at:[344, 0], hang:true, svg:`<path d="M0 0 V8" stroke="#8a7a6a" stroke-width=".6"/><g transform="translate(0 8)">
+   <path d="M0 0 C-11 0 -12 12 -5 19 L-3 23 H3 L5 19 C12 12 11 0 0 0Z" fill="#3e63a8"/><path d="M-3 1.2 C-7 3 -7.6 9 -5.6 12" stroke="#6d8cc9" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+   <path d="M-10.6 8 Q0 11 10.6 8" stroke="#e8b84a" stroke-width="1.4" fill="none"/><path d="M-7 15.4 Q0 17.6 7 15.4" stroke="#e8b84a" stroke-width="1" fill="none"/><circle cx="0" cy="4.2" r="1.5" fill="#e8b84a"/>
+   <rect x="-3.8" y="22.6" width="7.6" height="2.4" rx=".7" fill="#e8b84a"/></g>`},
+ 5:{at:[257, 64], svg:`<g transform="rotate(-14)"><rect x="-8" y="-6" width="16" height="12" rx="1" fill="#fbf6ea" stroke="#c9b08a" stroke-width=".6"/>
+   <rect x="-6.4" y="-4.4" width="12.8" height="8.8" fill="none" stroke="#a0333b" stroke-width=".5"/><path d="M-4.4 -1.4 H4.4" stroke="#3a2e22" stroke-width="1.2"/><path d="M-3.4 1.3 H3.4 M-2.2 3 H2.2" stroke="#8a7a6a" stroke-width=".5"/></g>`},
+ 6:{at:[60, 148], svg:`<path d="M-5.4 0 L-1.6 -17 M5.4 0 L1.6 -17" stroke="#8a5a3c" stroke-width="1.1" stroke-linecap="round"/><path d="M0 -15 V0" stroke="#6e4630" stroke-width=".9"/>
+   <path d="M-5.6 -4.2 V-12.8 Q-5.6 -17.6 0 -17.6 Q5.6 -17.6 5.6 -12.8 V-4.2Z" fill="#c9912c"/><path d="M-4.2 -5.4 V-12.6 Q-4.2 -16.2 0 -16.2 Q4.2 -16.2 4.2 -12.6 V-5.4Z" fill="#ecc85e"/>
+   <circle cx="0" cy="-12.4" r="1.7" fill="#f2d7b6"/><path d="M-2.9 -5.4 Q-2.7 -10.6 0 -10.6 Q2.7 -10.6 2.9 -5.4Z" fill="#3e63a8"/><path d="M-1.7 -13.4 Q0 -15 1.7 -13.4" stroke="#6e4630" stroke-width=".8" fill="none"/>
+   <path d="M-6.6 -3.8 H6.6" stroke="#8a5a3c" stroke-width="1.3" stroke-linecap="round"/>`},
+ 7:{at:[349, 110], hang:true, svg:`<path d="M0 0 V5" stroke="#7a4e2e" stroke-width="1"/><circle cx="0" cy="5.8" r="1.3" fill="none" stroke="#b07a22" stroke-width=".7"/>
+   <path d="M-3 7.2 H3 L4 15 L6 17.6 H-6 L-4 15Z" fill="#d79b34"/><path d="M-4.6 16.2 H4.6" stroke="#b07a22" stroke-width=".7"/><path d="M-1.4 9 V14" stroke="#f3cf7a" stroke-width=".9" stroke-linecap="round"/>
+   <circle cx="0" cy="18.9" r="1.3" fill="#8a5a22"/><path d="M1.4 5 Q3.4 7 3.2 10.4" stroke="#c0504a" stroke-width="1" fill="none" stroke-linecap="round"/>`},
+ 8:{at:[85, 148], svg:`<rect x="-8" y="-2.4" width="16" height="2.4" rx=".5" fill="#ece0c4"/><rect x="-7.6" y="-4.7" width="15.4" height="2.4" rx=".5" fill="#f7eedb"/><rect x="-8.3" y="-7" width="16" height="2.4" rx=".5" fill="#ece0c4"/>
+   <path d="M-7.6 -4.7 H7.8 M-8 -2.4 H8" stroke="#d6c39c" stroke-width=".45"/><path d="M2.2 -7.2 V0" stroke="#c0504a" stroke-width="1"/>
+   <path d="M2.2 -7.4 q-2.4 -2.2 -3.4 -.3 M2.2 -7.4 q2.4 -2.2 3.4 -.3" stroke="#c0504a" stroke-width=".8" fill="none"/><path d="M-7.4 -7.6 L-1 -9.6" stroke="#a8844a" stroke-width="1" stroke-linecap="round"/>`},
+ 9:{at:[301, 104], svg:`<rect x="-6" y="-2" width="12" height="2" rx=".5" fill="#8a5a3c"/><path d="M-5 -2 L-4.2 -11 H4.2 L5 -2Z" fill="#efe2c4"/>
+   <path d="M-3.2 -11 L-2.7 -17 H2.7 L3.2 -11Z" fill="#e3d2ae"/><rect x="-1.8" y="-21" width="3.6" height="4" fill="#efe2c4"/><path d="M-4.6 -11 H4.6 M-3 -17 H3" stroke="#cdb994" stroke-width=".8"/>
+   <rect x="-1" y="-8" width="2" height="2.6" rx=".4" fill="#b99a6e"/><path d="M0 -25.6 C-2.1 -23.4 -1.6 -21.5 0 -21 C1.6 -21.5 2.1 -23.4 0 -25.6Z" fill="#f2a83a"/>`},
+ 10:{at:[108, 148], svg:`<g transform="rotate(-6)"><rect x="-7" y="-14" width="14" height="14" rx="1" fill="#2f5fa8"/><path d="M-5.6 -11.8 H5.6" stroke="#e9e3d0" stroke-width=".7" stroke-dasharray="1 1.3"/>
+   <ellipse cx="-0.6" cy="-6.6" rx="3.8" ry="1.9" fill="#f0c75a"/><circle cx="3.4" cy="-7.6" r="1.5" fill="#f0c75a"/><path d="M3.6 -8.9 Q5.4 -10.4 4.8 -11.2" stroke="#f0c75a" stroke-width=".7" fill="none"/>
+   <path d="M-3.4 -5.2 V-2.6 M-1.6 -5.2 V-2.6 M0.8 -5.2 V-2.6 M2.6 -5.2 V-2.6" stroke="#f0c75a" stroke-width=".8"/><path d="M-4.3 -7 Q-5.8 -6.4 -5.6 -4.6" stroke="#f0c75a" stroke-width=".5" fill="none"/></g>`}
+};
+let lastSouv = null;
+function drawSouvenirs(chs) {
+  const before = lastSouv === null ? null : lastSouv ? lastSouv.split(',') : [];
+  els.souv.innerHTML = chs.map(ch => { const o = SOUV[ch]; if (!o) return '';
+    const fresh = before && !before.includes(String(ch));
+    return `<g transform="translate(${o.at[0]} ${o.at[1]})"><g class="sv${fresh ? ' new' : ''}"><g${o.hang ? ' class="sway"' : ''}>${o.svg}</g></g></g>`; }).join('');
+  lastSouv = chs.join(',');
+}
 /* One glowing jar on the lower shelf for each open shelf of fragments (four at first, up to seven). */
 let lastJars = '';
 function drawJars(decks) {
@@ -672,7 +720,7 @@ function portrait(L) {
 const Scene = {
   mount(host) {
     root = host; host.innerHTML = stageSVG(); svgEl = host.querySelector('svg');
-    for (const id of ['jars','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
+    for (const id of ['jars','souv','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
     const q = c => els.owl.querySelector(c);
     owl.el = {root:q('.oRoot'), head:q('.oHead'), eyes:q('.oEyes'), shut:q('.oShut'), wl:q('.oWingL'), wr:q('.oWingR'), zz:q('.oZz'), beak:q('.oBeak')};
     requestAnimationFrame(frame);
@@ -681,6 +729,10 @@ const Scene = {
   sync(S) {
     { const open = MC.DECKS.filter(d => d.ch <= S.chapter), jk = open.map(d => d.id).join('');
       if (jk !== lastJars) { lastJars = jk; drawJars(open); } }
+    /* A memory's souvenir appears once its letter has been read (not while the echoes fly to the frame). */
+    { const done = MC.rules.endlessOn(), now = S.arch && S.arch.done && S.modal !== 'memory' && !Scene.pendingMemory, got = [];
+      for (let ch = 1; ch <= 10; ch++) if (ch < S.chapter || (ch === S.chapter && (now || done))) got.push(ch);
+      if (got.join(',') !== lastSouv) drawSouvenirs(got); }
     { const E = MC.rules.ERA(), endless = MC.rules.endlessOn(), key = E.ch + (endless ? 'e' : '');
       if (key !== lastChapter) { lastChapter = key; setScene(E.scene, E.hats, endless ? 11 : E.ch); } }
     let t = 0.04, open = false, c = null;

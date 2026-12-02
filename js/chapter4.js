@@ -8,7 +8,7 @@ MC.ERA4 = {ch:4, label:'1750 to 1815', scene:'printers', mood:'printers-row', cu
   local:{year:1789, jobs:["printer's apprentice",'pamphleteer','wigmaker','chimney sweep','bookseller','baker','coach driver','tailor','lamplighter','fishmonger']},
   merchantLook:{hat:'tricorne', hatColor:'#2a1c24'},
   archivist:'Hoo. The ink is barely dry on this street. Your next memory sleeps in the 1780s, and I suspect someone you know is in it. Bring me echoes from that decade, one a day. Have you one now?',
-  memory:{title:'The Quill', date:'November 21, 1783', perk:'quill', perkName:'The Quill', perkText:'Once a day, while preparing your wares, choose one fragment from your shelves to put on the stall instead of drawing it.',
+  memory:{title:'The Quill', date:'November 21, 1783', souvenir:'a little painted balloon', perk:'quill', perkName:'The Quill', perkText:'Once a day, while preparing your wares, choose one fragment from your shelves to put on the stall instead of drawing it.',
    lines:[
     'Paris, November 1783. In a crowded château garden, a great painted balloon strains at its ropes above a crackling fire.',
     'You stand at a little stall at the edge of the crowd, a quill in your hand, writing a sale into your ledger. At the next stall, a man in a tricorne hat is doing exactly the same.',

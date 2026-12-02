@@ -7,7 +7,7 @@ MC.ERA9 = {ch:9, label:'500 BCE to 500 CE', scene:'forum', mood:'forum', custome
   merchantLook:{hat:'petasos', hatColor:'#8c6a2f'},
   news:['Years before the common era show as BCE, and they count down: 300 BCE is older than 200 BCE.'],
   archivist:'Hoo. Marble, and everyone in sandals. Your next memory sleeps in the 200s BCE, across the sea from here. Bring me echoes from that century, one a day. Have you one now?',
-  memory:{title:'The Lighthouse', date:'Alexandria, around 240 BCE', perk:'bronze', perkName:'The Bronze Coin', perkShort:'Once a day, one sale pays double',
+  memory:{title:'The Lighthouse', date:'Alexandria, around 240 BCE', souvenir:'a model of the great lighthouse', perk:'bronze', perkName:'The Bronze Coin', perkShort:'Once a day, one sale pays double',
    perkText:'Haggle. Once a day, flip the coin before a sale, and that customer pays double.',
    lines:[
     'Alexandria, around 240 BCE. A harbor crowded with ships from every shore of the sea, and above it a lighthouse taller than anything you have ever seen.',

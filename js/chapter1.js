@@ -18,23 +18,40 @@ MC.DECK_NOUN = {L:'a moment of leadership or revolution', W:'something about war
 
 /* A shopper's wish: a bonus clue about themselves or their family. `since` keeps it true to the shopper's own time. */
 MC.HINTS = [
- {wish:"Even better if it's about medicine. My mother was a nurse for forty years.", tag:'medicine', tip:"She'd have loved this one."},
- {wish:"I'd love it if it had something to do with the stars. I keep a telescope on my balcony.", tag:'space', since:1600, tip:"I'll look at the sky differently tonight."},
- {wish:'If it comes from the Olympics, even better. My grandmother never missed one.', tag:'olympics', since:1900, orBefore:390, tip:'Gran will be thrilled.'},
- {wish:"Best of all if a woman is at the heart of it. My daughter plays on a girls' team back home.", tag:'women', since:1900, tip:'Her whole team needs to hear about this.'},
- {wish:"Even better if it's about a country winning its independence. Mine just turned one hundred.", tag:'independence', since:1880, tip:'How fitting!'},
- {wish:"And if it's about computing machines, all the better. My son repairs calculating engines for a living.", tag:'computer', since:1860, tip:"Ha! Right up his alley."},
- {wish:'A leader in it would be perfect. My family argues about politics at every dinner.', deck:'L', tip:"That'll liven up Sunday dinner."},
- {wish:'Extra special if somebody broke a record. I run every morning before work.', tag:'record', tip:"Now that's motivation."},
- {wish:"Even better if it's about making peace. My parents met at a peace rally.", tag:'peace', since:1840, tip:"They'll be so touched."},
- {wish:"Best of all if it's a historic first. I always want to be first in line.", tag:'first', tip:'First! I love it.'},
- {wish:"And if it's football, all the better. I never miss a match on the wireless.", tag:'soccer', since:1925, tip:'Wait till I tell the lads.'},
- {wish:"I'd love it if there were a great speech in it. My daughter is captain of her debate team.", tag:'speech', since:1880, tip:"She'll be borrowing a line or two from this."},
- {wish:'If there is music in it, even better. My sister plays piano in a dance hall most nights.', tag:'music', since:1860, tip:"She'll be playing it by Friday."},
- {wish:"Extra special if it's about the movies. I never miss a picture show.", tag:'film', since:1905, tip:'Better than the pictures!'},
- {wish:'A great building would be perfect. My father builds tall ones.', tag:'building', tip:"He'll want to frame this."},
- {wish:"Even better if it's a great voyage. My uncle builds ships in bottles.", tag:'voyage', since:1790, tip:"He'll want this one in a bottle."},
- {wish:"And if it's about trade, all the better. My brother works down at the docks.", tag:'trade', tip:'The dockhands will love it.'}
+ {wish:"Even better if it's about medicine. My mother was a nurse for forty years.", tag:'medicine', tip:"She'd have loved this one.",
+  back:"I set it beside my mother's things. For a moment it felt like she was in the room."},
+ {wish:"I'd love it if it had something to do with the stars. I keep a telescope on my balcony.", tag:'space', since:1600, tip:"I'll look at the sky differently tonight.",
+  back:"I took it out to the balcony with my telescope that night. I'd swear the stars looked closer."},
+ {wish:'If it comes from the Olympics, even better. My grandmother never missed one.', tag:'olympics', since:1900, orBefore:390, tip:'Gran will be thrilled.',
+  back:'Gran held it in both hands and told me about every Games she has ever seen. It took all evening.'},
+ {wish:"Best of all if a woman is at the heart of it. My daughter plays on a girls' team back home.", tag:'women', since:1900, tip:'Her whole team needs to hear about this.',
+  back:'My daughter told her whole team about it before their match. They won, and now they call it their lucky echo.'},
+ {wish:"Even better if it's about a country winning its independence. Mine just turned one hundred.", tag:'independence', since:1880, tip:'How fitting!',
+  back:'We brought it to the centenary celebrations. People kept stopping to ask about it.'},
+ {wish:"And if it's about computing machines, all the better. My son repairs calculating engines for a living.", tag:'computer', since:1860, tip:"Ha! Right up his alley.",
+  back:'My son took one look and started sketching machines of his own. I may have started something.'},
+ {wish:'A leader in it would be perfect. My family argues about politics at every dinner.', deck:'L', tip:"That'll liven up Sunday dinner.",
+  back:'Dinner was louder than ever. Everyone took a side, and we talked long after the plates were cleared.'},
+ {wish:'Extra special if somebody broke a record. I run every morning before work.', tag:'record', tip:"Now that's motivation.",
+  back:"I've thought about it on every morning run since. My legs have never felt lighter."},
+ {wish:"Even better if it's about making peace. My parents met at a peace rally.", tag:'peace', since:1840, tip:"They'll be so touched.",
+  back:'My parents were so touched. They told me how they met all over again, holding hands the whole time.'},
+ {wish:"Best of all if it's a historic first. I always want to be first in line.", tag:'first', tip:'First! I love it.',
+  back:'Naturally, I was first home to tell everyone. Now they all want to be first to see it.'},
+ {wish:"And if it's football, all the better. I never miss a match on the wireless.", tag:'soccer', since:1925, tip:'Wait till I tell the lads.',
+  back:"I told the lads, and now it sits on the table for luck whenever there's a match on."},
+ {wish:"I'd love it if there were a great speech in it. My daughter is captain of her debate team.", tag:'speech', since:1880, tip:"She'll be borrowing a line or two from this.",
+  back:'My daughter borrowed a line or two, just as I said she would. Her team won the round.'},
+ {wish:'If there is music in it, even better. My sister plays piano in a dance hall most nights.', tag:'music', since:1860, tip:"She'll be playing it by Friday.",
+  back:'My sister wrote a little tune about it. She played it at the dance hall, and they asked for it twice.'},
+ {wish:"Extra special if it's about the movies. I never miss a picture show.", tag:'film', since:1905, tip:'Better than the pictures!',
+  back:"I've told everyone it's better than the pictures. Now my friends want to find your shop."},
+ {wish:'A great building would be perfect. My father builds tall ones.', tag:'building', tip:"He'll want to frame this.",
+  back:'My father framed it, just as I said. It hangs over his work table, and he looks up at it every morning.'},
+ {wish:"Even better if it's a great voyage. My uncle builds ships in bottles.", tag:'voyage', since:1790, tip:"He'll want this one in a bottle.",
+  back:"My uncle wanted it in a bottle, of course. He's building a tiny ship to sail beside it."},
+ {wish:"And if it's about trade, all the better. My brother works down at the docks.", tag:'trade', tip:'The dockhands will love it.',
+  back:'The dockhands loved it. My brother says they tell the story on every lunch break now.'}
 ];
 
 MC.MERCHANT = {name:'Marlowe', role:'The Merchant', from:'a fellow trader, of every century', habit:'hat',
@@ -101,6 +118,18 @@ MC.BROWSE = ['Just browsing... oh, this one!',"Ooh. I'll take this, please.",'I 
 MC.THANKS = ['Wonderful, that is exactly it!','Oh, perfect.','Yes! Just what I hoped for.','Lovely. Thank you kindly.'];
 MC.LEAVE = ["Never mind. I'll pop back another century. Thank you!",'Ah well. Thank you for trying!'];
 MC.DECLINE = ['No trouble at all. Maybe next time!','Quite all right. Good day to you!'];
+/* Shoppers who come back: a day or so after a sale, someone pops in to say what the echo meant (D-65).
+   A shopper whose wish came true says the wish's own return line; anyone else says one of these.
+   They come from every era and may have bought hard history, so these stay true for any echo. */
+MC.BACK = {
+ hello:{1:'Hello again! You found me this echo yesterday.', n:'Hello again! You found me this echo the other day.'},
+ any:["I've told the story to everyone who would listen. Even my grumpy uncle asked to hear it twice.",
+  'I keep thinking about the people in it. History feels much closer than it used to.',
+  'My neighbors came over just to hear about it. We talked late into the night.',
+  "My family passed it from hand to hand all evening. Everyone had questions I couldn't answer, so I may be back.",
+  "It's the first thing visitors ask about now. I tell them a little shop outside time found it for me, and they think I'm joking.",
+  "I didn't expect it to stay with me like this. It comes back to me at odd moments, and I'm glad it does."],
+ bye:["I won't keep you. Thank you again!", "That's all, really. I just wanted you to know.", "Well, I'd best be off. Keep a light on for me!"]};
 MC.SKIN = ['#f3d2b3','#e0b48f','#c58d63','#9a6644','#6e4630','#f0c9a5'];
 MC.COATS = ['#2f5d62','#7a3e48','#5b5f97','#8c6a2f','#3d6b4f','#6d4c7d','#a5573a','#2e4a6b'];
 MC.HAIR = ['#2b1d16','#5a3a22','#8a5a2b','#c9a15a','#d9d2c5','#3a2a3a'];

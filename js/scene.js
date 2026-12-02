@@ -567,6 +567,9 @@ async function react(out, c) {
     }
     burst(cx, cy, out.tip ? 14 : 10);
     if (p && p.kind === 'person') { p.busy++; p.talk = 1.3; p.happy = 1; if (!RM) await hop(p); await wait(900); await tw(p, {happy:0}, 200); p.busy--; }
+  } else if (out.kind === 'heard') {
+    /* A shopper back to say what their echo meant: a happy little hop, nothing changes hands. */
+    if (p && p.kind === 'person') { p.busy++; p.talk = 1.2; p.happy = 1; if (!RM) await hop(p); await wait(800); await tw(p, {happy:0}, 220); p.busy--; }
   } else if (out.kind === 'swapped') {
     burst(cx, cy, 6);
     if (p && p.kind === 'person') { p.busy++; p.talk = 1.2; await tw(p, {hx:-14, hy:-86}, 280); await tw(p, {hatY:-7, hatRot:-14}, 200, 'out'); await wait(260); await tw(p, {hatY:0, hatRot:0}, 200); await tw(p, {hx:0, hy:0}, 260); p.busy--; }

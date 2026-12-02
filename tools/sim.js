@@ -27,6 +27,7 @@ for (let g = 0; g < 200; g++) {
         if (!c.done) {
           if (c.type === 'browser') R.act('ring');
           else if (c.type === 'trader') R.act('decline');
+          else if (c.type === 'back') R.act('hearback');
           else { asked++; const req = R.buildReq(c.spec), w = R.avail().find(x => req.test(R.FX[x.id]));
             if (w) { R.act('sel', w.i); const o = R.act('offer'); if (o.kind === 'sold') ans++; else errors++; } else R.act('decline'); }
         }

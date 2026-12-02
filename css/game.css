@@ -228,3 +228,4 @@ textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;wo
 .anc .hope{margin:6px 0 0;font-size:calc(13px * var(--ts));color:var(--soft)}.anc .hope q{display:inline;margin:0;font-size:inherit}
 .anc.yet{display:block;border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-top:8px;color:var(--soft);font-size:calc(14px * var(--ts))}
 .anc>div,.famrow>span:last-child{min-width:0;overflow-wrap:break-word}
+.cstory .heard q{font-style:italic;quotes:'“' '”'}.cstory .heard span{display:block;font-size:calc(13px * var(--ts));color:var(--soft);margin-top:2px}

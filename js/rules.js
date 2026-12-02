@@ -109,7 +109,7 @@ function themedSpec(ev, f) {
 const KEY = 'moments-and-co-anim-v1';
 function newGame() {
   return {v:5, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
-    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), metNow:[], regLog:{}, regTurn:0, merchant:0, merchantCh:0,
+    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), metNow:[], regLog:{}, backlog:[], heard:{}, heardN:0, regTurn:0, merchant:0, merchantCh:0,
     arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
     dayQueue:null, spyLooked:false, coinUsed:false, coinFor:null, astroUsed:false, finale:null, ending:null, historyPrice:null, endless:false, endlessFrom:null, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
@@ -130,6 +130,10 @@ function migrate(s) {
      Older saves only know this chapter's finished requests; earlier chapters have no note. */
   if (!Array.isArray(s.metNow)) s.metNow = Object.keys(s.regs || {}).filter(k => (s.regs[k] || 0) > 0);
   if (!s.regLog || typeof s.regLog !== 'object') s.regLog = {};
+  /* Shoppers who come back: recent sales they may return about, and what they said, by fragment. */
+  if (!Array.isArray(s.backlog)) s.backlog = [];
+  if (!s.heard || typeof s.heard !== 'object') s.heard = {};
+  if (typeof s.heardN !== 'number') s.heardN = 0;
   return s;
 }
 /* lastPlayed is stamped on every save, so the next visit can tell whether the player has been away. */
@@ -298,7 +302,28 @@ function buildQueue() {
   while (specials.length + fill.length < per) fill.push({type: rng() < 0.4 ? 'browser' : 'seeker'});
   const spots = shuffle([1, 2, 3, 4, 5, 6]).slice(0, specials.length).sort((a, b) => a - b), out = [fill.shift()];
   for (let pos = 1; out.length < per; pos++) out.push(spots.includes(pos) ? specials.shift() : fill.shift() || specials.shift());
+  const r = returner(); if (r) out.unshift({type:'back', r:{...r}});
   return {queue:out, turn};
+}
+/* Shoppers who come back (D-65): a day to three days after a sale, now and then, someone pops in first thing
+   to say what the echo meant. A bonus visit on top of the day's customers: no sale, no hours.
+   The very first one comes as soon as there's someone to come back; after that, about two days in five.
+   Neighbors from down the street only come back while the window still shows their street. */
+function returner() {
+  const ok = (S.backlog || []).filter(r => S.day - r.d >= 1 && S.day - r.d <= 3 && (!r.loc || r.ch === S.chapter));
+  if (!ok.length || (S.heardN > 0 && rng() >= 0.4)) return null;
+  const warm = ok.filter(r => r.h >= 0);
+  return pick(warm.length ? warm : ok);
+}
+function noteSale(c, f, wish) {
+  S.backlog.push({d:S.day, ch:S.chapter, n:c.name, f:c.from, l:c.look, id:f.id, h:wish ? c.hint : -1, loc:!!c.local});
+  if (S.backlog.length > 8) S.backlog = S.backlog.slice(-8);
+}
+const backBody = r => r.h >= 0 && HINTS[r.h] && HINTS[r.h].back ? HINTS[r.h].back : MC.BACK.any[r.g] || MC.BACK.any[0];
+/* What a shopper said when they came back about this fragment, for the collection. */
+function heardOf(id) {
+  const r = S.heard && S.heard[id];
+  return r ? {who:`${r.n}, ${r.f}`, line:backBody(r)} : null;
 }
 /* The Spyglass: the day is set early, and the first two shoppers' requests are written in advance,
    leaning on the whole collection (the stall isn't drawn yet). */
@@ -308,7 +333,8 @@ function prepSpyglass() {
   for (const q of dq.queue) if (q.type === 'seeker' && n < 2) { q.pre = seekerSpec(wares); n++; }
   S.dayQueue = dq;
 }
-const spyglassView = () => S.dayQueue && has('spyglass') ? S.dayQueue.queue.map((q, i) => q.pre ? {...q.pre, at:i + 1} : null).filter(Boolean) : [];
+/* Shoppers are numbered as customers: someone coming back to say thanks doesn't count. */
+const spyglassView = () => S.dayQueue && has('spyglass') ? S.dayQueue.queue.filter(q => q.type !== 'back').map((q, i) => q.pre ? {...q.pre, at:i + 1} : null).filter(Boolean) : [];
 function openShop() {
   const stall = [], used = new Set(), put = id => { used.add(id); stall.push({id, sold:false}); };
   const alloc = {...S.alloc};
@@ -325,6 +351,7 @@ function openShop() {
   const dq = S.dayQueue || buildQueue();
   if (!has('spyglass')) dq.queue.forEach(q => { delete q.pre; });
   S.regTurn = dq.turn; S.dayQueue = null;
+  S.backlog = (S.backlog || []).filter(r => S.day - r.d <= 3);
   S.shop = {stall, queue:dq.queue, ci:0, cur:null, earned:0, tips:0, street:0, sales:0, brightened:[], gifts:[], soldOut:false, sealed:null};
   S.phase = 'shop'; S.detail = null;
   arrive();
@@ -367,6 +394,14 @@ function arrive() {
   }
   if (q.type === 'regular' && (!q.rid || !REGS()[q.rid] || !regStep(q.rid))) q.type = c.type = 'seeker';
   if (q.type === 'archivist' && S.arch.done) q.type = c.type = 'seeker';
+  if (q.type === 'back' && !q.r) q.type = c.type = 'browser';
+  if (c.type === 'back') {
+    const r = q.r, i = S.backlog.findIndex(x => x.d === r.d && x.id === r.id && x.n === r.n);
+    if (i >= 0) S.backlog.splice(i, 1);
+    const g = r.h >= 0 ? -1 : Math.floor(rng() * MC.BACK.any.length);
+    Object.assign(c, {name:r.n, from:r.f, look:r.l, echo:r.id, ago:Math.max(1, S.day - r.d), bh:r.h, bg:g});
+    S.heard[r.id] = {n:r.n, f:r.f, h:r.h, g}; S.heardN = (S.heardN || 0) + 1;
+  }
   if (c.type === 'browser') Object.assign(c, randomPerson(), {say:pick(MC.BROWSE)});
   else if (c.type === 'seeker') {
     Object.assign(c, q.pre || seekerSpec(avail().map(x => FX[x.id])), {greet:greeting()});
@@ -413,6 +448,7 @@ const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp
 const knownBy = (sp, y) => sp.k === 'future' || sp.k === 'life' || (!laterThan(sp, y) && LIVE().some(f => f.year <= y && buildReq(sp).test(f)));
 function speech(c) {
   if (c.type === 'browser') return c.say;
+  if (c.type === 'back') return `${c.ago > 1 ? MC.BACK.hello.n : MC.BACK.hello[1]} ${backBody({h:c.bh, g:c.bg})}`;
   if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
   if (c.type === 'regular') return c.endless ? MC.ENDLESS[c.rid].ask : REGS()[c.rid].steps[c.step].ask;
   if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${yr(FX[id].year)})`, L = endlessOn() && S.ending && MC.ENDLESS_MERCHANT ? MC.ENDLESS_MERCHANT[S.ending] : ERA().merchant, line = endlessOn() ? pick(L) : L[Math.min(S.merchantCh || 0, L.length - 1)];
@@ -443,7 +479,7 @@ function act(a, arg) {
   switch (a) {
     case 'sel': {
       const i = +arg; S.detail = sh.stall[i].id; S.detailIdx = i;
-      if (!c.done && c.type !== 'browser' && !sh.stall[i].sold) c.sel = c.sel === i ? null : i;
+      if (!c.done && c.type !== 'browser' && c.type !== 'back' && !sh.stall[i].sold) c.sel = c.sel === i ? null : i;
       return {kind:'select'}; }
     case 'ring': {
       /* Browsers leave the ware under the Wax Seal alone. */
@@ -470,7 +506,7 @@ function act(a, arg) {
       if (c.type === 'seeker' && c.hint >= 0 && hintTest(HINTS[c.hint], f)) { tip = 2; S.hours += 2; sh.earned += 2; sh.tips += 2; }
       c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
       const out = {kind:'sold', slot, tip:!!tip};
-      if (c.type === 'seeker') c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : '');
+      if (c.type === 'seeker') { c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : ''); noteSale(c, f, !!tip); }
       if (c.type === 'regular' && c.endless) c.msg = MC.ENDLESS[c.rid].thanks;
       else if (c.type === 'regular') {
         const R = REGS()[c.rid], st = R.steps[c.step];
@@ -488,7 +524,12 @@ function act(a, arg) {
           if (ERA().finale && !S.finale) S.finale = 'ask'; }
       }
       return out; }
+    case 'hearback': {
+      if (!c || c.type !== 'back' || c.done) return null;
+      c.done = true; c.msg = pick(MC.BACK.bye);
+      return {kind:'heard'}; }
     case 'decline': {
+      if (c && c.type === 'back') return act('hearback');
       c.done = true; c.sel = null;
       if (c.type === 'trader') { c.msg = 'Suit yourself. Another time.'; return {kind:'declined'}; }
       c.msg = c.type === 'seeker' ? pick(MC.DECLINE) : "No rush. I'll come back another day.";
@@ -504,7 +545,7 @@ function act(a, arg) {
       c.msg = `A pleasure. ${gave.name} goes with me, and ${got.name} is on your stall now.`;
       return {kind:'swapped', slot}; }
     case 'haggle':
-      if (has('bronze') && !S.coinUsed && c && !c.done && c.type !== 'trader') { S.coinUsed = true; S.coinFor = sh.ci; return {kind:'haggle'}; }
+      if (has('bronze') && !S.coinUsed && c && !c.done && c.type !== 'trader' && c.type !== 'back') { S.coinUsed = true; S.coinFor = sh.ci; return {kind:'haggle'}; }
       return null;
     case 'pickoffer':
       if (c && c.offers && !c.done && c.offers.includes(arg)) { c.offer = arg; return {kind:'select'}; }
@@ -576,7 +617,7 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
-  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since, families,
+  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since, families, heardOf, buildQueue,
   yr, periodOf, periodLabel, goalSpec, goalLabel, goalTest, turnAstrolabe, endlessOn, seeFinale, choose,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

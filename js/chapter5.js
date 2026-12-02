@@ -5,8 +5,10 @@ MC.START.I = [];
 MC.DECK_NOUN.I = 'a great idea or belief';
 MC.HABITS.sch = 'pages';
 MC.HINTS.push(
- {wish:"Even better if it's about a big idea. My grandmother argues with philosophers in her sleep.", deck:'I', tip:'Gran will have plenty to say about this.'},
- {wish:"Best of all if there's a great book in it. I read every night before I sleep.", tag:'book', tip:"That's my next few nights spoken for."});
+ {wish:"Even better if it's about a big idea. My grandmother argues with philosophers in her sleep.", deck:'I', tip:'Gran will have plenty to say about this.',
+  back:'Gran had plenty to say, just as I promised. We talked it over every evening that week.'},
+ {wish:"Best of all if there's a great book in it. I read every night before I sleep.", tag:'book', tip:"That's my next few nights spoken for.",
+  back:"It kept me company for three nights running, just as I said. I've read everything I can find about it since."});
 
 MC.ERA5 = {ch:5, label:'1600 to 1750', scene:'canal', mood:'canal-market', customers:11, eraPacks:true, crateGoal:2,
   hats:['capotain','capotain','plumed','plumed','coif','coif','none','cap'], goal:{decade:1680, n:3},

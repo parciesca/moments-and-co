@@ -23,7 +23,7 @@ Agreed with Gary on Dec 2, 2026, after reviewing the suggestion box ([SUGGESTION
 ## 2. While she plays, if she's enjoying it (in this order)
 
 1. The family album (suggestion 7): every ancestor met, family by family. It makes the ending land. **Done Dec 2 (D-64).**
-2. Customers who come back (10): a shopper returns to say what the echo meant.
+2. Customers who come back (10): a shopper returns to say what the echo meant. **Done Dec 2 (D-65).**
 3. Souvenirs on the shelves (11): one object from each memory, for looks only.
 4. Small secrets (6): Gary's to write if he wants a personal touch, planted in the chapters she'll actually reach.
 

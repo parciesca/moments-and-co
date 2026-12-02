@@ -75,8 +75,8 @@ function revealRequest(c) {
     const S = R.S;
     if (userAt > asked || S.modal || S.phase !== 'shop' || !S.shop || S.shop.cur.key !== c.key || S.shop.cur.done) return;
     const cards = document.querySelectorAll('.stall .card');
-    const last = c.type === 'browser' && c.bought != null ? cards[c.bought] : cards[cards.length - 1];
-    frame(document.querySelector('.talk'), last);
+    const last = c.type === 'browser' && c.bought != null ? cards[c.bought] : cards[cards.length - 1], talk = document.querySelector('.talk');
+    frame(talk, c.type === 'back' ? talk : last);
   }, c.type === 'archivist' ? 1500 : 1150);
 }
 
@@ -126,14 +126,15 @@ function renderPrep() {
    <div class="panel">${rows}<div class="slots" aria-label="${R.allocSum()} of ${S.slots} slots set">${slots.join('')}<em>${R.allocSum()} of ${S.slots}</em></div></div>${peeked}</section>`;
 }
 function renderShop() {
-  const sh = S.shop, c = sh.cur, needs = !c.done && c.type !== 'browser';
+  const sh = S.shop, c = sh.cur, needs = !c.done && c.type !== 'browser' && c.type !== 'back';
   const badge = c.type === 'regular' ? `<span class="badge">${esc(R.REGS()[c.rid].role)} · ${S.regs[c.rid]}/${R.REGS()[c.rid].steps.length}</span>`
-    : c.type === 'trader' ? `<span class="badge">${MERCHANT.role}</span>` : c.type === 'archivist' ? `<span class="badge glow">Memory ${S.arch.given.length}/${R.ERA().goal.n}</span>` : '';
+    : c.type === 'trader' ? `<span class="badge">${MERCHANT.role}</span>` : c.type === 'back' ? '<span class="badge">Back to say thanks</span>' : c.type === 'archivist' ? `<span class="badge glow">Memory ${S.arch.given.length}/${R.ERA().goal.n}</span>` : '';
   const fresh = talkKey !== c.key; talkKey = c.key;
   const mem = c.memLine ? `<div class="memline"><span>A memory stirs</span>${esc(c.memLine)}</div>` : '';
   const talk = `<section class="talk${fresh ? ` fresh${c.type === 'archivist' ? ' owlturn' : ''}` : ''}" aria-live="polite"><div class="who"><b>${esc(c.name)}</b><span>${esc(c.from)}</span>${badge}</div>
     <p class="say">${esc(c.line || R.speech(c))}</p>
     ${c.type === 'trader' && !c.done ? (c.offers ? `<div class="offer two">${c.offers.map(id => card(id, {action:'pickoffer', arg:id, sel:c.offer === id})).join('')}</div>` : `<div class="offer">${card(c.offer)}</div>`) : ''}
+    ${c.type === 'back' ? `<div class="offer">${card(c.echo)}</div>` : ''}
     ${c.msg ? `<p class="reply">${esc(c.msg)}</p>` : ''}${mem}${c.pay ? `<span class="pay">${esc(c.pay)}</span>` : ''}${c.gift ? `<p class="note"><span class="pay gift">Gift</span> ${esc(c.gift)}</p>` : ''}
     ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}</section>`;
   const d = S.detail && FX[S.detail];
@@ -143,7 +144,7 @@ function renderShop() {
   const glow = S.lampFor === sh.ci && !c.done && c.spec ? R.buildReq(c.spec) : null;
   const grid = sh.stall.map((w, i) => card(w.id, {action:'sel', arg:i, sel:c.sel === i, sold:w.sold, sealed:R.has('seal') && sh.sealed === i && !w.sold, lit:c.bought === i || c.sold === i || (glow && !w.sold && glow.test(FX[w.id])), street:true})).join('');
   const lamp = (R.has('lamp') && !S.lampUsed && !c.done && c.spec ? ' <button type="button" class="linkbtn" data-a="lamp">Light the gas lamp</button>' : '')
-    + (R.has('bronze') && !S.coinUsed && !c.done && c.type !== 'trader' ? ' <button type="button" class="linkbtn" data-a="haggle">Flip the Bronze Coin</button>' : '')
+    + (R.has('bronze') && !S.coinUsed && !c.done && c.type !== 'trader' && c.type !== 'back' ? ' <button type="button" class="linkbtn" data-a="haggle">Flip the Bronze Coin</button>' : '')
     + (R.has('bronze') && S.coinFor === sh.ci && !c.done ? ' <b class="coinon">The Bronze Coin is spinning: this sale pays double.</b>' : '');
   const sealTip = R.has('seal') && sh.sealed == null && !S.detail ? ' Tap a ware to press the Wax Seal on it.' : '';
   return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? (c.offers ? 'Tap the fragment you want, then a ware to give for it.' : 'Tap a ware to offer in trade.') : 'Tap a ware, then Offer.') : 'Tap any ware to read about it.'}${sealTip}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
@@ -188,6 +189,7 @@ function renderBar() {
     const msg = `<span class="msg">${esc(S.event.name)} · ${left ? `${left} more today` : 'Last customer'}</span>`;
     if (c.done) h = `${msg}<button type="button" class="btn pri" data-a="next">${last ? 'Close up' : 'Next customer'}</button>`;
     else if (c.type === 'browser') h = `${msg}<button type="button" class="btn pri" data-a="ring">Ring it up</button>`;
+    else if (c.type === 'back') h = `${msg}<button type="button" class="btn pri" data-a="hearback">Lovely to hear</button>`;
     else if (c.type === 'trader') h = `${msg}<button type="button" class="btn" data-a="decline">No thanks</button><button type="button" class="btn pri" data-a="swap" ${c.sel === null ? 'disabled' : ''}>Swap</button>`;
     else h = `${msg}<button type="button" class="btn" data-a="decline">Nothing today</button><button type="button" class="btn pri" data-a="offer" ${c.sel === null ? 'disabled' : ''}>Offer</button>`;
   } else if (S.phase === 'market') h = `<span class="msg">${S.hours} hours to spend</span><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="morning">Open tomorrow</button>`;
@@ -242,7 +244,7 @@ function renderModal() {
   if (S.modal === 'coll') h = letter('Your collection', `<p>${R.ownedAll().length} of ${R.LIVE().length} fragments. Archiving takes a fragment off its shelf so your draws stay focused. A shelf keeps at least 3.</p>` +
     R.unlocked().map(d => `<h4 style="color:${ink(d.color)}">${esc(d.name)} · ${S.owned[d.id].length}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
       `<div class="crow${collOpen === f.id ? ' open' : ''}"><span class="y">${yrHTML(f.year)}</span><button type="button" class="cname" data-a="cstory" data-v="${f.id}" aria-expanded="${collOpen === f.id}"><span class="cn">${esc(f.name)}</span><small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></button>${S.phase === 'shop' ? '' : `<button type="button" class="btn sm" data-a="arch" data-v="${f.id}" ${S.owned[d.id].length > 3 ? '' : 'disabled'}>Archive</button>`}</div>` +
-      (collOpen === f.id ? `<div class="cstory"><p>${esc(f.blurb)}</p>${S.soldCount[f.id] ? `<p class="dc">Its echo has sold ${S.soldCount[f.id] === 1 ? 'once' : `${S.soldCount[f.id]} times`}.</p>` : ''}${f.src ? `<a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}</div>` : '')).join('')).join(''),
+      (collOpen === f.id ? `<div class="cstory"><p>${esc(f.blurb)}</p>${S.soldCount[f.id] ? `<p class="dc">Its echo has sold ${S.soldCount[f.id] === 1 ? 'once' : `${S.soldCount[f.id]} times`}.</p>` : ''}${(hb => hb ? `<p class="heard"><q>${esc(hb.line)}</q> <span>${esc(hb.who)}, came back to tell you.</span></p>` : '')(R.heardOf(f.id))}${f.src ? `<a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}</div>` : '')).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
   if (S.modal === 'welcome') {
     const e = R.ERA(), g = e.goal, P = R.PERKS(), endless = R.endlessOn();
@@ -328,9 +330,9 @@ function follow(out) {
   const talk = document.querySelector('.talk');
   if (out.memory) glide(0);
   else if (out.kind === 'miss') showWhole(talk && (talk.querySelector('.note') || talk.querySelector('.reply')));
-  else if (['sold', 'swapped', 'gaveup', 'declined'].includes(out.kind)) frame(talk, talk);
+  else if (['sold', 'swapped', 'gaveup', 'declined', 'heard'].includes(out.kind)) frame(talk, talk);
 }
-const CUE_FOR = {sold:'sold', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select', sealed:'seal', unsealed:'select', haggle:'haggle'};
+const CUE_FOR = {heard:'tip', sold:'sold', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select', sealed:'seal', unsealed:'select', haggle:'haggle'};
 function react(out) {
   if (!out) return;
   if (MC.Sound) { if (CUE_FOR[out.kind]) MC.Sound.cue(CUE_FOR[out.kind]); if (out.tip) MC.Sound.cue('tip'); if (out.memoryDone) MC.Sound.cue('memory'); }
@@ -342,7 +344,7 @@ function react(out) {
 function onClick(e) {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a, v = b.dataset.v, S = R.S;
-  const STORY = ['open', 'next', 'offer', 'swap', 'decline', 'ring', 'market', 'morning', 'onward', 'jump'];
+  const STORY = ['open', 'next', 'offer', 'swap', 'decline', 'ring', 'hearback', 'market', 'morning', 'onward', 'jump'];
   const anchor = b.closest('main') && !STORY.includes(a) ? {a, v, at:box(b)[0] - scrollY} : null;
   const stall = document.querySelector('.stall'), stallAt = stall ? box(stall)[0] - scrollY : null;
   let out = null;

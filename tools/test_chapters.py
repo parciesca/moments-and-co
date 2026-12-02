@@ -39,6 +39,7 @@ async def run(b, ch):
                 await pg.wait_for_timeout(1500)
             if info['t'] == 'browser': await pg.click('[data-a=ring]'); await pg.wait_for_timeout(300)
             elif info['t'] == 'trader': await pg.click('[data-a=decline]'); await pg.wait_for_timeout(300)
+            elif info['t'] == 'back': await pg.click('[data-a=hearback]'); await pg.wait_for_timeout(300)
             else:
                 i = await pg.evaluate(FIT)
                 if i < 0: await pg.click('[data-a=decline]'); await pg.wait_for_timeout(300)

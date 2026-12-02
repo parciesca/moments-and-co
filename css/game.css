@@ -203,3 +203,16 @@ textarea.code{width:100%;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;wo
 .cstory{padding:2px 0 10px 3.4em;font-size:calc(14.5px * var(--ts));line-height:1.45}
 .cstory p{margin:0 0 6px}
 .modal.still,.modal.still .letter{animation:none}
+/* the memory album */
+.album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.apage{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:14px;background:#fff;border:1.5px solid var(--line);cursor:pointer;text-align:left}
+.apage:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.apage svg{width:100%;height:auto;border-radius:9px;background:var(--night);display:block;margin-bottom:4px}
+.apage b{font:600 calc(14px * var(--ts))/1.2 var(--round);color:var(--ink)}
+.apage small{font-size:calc(12px * var(--ts));color:var(--soft)}
+.apage .ma{opacity:1}
+.apage.now{cursor:default;border-style:dashed}.apage.now .ma{opacity:.12}.apage.now .ma.on{opacity:1}
+.apage.empty{cursor:default;border-style:dashed;background:transparent}
+.apage .frame{aspect-ratio:6/5;border-radius:9px;border:2px dashed var(--line);display:grid;place-items:center;font:600 calc(26px * var(--ts)) var(--round);color:var(--line);margin-bottom:4px}
+.stage .wallframe{cursor:pointer}
+#memFlash,#motes{pointer-events:none}

@@ -295,7 +295,7 @@ function stageSVG() {
   <rect x="110" y="24" width="4" height="126" fill="#a86b45"/>
   <rect x="16" y="148" width="192" height="8" rx="2" fill="#c98f5c"/>
   <g id="memFrame"><path d="M237 18 L216 30 M237 18 L258 30" stroke="#8a6a4a" stroke-width="1"/><circle cx="237" cy="18" r="1.6" fill="#8a6a4a"/>
-   <rect x="211" y="28" width="52" height="45" rx="3" fill="#b07a4a"/><svg id="memArt" x="216" y="33" width="42" height="35" viewBox="0 0 120 100">${memoryArt(1, 0)}</svg>
+   <g class="wallframe" data-a="albumopen" role="button" aria-label="Your memories"><rect x="211" y="28" width="52" height="45" rx="3" fill="#b07a4a"/><svg id="memArt" x="216" y="33" width="42" height="35" viewBox="0 0 120 100">${memoryArt(1, 0)}</svg></g>
    <rect id="memFlash" x="211" y="28" width="52" height="45" rx="3" fill="#fff3c4" opacity="0"/></g>
   <g id="cal"><circle cx="277" cy="29" r="1.8" fill="#8a7a6a"/><circle cx="295" cy="29" r="1.8" fill="#8a7a6a"/>
    <rect x="270" y="30" width="32" height="10" rx="2" fill="#c8553d"/><text x="286" y="37.6" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="7" fill="#fff">JUNE</text>

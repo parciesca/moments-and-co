@@ -12,11 +12,13 @@ Agreed with Gary on Dec 2, 2026, after reviewing the suggestion box ([SUGGESTION
 | 2 | Easier reading: darker shelf-colored text (contrast), slightly bigger smallest text, a "Larger text" switch. No "Calmer motion" switch: the phone's own reduced-motion setting already covers it | 3 || Done Dec 2 (D-60) |
 | 3 | Stories in the collection: tap a fragment to read its story and "Read more" | 1 || Done Dec 2 (D-60) |
 | 4 | A welcome-back note from the owl after a few days away (no streaks, no guilt) | 4 || Done Dec 2 (D-60) |
-| 5 | A memory album: re-read each memory with its picture | 2 | |
-| 6 | Decide how she gets it: the Claude link, or hosting with a home-screen icon (issue #2). Either way, keep save codes | issue #2 | Gary's call |
+| 5 | A memory album: re-read each memory with its picture | 2 | Done Dec 2 (D-61) |
+| 6 | Decide how she gets it: the Claude link, or hosting with a home-screen icon (issue #2). Either way, keep save codes | issue #2 | Deferred: she already plays from the Claude link (shared Dec 2) |
 | — | Test tools hidden from players | 5 | Done (D-57) |
 
 **Alongside, from Gary:** listening notes on sound round 1 (given Dec 2: good; Soft/Normal and the phone's volume work well; one bug, see issue #1). Sound round 2 (era music) is the biggest boost to the cozy feel and goes before handover if timing allows, otherwise right after. Gary reads the overnight report's quoted lines (issue #4) before she reaches Chapter 5.
+
+**Status, Dec 2:** handed over. Gary shared the Claude link and she has played Chapter 1. Every change from here goes live to her: it must keep her save working.
 
 ## 2. While she plays, if she's enjoying it (in this order)
 

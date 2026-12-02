@@ -191,6 +191,8 @@ The midnight run built all four milestones by 1:19 a.m.: Chapters 5 to 10, each 
 - **Sound, round 1** (D-58): every moment has a sound made in code, a Sound setting (Off / Soft / Normal) and a sampler in the test tools. Gary's notes: the sounds are good; one bug, the game is silent on opening until the setting is touched (issue #1).
 - **The roadmap** (D-59, notes/ROADMAP.md) from the suggestion box: first impressions before handover, late-game extras only once she's playing and enjoying it.
 - **Before-handover items 1–4** (D-60): the rough edges, easier reading with a Larger text setting, stories in the collection, and the owl's welcome-back note.
+- **Handed over** (D-62): Gary shared the Claude link, and she played Chapter 1.
+- **The memory album** (D-61): re-read every memory found so far, from the menu or by tapping the framed memory on the shop wall.
 
 ---
 
@@ -211,3 +213,4 @@ The midnight run built all four milestones by 1:19 a.m.: Chapters 5 to 10, each 
 | Dec 1 07:19 | Test tools hidden | version 1796131146 |
 | Dec 1 07:28 | Sound, round 1 | version 1796131707 |
 | Dec 2 05:08 | Readable text, collection stories, welcome back, shelf jars, top bar | version 1796209678 |
+| Dec 2 07:24 | The memory album | version 1796217858 |

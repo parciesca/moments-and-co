@@ -27,7 +27,7 @@ const TEST_KEY = 'moments-and-co-testmode';
 let testMode = false, titleTaps = 0, titleTapAt = 0;
 try { if (/[?&]test\b/.test(location.search)) localStorage.setItem(TEST_KEY, '1'); testMode = localStorage.getItem(TEST_KEY) === '1'; } catch (e) {}
 function setTestMode(on) { testMode = on; try { on ? localStorage.setItem(TEST_KEY, '1') : localStorage.removeItem(TEST_KEY); } catch (e) {} }
-let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, lastModal = null;
+let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, lastModal = null, albumCh = 1;
 const canShare = typeof navigator.share === 'function';
 
 /* The view follows the story on small screens: the stage when something happens,
@@ -254,6 +254,24 @@ function renderModal() {
     const counter = keeps.length ? ` On the counter: ${esc(keeps.length > 1 ? keeps.slice(0, -1).join(', ') + ' and ' + keeps[keeps.length - 1] : keeps[0])}.` : '';
     h = letter('Welcome back', `<p>Hoo, there you are. ${where}</p><p>${want}${counter}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the shop</button>');
   }
+  /* The memory album: every memory found so far, the one coming back now, and empty frames for the rest. */
+  if (S.modal === 'album') {
+    const found = c => c < S.chapter || (c === S.chapter && S.arch.done);
+    const n = R.ERAS.filter(e => found(e.ch)).length;
+    const pages = R.ERAS.map(e => { const m = e.memory;
+      if (found(e.ch)) return `<button type="button" class="apage" data-a="albummem" data-v="${e.ch}"><svg viewBox="0 0 120 100" aria-hidden="true">${Scene.memoryArt(e.ch, 3, 'ma')}</svg><b>${esc(m.title)}</b><small>${esc(m.date)}</small></button>`;
+      if (e.ch === S.chapter) return `<div class="apage now"><svg viewBox="0 0 120 100" aria-hidden="true">${Scene.memoryArt(e.ch, S.arch.given.length, 'ma')}</svg><b>Coming back</b><small>${S.arch.given.length} of ${e.goal.n} echoes</small></div>`;
+      return `<div class="apage empty"><div class="frame">?</div><b>Not yet</b><small>Chapter ${e.ch}</small></div>`; }).join('');
+    const first = S.finale === 'done' && MC.ERA10.finaleMemory ? `<button type="button" class="apage" data-a="uruk"><svg viewBox="0 0 120 100" aria-hidden="true">${Scene.memoryArt(11, 4, 'ma')}</svg><b>${esc(MC.ERA10.finaleMemory.title)}</b><small>${esc(MC.ERA10.finaleMemory.date)}</small></button>` : '';
+    h = letter('Your memories', `<p>${n} of ${R.ERAS.length} memories found. Tap one to remember it again.</p><div class="album">${pages}${first}</div>`, '<button type="button" class="btn pri" data-a="close">Close</button>');
+  }
+  if (S.modal === 'albummem') {
+    const e = R.ERAS[albumCh - 1], m = e.memory;
+    h = letter(m.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(m.title)}, ${esc(m.date)}">${Scene.memoryArt(albumCh, 3, 'mm')}</svg></div>
+      <p class="memdate">${esc(m.date)}</p>${m.lines.map((l, i) => `<p class="memory" style="animation-delay:${0.4 + i * 0.9}s">${esc(l)}</p>`).join('')}
+      ${m.perk ? `<p class="dc">This memory gave you ${esc(m.perkName)}.</p>` : ''}`,
+      '<button type="button" class="btn" data-a="albumopen">Back to the album</button><button type="button" class="btn pri" data-a="close">Close</button>');
+  }
   if (S.modal === 'code') h = letter('Your save code', `<p>Copy this somewhere safe, like Notes or an email to yourself. Paste it into <b>Menu → Load a save code</b> on any phone or browser to pick up ${S.phase === 'market' ? "from tonight's market" : 'from this morning'}.</p>
     <textarea class="code" id="codeout" readonly rows="6" aria-label="Your save code">${esc(codeText || 'Writing it out…')}</textarea>${codeMsg ? `<p class="dc">${esc(codeMsg)}</p>` : ''}`,
     `<button type="button" class="btn" data-a="close">Close</button>${canShare ? '<button type="button" class="btn" data-a="sharecode">Share…</button>' : ''}<button type="button" class="btn pri" data-a="copycode" ${codeText ? '' : 'disabled'}>Copy</button>`);
@@ -263,6 +281,7 @@ function renderModal() {
     `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
   const snd = MC.Sound, SL = {off:'Off', soft:'Soft', normal:'Normal'};
   if (S.modal === 'menu') h = letter('Moments & Co.', `<p>Welcome to your shop. Your progress is saved in this browser; keep a save code somewhere safe too.</p>
+    <div class="jump"><button type="button" class="btn sm" data-a="albumopen">Your memories</button></div>
     <h4>Sound</h4><div class="jump seg" role="group" aria-label="Sound">${snd.LEVELS.map(l => `<button type="button" class="btn sm${snd.level === l ? ' on' : ''}" data-a="sound" data-v="${l}" aria-pressed="${snd.level === l}">${SL[l]}</button>`).join('')}</div>
     <p class="dc">On an iPhone, the ring/silent switch mutes the game too.</p>
     <h4>Text</h4><div class="jump seg" role="group" aria-label="Text size"><button type="button" class="btn sm${bigText ? '' : ' on'}" data-a="text" data-v="standard" aria-pressed="${!bigText}">Standard</button><button type="button" class="btn sm${bigText ? ' on' : ''}" data-a="text" data-v="larger" aria-pressed="${bigText}">Larger</button></div>
@@ -313,6 +332,8 @@ function onClick(e) {
   if (a !== 'jump') confirmJump = null;
   switch (a) {
     case 'close': S.modal = null; S.packReveal = null; break;
+    case 'albumopen': if (!holdMemory) S.modal = 'album'; break;
+    case 'albummem': albumCh = +v; S.modal = 'albummem'; break;
     case 'menu': S.modal = 'menu'; break;
     case 'coll': S.modal = 'coll'; collOpen = null; break;
     case 'cstory': collOpen = collOpen === v ? null : v; break;

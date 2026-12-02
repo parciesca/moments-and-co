@@ -298,8 +298,8 @@ function stageSVG() {
    <g class="wallframe" data-a="albumopen" role="button" aria-label="Your memories"><rect x="211" y="28" width="52" height="45" rx="3" fill="#b07a4a"/><svg id="memArt" x="216" y="33" width="42" height="35" viewBox="0 0 120 100">${memoryArt(1, 0)}</svg></g>
    <rect id="memFlash" x="211" y="28" width="52" height="45" rx="3" fill="#fff3c4" opacity="0"/></g>
   <g id="cal"><circle cx="277" cy="29" r="1.8" fill="#8a7a6a"/><circle cx="295" cy="29" r="1.8" fill="#8a7a6a"/>
-   <rect x="270" y="30" width="32" height="10" rx="2" fill="#c8553d"/><text x="286" y="37.6" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="7" fill="#fff">JUNE</text>
-   <g id="calPage"><rect x="270" y="40" width="32" height="30" rx="2" fill="#fff8ec" stroke="#e0cda8"/><text x="286" y="62" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="18" fill="#3a2e22">12</text></g>
+   <rect x="270" y="30" width="32" height="10" rx="2" fill="#c8553d"/><text x="286" y="37.6" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="7" fill="#fff" id="calMon">JUNE</text>
+   <g id="calPage"><rect x="270" y="40" width="32" height="30" rx="2" fill="#fff8ec" stroke="#e0cda8"/><text x="286" y="62" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="18" fill="#3a2e22" id="calDay">12</text></g>
    <g id="calFall"></g></g>
   <rect x="212" y="104" width="144" height="6" rx="2" fill="#a86b45"/><rect x="212" y="160" width="144" height="6" rx="2" fill="#a86b45"/>
   <g transform="translate(220 104)"><rect x="0" y="-16" width="8" height="16" fill="#5a7fb5"/><rect x="9" y="-20" width="7" height="20" fill="#c0504a"/><rect x="17" y="-14" width="9" height="14" fill="#e7a33e"/><rect x="27" y="-18" width="6" height="18" fill="#3f9482" transform="rotate(10 30 0)"/></g>
@@ -312,6 +312,7 @@ function stageSVG() {
   <rect x="-400" y="226" width="1160" height="12" fill="#d39a63"/><rect x="-400" y="237" width="1160" height="63" fill="#b37a4e"/>${planks}
   <g id="bell" transform="translate(300 227)"><g class="bellIn"><path d="M-10 0 C-10 -13 10 -13 10 0Z" fill="#e8a93c"/><rect x="-12" y="-1" width="24" height="3" rx="1.5" fill="#b07a22"/><circle cx="0" cy="-13" r="2.4" fill="#e8a93c"/></g></g>
   <g transform="translate(28 226)"><path d="M0 0 L22 -5 L44 0 L44 2 L22 -3 L0 2Z" fill="#f8efdd" stroke="#c9b08a" stroke-width=".8"/><path d="M22 -5 V-3" stroke="#c9b08a"/><path d="M5 -1.5 H17 M27 -1.5 H39" stroke="#b9a37f" stroke-width=".7"/></g>
+  <g id="treat" transform="translate(92 226)" pointer-events="none"></g>
   <g id="owlCounter"></g>
   <g id="motes"></g>
  </svg>`;
@@ -694,6 +695,17 @@ const SOUV = {
    <ellipse cx="-0.6" cy="-6.6" rx="3.8" ry="1.9" fill="#f0c75a"/><circle cx="3.4" cy="-7.6" r="1.5" fill="#f0c75a"/><path d="M3.6 -8.9 Q5.4 -10.4 4.8 -11.2" stroke="#f0c75a" stroke-width=".7" fill="none"/>
    <path d="M-3.4 -5.2 V-2.6 M-1.6 -5.2 V-2.6 M0.8 -5.2 V-2.6 M2.6 -5.2 V-2.6" stroke="#f0c75a" stroke-width=".8"/><path d="M-4.3 -7 Q-5.8 -6.4 -5.6 -4.6" stroke="#f0c75a" stroke-width=".5" fill="none"/></g>`}
 };
+/* Two quiet days (D-67): the calendar shows the real date, with something small on the counter. */
+const TREAT = {
+ cake:`<ellipse cx="0" cy="0" rx="11.5" ry="2" fill="#f8efdd" stroke="#e0cda8" stroke-width=".6"/><rect x="-8" y="-9.5" width="16" height="9.5" rx="2" fill="#f3c6cf"/>
+   <path d="M-8 -7 Q-6 -4.6 -4 -7 Q-2 -4.6 0 -7 Q2 -4.6 4 -7 Q6 -4.6 8 -7 V-8.4 Q8 -9.5 6.8 -9.5 H-6.8 Q-8 -9.5 -8 -8.4Z" fill="#fff8ec"/>
+   <circle cx="-4.6" cy="-3.4" r=".7" fill="#e8a93c"/><circle cx="-1" cy="-2.4" r=".7" fill="#7fb3d5"/><circle cx="3" cy="-3.6" r=".7" fill="#c0504a"/><circle cx="5.6" cy="-2.2" r=".7" fill="#5f8f4e"/>
+   <rect x="-0.8" y="-15.4" width="1.6" height="6" rx=".6" fill="#7fb3d5"/><path d="M0 -20 C-1.7 -18 -1.3 -16 0 -15.6 C1.3 -16 1.7 -18 0 -20Z" fill="#f2a83a"/>`,
+ flowers:`<path d="M-1.4 -9 Q-3 -14.6 -5 -17.6 M0 -9 V-19.6 M1.4 -9 Q3.2 -14 5.2 -17" stroke="#5f8f4e" stroke-width="1" fill="none" stroke-linecap="round"/>
+   <path d="M-4.2 0 H4.2 L4.8 -9.6 H-4.8Z" fill="#d6ecef" stroke="#bcd9e0" stroke-width=".6" opacity=".95"/><path d="M-2.6 -7.6 V-2.4" stroke="#fff" stroke-width=".8" stroke-linecap="round"/>
+   <circle cx="-5" cy="-18.2" r="2.5" fill="#e98aa0"/><circle cx="0" cy="-20.4" r="2.7" fill="#f4d35e"/><circle cx="5.4" cy="-17.4" r="2.4" fill="#c9a0dc"/>
+   <circle cx="-5" cy="-18.2" r=".9" fill="#fff3c4"/><circle cx="0" cy="-20.4" r="1" fill="#e8a93c"/><circle cx="5.4" cy="-17.4" r=".9" fill="#fff3c4"/>`};
+let lastDayMark = null;
 let lastSouv = null;
 function drawSouvenirs(chs) {
   const before = lastSouv === null ? null : lastSouv ? lastSouv.split(',') : [];
@@ -720,7 +732,7 @@ function portrait(L) {
 const Scene = {
   mount(host) {
     root = host; host.innerHTML = stageSVG(); svgEl = host.querySelector('svg');
-    for (const id of ['jars','souv','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
+    for (const id of ['jars','souv','calMon','calDay','treat','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
     const q = c => els.owl.querySelector(c);
     owl.el = {root:q('.oRoot'), head:q('.oHead'), eyes:q('.oEyes'), shut:q('.oShut'), wl:q('.oWingL'), wr:q('.oWingR'), zz:q('.oZz'), beak:q('.oBeak')};
     requestAnimationFrame(frame);
@@ -733,6 +745,8 @@ const Scene = {
     { const done = MC.rules.endlessOn(), now = S.arch && S.arch.done && S.modal !== 'memory' && !Scene.pendingMemory, got = [];
       for (let ch = 1; ch <= 10; ch++) if (ch < S.chapter || (ch === S.chapter && (now || done))) got.push(ch);
       if (got.join(',') !== lastSouv) drawSouvenirs(got); }
+    { const sd = MC.rules.specialDay(), k = sd ? sd.month + sd.day : '';
+      if (k !== lastDayMark) { lastDayMark = k; els.calMon.textContent = sd ? sd.month : 'JUNE'; els.calDay.textContent = sd ? sd.day : '12'; els.treat.innerHTML = sd ? TREAT[sd.thing] || '' : ''; } }
     { const E = MC.rules.ERA(), endless = MC.rules.endlessOn(), key = E.ch + (endless ? 'e' : '');
       if (key !== lastChapter) { lastChapter = key; setScene(E.scene, E.hats, endless ? 11 : E.ch); } }
     let t = 0.04, open = false, c = null;

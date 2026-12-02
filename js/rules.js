@@ -53,7 +53,7 @@ const LIVE = () => LIB.filter(inPlay);
 const REGS = () => ERA().regulars;
 const regOrder = () => Object.keys(REGS());
 const unowned = () => { const o = new Set(ownedAll()); return LIVE().filter(f => !o.has(f.id)); };
-const hintTest = (h, f) => h.deck ? f.deck === h.deck : f.tags.includes(h.tag);
+const hintTest = (h, f) => h.ids ? h.ids.includes(f.id) : h.deck ? f.deck === h.deck : f.tags.includes(h.tag);
 const fitsStreet = f => !!(S.event && buildReq(S.event.spec).test(f));
 const eraLabel = n => ERAS[n - 1].label;
 
@@ -109,7 +109,7 @@ function themedSpec(ev, f) {
 const KEY = 'moments-and-co-anim-v1';
 function newGame() {
   return {v:5, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
-    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), metNow:[], regLog:{}, backlog:[], heard:{}, heardN:0, regTurn:0, merchant:0, merchantCh:0,
+    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), metNow:[], regLog:{}, backlog:[], heard:{}, heardN:0, guests:[], regTurn:0, merchant:0, merchantCh:0,
     arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
     dayQueue:null, spyLooked:false, coinUsed:false, coinFor:null, astroUsed:false, finale:null, ending:null, historyPrice:null, endless:false, endlessFrom:null, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
@@ -134,6 +134,7 @@ function migrate(s) {
   if (!Array.isArray(s.backlog)) s.backlog = [];
   if (!s.heard || typeof s.heard !== 'object') s.heard = {};
   if (typeof s.heardN !== 'number') s.heardN = 0;
+  if (!Array.isArray(s.guests)) s.guests = [];
   return s;
 }
 /* lastPlayed is stamped on every save, so the next visit can tell whether the player has been away. */
@@ -302,6 +303,8 @@ function buildQueue() {
   while (specials.length + fill.length < per) fill.push({type: rng() < 0.4 ? 'browser' : 'seeker'});
   const spots = shuffle([1, 2, 3, 4, 5, 6]).slice(0, specials.length).sort((a, b) => a - b), out = [fill.shift()];
   for (let pos = 1; out.length < per; pos++) out.push(spots.includes(pos) ? specials.shift() : fill.shift() || specials.shift());
+  const gk = nextGuest();
+  if (gk) { const at = [2, 3, 1, 4, 5].find(i => out[i] && (out[i].type === 'seeker' || out[i].type === 'browser') && !out[i].pre); if (at != null) out[at] = {type:'seeker', guest:gk}; }
   const r = returner(); if (r) out.unshift({type:'back', r:{...r}});
   return {queue:out, turn};
 }
@@ -311,15 +314,28 @@ function buildQueue() {
    Neighbors from down the street only come back while the window still shows their street. */
 function returner() {
   const ok = (S.backlog || []).filter(r => S.day - r.d >= 1 && S.day - r.d <= 3 && (!r.loc || r.ch === S.chapter));
+  const guest = ok.find(r => r.s); if (guest) return guest;
   if (!ok.length || (S.heardN > 0 && rng() >= 0.4)) return null;
   const warm = ok.filter(r => r.h >= 0);
   return pick(warm.length ? warm : ok);
 }
+/* A few quiet extras (D-67). Two neighbors visit once each, a couple of days apart, from day 3 on, in Chapters 1 to 5;
+   on two days of the real year the calendar shows that date. */
+function nextGuest() {
+  const G = MC.SECRETS && MC.SECRETS.guests; if (!G || S.chapter > 5 || endlessOn() || S.day < 3 || S.day === S.chapterStart) return null;
+  const seen = S.guests || [], last = seen[seen.length - 1];
+  if (last && S.day - last.d < 2) return null;
+  return Object.keys(G).find(k => !seen.some(g => g.k === k)) || null;
+}
+function specialDay() {
+  const d = MC.now ? MC.now() : new Date(), D = MC.SECRETS && MC.SECRETS.days;
+  return D ? D[`${d.getMonth() + 1}-${d.getDate()}`] || null : null;
+}
 function noteSale(c, f, wish) {
-  S.backlog.push({d:S.day, ch:S.chapter, n:c.name, f:c.from, l:c.look, id:f.id, h:wish ? c.hint : -1, loc:!!c.local});
+  S.backlog.push({d:S.day, ch:S.chapter, n:c.name, f:c.from, l:c.look, id:f.id, h:wish ? c.hint : -1, loc:!!c.local, ...(c.guest ? {s:c.guest} : {})});
   if (S.backlog.length > 8) S.backlog = S.backlog.slice(-8);
 }
-const backBody = r => r.h >= 0 && HINTS[r.h] && HINTS[r.h].back ? HINTS[r.h].back : MC.BACK.any[r.g] || MC.BACK.any[0];
+const backBody = r => r.s && MC.SECRETS.guests[r.s] ? MC.SECRETS.guests[r.s].back : r.h >= 0 && HINTS[r.h] && HINTS[r.h].back ? HINTS[r.h].back : MC.BACK.any[r.g] || MC.BACK.any[0];
 /* What a shopper said when they came back about this fragment, for the collection. */
 function heardOf(id) {
   const r = S.heard && S.heard[id];
@@ -330,7 +346,7 @@ function heardOf(id) {
 function prepSpyglass() {
   const dq = buildQueue(), wares = ownedAll().map(id => FX[id]);
   let n = 0;
-  for (const q of dq.queue) if (q.type === 'seeker' && n < 2) { q.pre = seekerSpec(wares); n++; }
+  for (const q of dq.queue) if (q.type === 'seeker' && !q.guest && n < 2) { q.pre = seekerSpec(wares); n++; }
   S.dayQueue = dq;
 }
 /* Shoppers are numbered as customers: someone coming back to say thanks doesn't count. */
@@ -368,12 +384,16 @@ function personYear(c) {
 }
 const hintFitsTime = (h, y) => y == null || !h.since || y >= h.since || (h.orBefore != null && y < h.orBefore);
 function chooseHint(spec, year) {
-  if (rng() > 0.4) return -1;
   const req = buildReq(spec), wares = avail().map(w => FX[w.id]), m = LIVE().filter(req.test);
   /* Only wishes that could come true, that add something the request doesn't already say, and that fit the shopper's time. */
   const allowed = HINTS.map((h, i) => i).filter(i => hintFitsTime(HINTS[i], year) && m.some(f => hintTest(HINTS[i], f)) && !m.every(f => hintTest(HINTS[i], f)));
-  if (!allowed.length) return -1;
   const good = allowed.filter(i => wares.some(f => req.test(f) && hintTest(HINTS[i], f)));
+  /* The two planted wishes (D-67) fit only a few echoes, so when one fits, it usually comes up,
+     most of all when an echo on the stall could make it come true. */
+  const keen = allowed.filter(i => HINTS[i].ids), keenGood = keen.filter(i => good.includes(i));
+  if (keenGood.length && rng() < 0.8) return pick(keenGood);
+  if (keen.length && rng() < 0.3) return pick(keen);
+  if (rng() > 0.4 || !allowed.length) return -1;
   return good.length && rng() < 0.75 ? pick(good) : pick(allowed);
 }
 function greeting() {
@@ -398,14 +418,27 @@ function arrive() {
   if (c.type === 'back') {
     const r = q.r, i = S.backlog.findIndex(x => x.d === r.d && x.id === r.id && x.n === r.n);
     if (i >= 0) S.backlog.splice(i, 1);
-    const g = r.h >= 0 ? -1 : Math.floor(rng() * MC.BACK.any.length);
-    Object.assign(c, {name:r.n, from:r.f, look:r.l, echo:r.id, ago:Math.max(1, S.day - r.d), bh:r.h, bg:g});
-    S.heard[r.id] = {n:r.n, f:r.f, h:r.h, g}; S.heardN = (S.heardN || 0) + 1;
+    const g = r.h >= 0 || r.s ? -1 : Math.floor(rng() * MC.BACK.any.length);
+    Object.assign(c, {name:r.n, from:r.f, look:r.l, echo:r.id, ago:Math.max(1, S.day - r.d), bh:r.h, bg:g, bs:r.s});
+    S.heard[r.id] = {n:r.n, f:r.f, h:r.h, g, ...(r.s ? {s:r.s} : {})}; S.heardN = (S.heardN || 0) + 1;
   }
-  if (c.type === 'browser') Object.assign(c, randomPerson(), {say:pick(MC.BROWSE)});
-  else if (c.type === 'seeker') {
+  if (c.type === 'browser') {
+    const p = randomPerson(), y = personYear(p), rare = (MC.BROWSE_RARE || []).filter(l => !l.since || y == null || y >= l.since);
+    Object.assign(c, p, {say:rare.length && rng() < 0.15 ? pick(rare).say : pick(MC.BROWSE)});
+  } else if (c.type === 'seeker') {
     Object.assign(c, q.pre || seekerSpec(avail().map(x => FX[x.id])), {greet:greeting()});
     c.hint = c.spec.k === 'future' || c.spec.k === 'life' ? -1 : chooseHint(c.spec, personYear(c));
+    const G = q.guest && MC.SECRETS.guests[q.guest];
+    if (G) {
+      /* A planted neighbor: their name and trade, from a time when their wish makes sense. */
+      /* A neighbor from down the street when the street is recent enough; otherwise a traveler from 1850 on. */
+      const loc = ERA().local, near = loc && loc.year >= 1850, ok = () => near ? c.local : !c.local && (personYear(c) ?? 2000) >= 1850;
+      if (!q.pre) for (let k = 0; k < 30 && !ok(); k++) Object.assign(c, {local:false}, seekerSpec(avail().map(x => FX[x.id])));
+      Object.assign(c, {name:G.name, guest:q.guest, hint:-1});
+      if (c.local && loc) c.from = `${an(G.job)} ${G.job} from just down the street, ${yr(loc.year)}`;
+      if (!S.guests.some(g => g.k === q.guest)) S.guests.push({k:q.guest, d:S.day});
+    }
+
   } else if (c.type === 'regular') {
     const R = REGS()[q.rid];
     Object.assign(c, {rid:q.rid, name:R.name, from:R.from, look:R.look, habit:MC.HABITS[q.rid], step:S.regs[q.rid] || 0, spec:regStep(q.rid).spec, endless:endlessOn()});
@@ -413,6 +446,9 @@ function arrive() {
   } else if (c.type === 'archivist') {
     Object.assign(c, {name:'The Archivist', from:'an owl of no particular century', look:{owl:true}, spec:{k:'fresh', a:goalSpec(), ids:S.arch.given.slice()}});
   }
+  /* On one day of the year (D-67) the day's first visitor says something first; never the owl, who told them. */
+  const sd = specialDay();
+  if (sd && sd.hello && !sh.hello && c.type !== 'archivist') { sh.hello = true; if (c.type === 'seeker') c.greet = sd.hello; else c.bday = sd.hello; }
   sh.cur = c; S.detail = null; S.detailIdx = null;
   c.line = speech(c);
 }
@@ -446,10 +482,11 @@ function seekerSpec(w) {
 }
 const laterThan = (sp, y) => sp.k === 'and' ? laterThan(sp.a, y) || laterThan(sp.b, y) || (!!sp.c && laterThan(sp.c, y)) : ['decade', 'century', 'millennium', 'before', 'after'].includes(sp.k) && sp.v > y;
 const knownBy = (sp, y) => sp.k === 'future' || sp.k === 'life' || (!laterThan(sp, y) && LIVE().some(f => f.year <= y && buildReq(sp).test(f)));
-function speech(c) {
+function speech(c) { const s = speechBody(c); return c.bday ? `${c.bday} ${s}` : s; }
+function speechBody(c) {
   if (c.type === 'browser') return c.say;
-  if (c.type === 'back') return `${c.ago > 1 ? MC.BACK.hello.n : MC.BACK.hello[1]} ${backBody({h:c.bh, g:c.bg})}`;
-  if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : ''}`; }
+  if (c.type === 'back') return `${c.ago > 1 ? MC.BACK.hello.n : MC.BACK.hello[1]} ${backBody({h:c.bh, g:c.bg, s:c.bs})}`;
+  if (c.type === 'seeker') { const q = buildReq(c.spec); return `${c.greet}${q.pre ? ' ' + q.pre : ''} Have you got ${q.text}?${c.hint >= 0 ? ' ' + HINTS[c.hint].wish : c.guest ? ' ' + MC.SECRETS.guests[c.guest].wish : ''}`; }
   if (c.type === 'regular') return c.endless ? MC.ENDLESS[c.rid].ask : REGS()[c.rid].steps[c.step].ask;
   if (c.type === 'trader') { const nm = id => `${FX[id].name.replace(/^The /, '')} (${yr(FX[id].year)})`, L = endlessOn() && S.ending && MC.ENDLESS_MERCHANT ? MC.ENDLESS_MERCHANT[S.ending] : ERA().merchant, line = endlessOn() ? pick(L) : L[Math.min(S.merchantCh || 0, L.length - 1)];
     return c.offers ? line.replace(/\{o\},?/, `${nm(c.offers[0])}, or my ${nm(c.offers[1])},`) : line.replace('{o}', nm(c.offer)); }
@@ -503,10 +540,14 @@ function act(a, arg) {
         return {kind:'miss'};
       }
       const pay = sell(ware); let tip = 0;
-      if (c.type === 'seeker' && c.hint >= 0 && hintTest(HINTS[c.hint], f)) { tip = 2; S.hours += 2; sh.earned += 2; sh.tips += 2; }
+      if (c.type === 'seeker' && (c.guest || c.hint >= 0 && hintTest(HINTS[c.hint], f))) { tip = 2; S.hours += 2; sh.earned += 2; sh.tips += 2; }
       c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
       const out = {kind:'sold', slot, tip:!!tip};
-      if (c.type === 'seeker') { c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : ''); noteSale(c, f, !!tip); }
+      if (c.type === 'seeker' && c.guest) { c.msg = `${MC.SECRETS.guests[c.guest].thanks} Here's a little extra.`; noteSale(c, f, false); }
+      else if (c.type === 'seeker') {
+        const y = personYear(c), puns = (MC.PUNS || []).filter(j => !j.since || y == null || y >= j.since);
+        c.msg = pick(MC.THANKS) + (tip ? ` ${HINTS[c.hint].tip} Here's a little extra.` : '') + (puns.length && rng() < 0.12 ? ' ' + pick(puns).say : '');
+        noteSale(c, f, !!tip); }
       if (c.type === 'regular' && c.endless) c.msg = MC.ENDLESS[c.rid].thanks;
       else if (c.type === 'regular') {
         const R = REGS()[c.rid], st = R.steps[c.step];
@@ -617,7 +658,7 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
-  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since, families, heardOf, buildQueue,
+  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since, families, heardOf, buildQueue, specialDay,
   yr, periodOf, periodLabel, goalSpec, goalLabel, goalTest, turnAstrolabe, endlessOn, seeFinale, choose,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

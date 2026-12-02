@@ -115,6 +115,31 @@ MC.GREET = {any:['Hello!','Hello there.','Oh, what a lovely little shop.','Ah, y
   afternoon:['Good afternoon!','Afternoon!'],
   evening:['Good evening!','Evening! Am I too late?','Good evening. I saw your light on.']};
 MC.BROWSE = ['Just browsing... oh, this one!',"Ooh. I'll take this, please.",'I collect these. This one is perfect.','A gift for my brother. He will love it.',"I'm only looking. Well. Mostly looking."];
+/* Rarer browsing lines (D-67): about one browser in seven says one, if it fits their time. */
+MC.BROWSE_RARE = [{say:'Ope, sorry! Just gonna squeeze past ya... oh, this one!'},
+ {say:'My husband wanted something about the Roman Empire. Again. ...Oh, this one will do.', since:500},
+ {say:"Don't get me started on the Wars of the Roses. ...Oh, this one's lovely too.", since:1490}];
+/* Now and then a happy shopper leaves a history pun on the way out. Each only from someone who'd get it. */
+MC.PUNS = [
+ {say:'Before I go: why were the Romans so good at algebra? X was always ten.', since:1650},
+ {say:'Before I go: how did the Vikings send secret messages? Norse code.', since:1850},
+ {say:'Before I go: why were the Middle Ages so dark? Too many knights.', since:1700},
+ {say:'Before I go: what was Camelot famous for? Its knight life.', since:1900},
+ {say:'Before I go: why did the mummy take a holiday? It needed to unwind.', since:1850},
+ {say:"I'd tell you a joke about the Iron Age, but it's a bit rusty.", since:1850},
+ {say:"I'd tell you a joke about the Stone Age, but it's a little dated.", since:1850},
+ {say:'Before I go: what did Ben Franklin say when he discovered electricity? Nothing. He was too shocked.', since:1760},
+ {say:'Before I go: where did Napoleon keep his armies? Up his sleevies.', since:1830},
+ {say:"History's my favorite subject. It's all in the past, so no spoilers."}];
+/* A few quiet extras (D-67): two days in the year, and two neighbors who each visit once. */
+MC.SECRETS = {
+ days:{'1-27':{month:'JAN', day:'27', thing:'cake', hello:'Happy birthday! A little bird told me.'}, '5-4':{month:'MAY', day:'4', thing:'flowers'}},
+ guests:{
+  kayla:{name:'Kayla', job:'florist', wish:"My best friend is getting married in June, and I'm her maid of honor. This one's for the bride.",
+   thanks:"Oh, she's going to cry. The good kind!", back:'The bride cried, just like I said she would. The good kind.'},
+  davy:{name:'Davy', job:'bookbinder', wish:'My best friend says my jokes are terrible. She laughs every time, though.',
+   thanks:"Thanks! Hey, what did the Stone Age shopkeeper put on the sign? Rock-bottom prices! I'm saving that one for her.",
+   back:'I told my best friend the Stone Age joke. She groaned, which means she loved it.'}}};
 MC.THANKS = ['Wonderful, that is exactly it!','Oh, perfect.','Yes! Just what I hoped for.','Lovely. Thank you kindly.'];
 MC.LEAVE = ["Never mind. I'll pop back another century. Thank you!",'Ah well. Thank you for trying!'];
 MC.DECLINE = ['No trouble at all. Maybe next time!','Quite all right. Good day to you!'];

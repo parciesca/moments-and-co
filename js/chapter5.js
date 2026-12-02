@@ -9,6 +9,15 @@ MC.HINTS.push(
   back:'Gran had plenty to say, just as I promised. We talked it over every evening that week.'},
  {wish:"Best of all if there's a great book in it. I read every night before I sleep.", tag:'book', tip:"That's my next few nights spoken for.",
   back:"It kept me company for three nights running, just as I said. I've read everything I can find about it since."});
+/* Two more wishes (D-67), kept last so wishes already in saves keep their place. Each comes true only with the
+   echoes named here, so they turn up once the shop holds them. */
+MC.HINTS.push(
+ {wish:'My husband thinks about the fall of the Roman Empire at least once a day.', since:500, ids:['L903','W908','W909','W910','P901','A906','E903','L912','W912','W913','L914','W601'],
+  tip:"Oh, he'll be thinking about this one twice a day now.",
+  back:"He's up to three times a day now. I regret nothing."},
+ {wish:"I'm a little obsessed with the Wars of the Roses.", since:1490, ids:['W603','L602'],
+  tip:"Lancaster or York, I'm not picky. Well, a little picky.",
+  back:"I've told everyone which side I'm on now. It's York. Probably."});
 
 MC.ERA5 = {ch:5, label:'1600 to 1750', scene:'canal', mood:'canal-market', customers:11, eraPacks:true, crateGoal:2,
   hats:['capotain','capotain','plumed','plumed','coif','coif','none','cap'], goal:{decade:1680, n:3},

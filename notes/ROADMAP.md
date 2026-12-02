@@ -8,10 +8,10 @@ Agreed with Gary on Dec 2, 2026, after reviewing the suggestion box ([SUGGESTION
 
 | # | What | Suggestion | Status |
 |---|---|---|---|
-| 1 | Rough edges: the title wraps on a small phone at 100+ hours; the shelf jars show only the first four shelves; a leftover "one more stall slot" line | Noticed in the repo | |
-| 2 | Easier reading: darker shelf-colored text (contrast), slightly bigger smallest text, a "Larger text" switch. No "Calmer motion" switch: the phone's own reduced-motion setting already covers it | 3 | |
-| 3 | Stories in the collection: tap a fragment to read its story and "Read more" | 1 | |
-| 4 | A welcome-back note from the owl after a few days away (no streaks, no guilt) | 4 | |
+| 1 | Rough edges: the title wraps on a small phone at 100+ hours; the shelf jars show only the first four shelves; a leftover "one more stall slot" line | Noticed in the repo || Done Dec 2 (D-60) |
+| 2 | Easier reading: darker shelf-colored text (contrast), slightly bigger smallest text, a "Larger text" switch. No "Calmer motion" switch: the phone's own reduced-motion setting already covers it | 3 || Done Dec 2 (D-60) |
+| 3 | Stories in the collection: tap a fragment to read its story and "Read more" | 1 || Done Dec 2 (D-60) |
+| 4 | A welcome-back note from the owl after a few days away (no streaks, no guilt) | 4 || Done Dec 2 (D-60) |
 | 5 | A memory album: re-read each memory with its picture | 2 | |
 | 6 | Decide how she gets it: the Claude link, or hosting with a home-screen icon (issue #2). Either way, keep save codes | issue #2 | Gary's call |
 | — | Test tools hidden from players | 5 | Done (D-57) |

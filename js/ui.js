@@ -7,11 +7,27 @@ const glass = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h8M3 13h
 let S, talkKey = null, holdMemory = false, confirmReset = false, confirmJump = null;
 /* Test tools (jump to any chapter) are hidden from players. Tap the menu's title five times to show
    or hide them on this device, or open the game with ?test in its address. */
+/* A shelf's colour, darkened only as far as needed for text to reach 4.5:1 contrast on the paper colour. */
+const inkCache = {};
+function ink(hex) {
+  if (inkCache[hex]) return inkCache[hex];
+  const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const paper = lum('#fff8ec'), ok = c => (paper + 0.05) / (lum(c) + 0.05) >= 4.6;
+  let rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), out = hex;
+  for (let k = 0; k < 40 && !ok(out); k++) { rgb = rgb.map(x => Math.round(x * 0.94)); out = '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join(''); }
+  return (inkCache[hex] = out);
+}
+/* Larger text: text grows by 15%, the layout and the shop picture stay put. Remembered on the device. */
+const TEXT_KEY = 'moments-and-co-text';
+let bigText = false;
+try { bigText = localStorage.getItem(TEXT_KEY) === 'larger'; } catch (e) {}
+function setBigText(on) { bigText = on; document.documentElement.classList.toggle('bigtext', on); try { on ? localStorage.setItem(TEXT_KEY, 'larger') : localStorage.removeItem(TEXT_KEY); } catch (e) {} }
+document.documentElement.classList.toggle('bigtext', bigText);
 const TEST_KEY = 'moments-and-co-testmode';
 let testMode = false, titleTaps = 0, titleTapAt = 0;
 try { if (/[?&]test\b/.test(location.search)) localStorage.setItem(TEST_KEY, '1'); testMode = localStorage.getItem(TEST_KEY) === '1'; } catch (e) {}
 function setTestMode(on) { testMode = on; try { on ? localStorage.setItem(TEST_KEY, '1') : localStorage.removeItem(TEST_KEY); } catch (e) {} }
-let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null;
+let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, lastModal = null;
 const canShare = typeof navigator.share === 'function';
 
 /* The view follows the story on small screens: the stage when something happens,
@@ -216,17 +232,28 @@ function renderModal() {
     h = letter('The window has changed', `${e.arrive.map(t => `<p>${esc(t)}</p>`).join('')}
     <h4>New in Chapter ${S.chapter}</h4><ul>${DECKS.filter(d => d.ch === S.chapter).map(d => `<li>A new shelf: ${esc(d.name)}.</li>`).join('')}
     <li>Fragments from ${esc(e.label)} join the market.</li>${e.eraPacks ? '<li>Era packs join the evening market: three fragments from any one era.</li>' : ''}<li>Your regulars' families have been coming here longer than you'd think.</li>${(e.news || []).map(t => `<li>${esc(t)}</li>`).join('')}
-    ${e.local ? `<li>Locals from ${R.yr(e.local.year)} ask for things relative to their own time.</li>` : ''}${e.slotBonus ? '<li>One more stall slot.</li>' : ''}<li>${e.customers} customers a day.</li></ul>
+    ${e.local ? `<li>Locals from ${R.yr(e.local.year)} ask for things relative to their own time.</li>` : ''}<li>${e.customers} customers a day.</li></ul>
     <h4>A welcome crate for your shelves</h4><div class="mkgrid">${(S.crate || []).map(id => card(id)).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>'); }
   if (S.modal === 'quill') h = letter('The Quill', `<p>Choose one fragment to put on today's stall. It takes one of your slots.</p>` +
-    R.unlocked().map(d => `<h4 style="color:${d.color}">${esc(d.name)}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
+    R.unlocked().map(d => `<h4 style="color:${ink(d.color)}">${esc(d.name)}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
       `<div class="crow"><span class="y">${yrHTML(f.year)}</span><span>${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span><button type="button" class="btn sm" data-a="quill" data-v="${f.id}">Choose</button></div>`).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
   if (S.modal === 'pack') h = letter('You opened a pack', `<div class="mkgrid">${S.packReveal.map(id => card(id, {landmark:id === S.packLandmark})).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Shelve them</button>');
   if (S.modal === 'coll') h = letter('Your collection', `<p>${R.ownedAll().length} of ${R.LIVE().length} fragments. Archiving takes a fragment off its shelf so your draws stay focused. A shelf keeps at least 3.</p>` +
-    R.unlocked().map(d => `<h4 style="color:${d.color}">${esc(d.name)} · ${S.owned[d.id].length}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
-      `<div class="crow"><span class="y">${yrHTML(f.year)}</span><span>${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span>${S.phase === 'shop' ? '' : `<button type="button" class="btn sm" data-a="arch" data-v="${f.id}" ${S.owned[d.id].length > 3 ? '' : 'disabled'}>Archive</button>`}</div>`).join('')).join(''),
+    R.unlocked().map(d => `<h4 style="color:${ink(d.color)}">${esc(d.name)} · ${S.owned[d.id].length}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
+      `<div class="crow${collOpen === f.id ? ' open' : ''}"><span class="y">${yrHTML(f.year)}</span><button type="button" class="cname" data-a="cstory" data-v="${f.id}" aria-expanded="${collOpen === f.id}"><span class="cn">${esc(f.name)}</span><small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></button>${S.phase === 'shop' ? '' : `<button type="button" class="btn sm" data-a="arch" data-v="${f.id}" ${S.owned[d.id].length > 3 ? '' : 'disabled'}>Archive</button>`}</div>` +
+      (collOpen === f.id ? `<div class="cstory"><p>${esc(f.blurb)}</p>${S.soldCount[f.id] ? `<p class="dc">Its echo has sold ${S.soldCount[f.id] === 1 ? 'once' : `${S.soldCount[f.id]} times`}.</p>` : ''}${f.src ? `<a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}</div>` : '')).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
+  if (S.modal === 'welcome') {
+    const e = R.ERA(), g = e.goal, P = R.PERKS(), endless = R.endlessOn();
+    const now = {prep:"It's morning, and the stall is waiting to be set.", shop:'A customer is waiting at the counter.', closed:'The shop has just closed for the day.', market:'The evening market is open.'}[S.phase] || '';
+    const where = endless ? "Every era's window is open now, and the shop is yours to keep." : `We're in Chapter ${S.chapter}, with the window open onto ${esc(e.label)}. ${now}`;
+    const want = endless ? '' : S.arch.done ? 'Your memory from this chapter has come back. The window is ready for the next era whenever you are.'
+      : `I'm still hoping for echoes from ${esc(R.goalLabel())}: ${S.arch.given.length} of ${g.n} so far.`;
+    const keeps = S.perks.filter(p => R.has(p)).map(p => P[p] ? P[p].name : p);
+    const counter = keeps.length ? ` On the counter: ${esc(keeps.length > 1 ? keeps.slice(0, -1).join(', ') + ' and ' + keeps[keeps.length - 1] : keeps[0])}.` : '';
+    h = letter('Welcome back', `<p>Hoo, there you are. ${where}</p><p>${want}${counter}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the shop</button>');
+  }
   if (S.modal === 'code') h = letter('Your save code', `<p>Copy this somewhere safe, like Notes or an email to yourself. Paste it into <b>Menu → Load a save code</b> on any phone or browser to pick up ${S.phase === 'market' ? "from tonight's market" : 'from this morning'}.</p>
     <textarea class="code" id="codeout" readonly rows="6" aria-label="Your save code">${esc(codeText || 'Writing it out…')}</textarea>${codeMsg ? `<p class="dc">${esc(codeMsg)}</p>` : ''}`,
     `<button type="button" class="btn" data-a="close">Close</button>${canShare ? '<button type="button" class="btn" data-a="sharecode">Share…</button>' : ''}<button type="button" class="btn pri" data-a="copycode" ${codeText ? '' : 'disabled'}>Copy</button>`);
@@ -238,11 +265,16 @@ function renderModal() {
   if (S.modal === 'menu') h = letter('Moments & Co.', `<p>Welcome to your shop. Your progress is saved in this browser; keep a save code somewhere safe too.</p>
     <h4>Sound</h4><div class="jump seg" role="group" aria-label="Sound">${snd.LEVELS.map(l => `<button type="button" class="btn sm${snd.level === l ? ' on' : ''}" data-a="sound" data-v="${l}" aria-pressed="${snd.level === l}">${SL[l]}</button>`).join('')}</div>
     <p class="dc">On an iPhone, the ring/silent switch mutes the game too.</p>
+    <h4>Text</h4><div class="jump seg" role="group" aria-label="Text size"><button type="button" class="btn sm${bigText ? '' : ' on'}" data-a="text" data-v="standard" aria-pressed="${!bigText}">Standard</button><button type="button" class="btn sm${bigText ? ' on' : ''}" data-a="text" data-v="larger" aria-pressed="${bigText}">Larger</button></div>
     <h4>Save codes</h4><p class="dc">${R.canCode() ? 'Keep a copy of your shop as a block of text, and paste it back on any device.' : 'Save codes are ready each morning and at the evening market.'}</p>
     <div class="jump"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
     ${testMode ? `<div class="testtools"><h4>Test tools</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div><h4>Sound sampler</h4><p class="dc">Tap to hear each sound. Era music comes in the next round.</p><div class="sampler">${Object.keys(snd.CUES).map(k => `<button type="button" class="btn sm" data-a="hear" data-v="${k}" title="${esc(snd.CUES[k])}">${esc(snd.LABELS[k] || k)}</button>`).join('')}</div><div class="jump"><button type="button" class="btn sm" data-a="testoff">Hide test tools</button></div></div>` : ''}`,
     `${S.finale === 'done' ? '<button type="button" class="btn" data-a="uruk">The first market</button><button type="button" class="btn" data-a="credits">Credits</button>' : ''}<button type="button" class="btn" data-a="reset">${confirmReset ? 'Yes, start over' : 'Start over'}</button><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="close">Back</button>`);
+  /* Redrawing the same letter keeps its scroll position and skips its opening animation. */
+  const prev = document.querySelector('#modal .letter'), same = h && S.modal === lastModal, keep = same && prev ? prev.scrollTop : 0;
   $('modal').innerHTML = h;
+  if (same) { const m = document.querySelector('#modal .modal'); if (m) m.classList.add('still'); const l = document.querySelector('#modal .letter'); if (l) l.scrollTop = keep; }
+  lastModal = h ? S.modal : null;
   document.body.classList.toggle('locked', !!h);
   if (h) { const b = document.querySelector('#modal .btn.pri'); if (b) b.focus({preventScroll:true}); }
 }
@@ -282,7 +314,8 @@ function onClick(e) {
   switch (a) {
     case 'close': S.modal = null; S.packReveal = null; break;
     case 'menu': S.modal = 'menu'; break;
-    case 'coll': S.modal = 'coll'; break;
+    case 'coll': S.modal = 'coll'; collOpen = null; break;
+    case 'cstory': collOpen = collOpen === v ? null : v; break;
     case 'reset': if (confirmReset) { R.S = R.newGame(); R.startPrep(); confirmReset = false; talkKey = null; } else confirmReset = true; break;
     case 'inc': if (R.allocSum() < S.slots && (S.alloc[v] || 0) < (v === 'X' ? S.drawOrder.X.length : S.owned[v].length)) S.alloc[v] = (S.alloc[v] || 0) + 1; break;
     case 'dec': if (S.alloc[v] > 0) S.alloc[v]--; break;
@@ -293,6 +326,7 @@ function onClick(e) {
     case 'onward': MC.Sound.cue('window'); R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
     case 'testoff': setTestMode(false); break;
     case 'sound': MC.Sound.setLevel(v); MC.Sound.hear('equip'); break;
+    case 'text': setBigText(v === 'larger'); break;
     case 'hear': MC.Sound.hear(v); break;
     case 'jump': if (!testMode) break; if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
     case 'quillpick': S.modal = 'quill'; break;
@@ -354,6 +388,8 @@ function boot() {
   R.S = R.load() || R.newGame();
   if (!R.S.drawOrder) R.startPrep();
   if (R.S.modal === 'memory' && !R.S.arch.done) R.S.modal = null;
+  /* Back after two days or more: the owl says where things stand. No counting of days, no penalty. */
+  if (R.S.lastPlayed && Date.now() - R.S.lastPlayed >= 2 * 864e5 && !R.S.modal) R.S.modal = 'welcome';
   Scene.mount($('stage'));
   document.addEventListener('click', onClick);
   document.addEventListener('click', e => {

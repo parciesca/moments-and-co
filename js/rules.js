@@ -128,7 +128,8 @@ function migrate(s) {
   if (!Array.isArray(s.equipped)) s.equipped = [];
   return s;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+/* lastPlayed is stamped on every save, so the next visit can tell whether the player has been away. */
+function save() { try { S.lastPlayed = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v >= 1 && s.v <= 5 && s.owned) return migrate(s); } catch (e) {} return null; }
 
 /* ---------- powers: every memory unlocks one; the counter holds 2 a day through Chapter 5, then 3 ---------- */

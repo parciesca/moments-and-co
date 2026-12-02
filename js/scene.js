@@ -270,8 +270,7 @@ const PERCH = {x:332, y:104, sc:0.5}, COUNTER = {x:160, y:232, sc:0.78};
 function stageSVG() {
   let stripes = ''; for (let x = -400; x < 760; x += 28) stripes += `<rect x="${x}" y="0" width="14" height="300" fill="#efdcbc"/>`;
   let planks = ''; for (let x = -390; x < 760; x += 62) planks += `<path d="M${x} 238 V300" stroke="#9b6842" stroke-width="1.4"/>`;
-  const jars = MC.DECKS.slice(0, 4).map((d, i) => { const x = 232 + i * 28;
-    return `<g transform="translate(${x} 160)"><rect x="-9" y="-24" width="18" height="24" rx="5" fill="#fff8ec" opacity=".45" stroke="#d9c3a0"/><rect x="-6" y="-28" width="12" height="5" rx="1.5" fill="#9b6842"/><circle class="orb" style="animation-delay:${i * -1.1}s" cx="0" cy="-11" r="9" fill="${d.color}" opacity=".28"/><circle cx="0" cy="-11" r="4.6" fill="${d.color}"/></g>`; }).join('');
+
   return `<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The shop" xmlns="http://www.w3.org/2000/svg">
   <defs>
    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="skyTop" offset="0" stop-color="#f6b98c"/><stop id="skyBot" offset="1" stop-color="#fde6c4"/></linearGradient>
@@ -305,7 +304,7 @@ function stageSVG() {
   <rect x="212" y="104" width="144" height="6" rx="2" fill="#a86b45"/><rect x="212" y="160" width="144" height="6" rx="2" fill="#a86b45"/>
   <g transform="translate(220 104)"><rect x="0" y="-16" width="8" height="16" fill="#5a7fb5"/><rect x="9" y="-20" width="7" height="20" fill="#c0504a"/><rect x="17" y="-14" width="9" height="14" fill="#e7a33e"/><rect x="27" y="-18" width="6" height="18" fill="#3f9482" transform="rotate(10 30 0)"/></g>
   <g transform="translate(284 104)"><path d="M-7 0 L-6 -10 H6 L7 0Z" fill="#c8553d"/><path d="M0 -10 C-10 -16 -9 -26 -2 -24 C-4 -18 -1 -13 0 -10 C1 -14 6 -22 10 -20 C8 -14 3 -11 0 -10Z" fill="#5f9a5b"/></g>
-  ${jars}
+  <g id="jars"></g>
   <path d="M178 0 V14" stroke="#4a3a2e" stroke-width="1.5"/><circle id="lampGlow" cx="178" cy="30" r="56" fill="url(#glowG)" opacity=".35"/><path d="M163 27 Q178 8 193 27Z" fill="#2f7f6e"/><circle cx="178" cy="28" r="4" fill="#fff3c4"/>
   <g id="owl">${owlSVG()}</g>
   <g id="cust"></g>
@@ -652,17 +651,26 @@ async function tearCalendar() {
   const tick = () => { page.setAttribute('transform', `translate(0 ${s.y.toFixed(1)}) rotate(${s.r.toFixed(1)} 270 40)`); page.setAttribute('opacity', s.o.toFixed(2)); if (page.isConnected) requestAnimationFrame(tick); };
   tick(); await wait(500); await tw(s, {r:-8}, 160); await tw(s, {y:70, r:28, o:0}, 900, 'in'); page.remove();
 }
+/* One glowing jar on the lower shelf for each open shelf of fragments (four at first, up to seven). */
+let lastJars = '';
+function drawJars(decks) {
+  const n = decks.length, gap = n <= 4 ? 28 : 19.5, sc = n <= 4 ? 1 : 0.74;
+  els.jars.innerHTML = decks.map((d, i) => { const x = 284 + (i - (n - 1) / 2) * gap;
+    return `<g transform="translate(${x.toFixed(1)} 160) scale(${sc})"><rect x="-9" y="-24" width="18" height="24" rx="5" fill="#fff8ec" opacity=".45" stroke="#d9c3a0"/><rect x="-6" y="-28" width="12" height="5" rx="1.5" fill="#9b6842"/><circle class="orb" style="animation-delay:${i * -1.1}s" cx="0" cy="-11" r="9" fill="${d.color}" opacity=".28"/><circle cx="0" cy="-11" r="4.6" fill="${d.color}"/></g>`; }).join('');
+}
 let lastDay = null, lastPhase = null, lastChapter = null;
 const Scene = {
   mount(host) {
     root = host; host.innerHTML = stageSVG(); svgEl = host.querySelector('svg');
-    for (const id of ['skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
+    for (const id of ['jars','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
     const q = c => els.owl.querySelector(c);
     owl.el = {root:q('.oRoot'), head:q('.oHead'), eyes:q('.oEyes'), shut:q('.oShut'), wl:q('.oWingL'), wr:q('.oWingR'), zz:q('.oZz'), beak:q('.oBeak')};
     requestAnimationFrame(frame);
   },
   /* Called after every render with the game state. */
   sync(S) {
+    { const open = MC.DECKS.filter(d => d.ch <= S.chapter), jk = open.map(d => d.id).join('');
+      if (jk !== lastJars) { lastJars = jk; drawJars(open); } }
     { const E = MC.rules.ERA(), endless = MC.rules.endlessOn(), key = E.ch + (endless ? 'e' : '');
       if (key !== lastChapter) { lastChapter = key; setScene(E.scene, E.hats, endless ? 11 : E.ch); } }
     let t = 0.04, open = false, c = null;

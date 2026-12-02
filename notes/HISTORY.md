@@ -181,6 +181,17 @@ Every family appears in every chapter, Marlowe's hints grow more certain, and ea
 
 The 6am run found the build done and opened a **suggestion box** instead, as Gary had asked: research into what players love in cozy shop and story games, written up as 14 ideas in [SUGGESTIONS.md](SUGGESTIONS.md), with a checklist to review in issue #7.
 
+## Night of Nov 30 – Dec 1: Chapters 5–10 overnight
+
+The midnight run built all four milestones by 1:19 a.m.: Chapters 5 to 10, each with its street, traffic, hats, memory picture and keepsake; the finale at Uruk, the choice, the families' heirlooms, the credits and endless mode. The 6 a.m. run wrote the suggestion box (notes/SUGGESTIONS.md, issue #7). Details in notes/overnight-report.md and D-42 to D-56.
+
+## Dec 1–2: getting it ready to hand over
+
+- **Test tools hidden** from players (D-57): five taps on the menu title, or `?test`.
+- **Sound, round 1** (D-58): every moment has a sound made in code, a Sound setting (Off / Soft / Normal) and a sampler in the test tools. Gary's notes: the sounds are good; one bug, the game is silent on opening until the setting is touched (issue #1).
+- **The roadmap** (D-59, notes/ROADMAP.md) from the suggestion box: first impressions before handover, late-game extras only once she's playing and enjoying it.
+- **Before-handover items 1–4** (D-60): the rough edges, easier reading with a Larger text setting, stories in the collection, and the owl's welcome-back note.
+
 ---
 
 ## Published versions so far
@@ -197,3 +208,6 @@ The 6am run found the build done and opened a **suggestion box** instead, as Gar
 | Dec 1 00:41 | Chapters 6 and 7: Florence, the Silk Road | version 1796107270 |
 | Dec 1 00:58 | Chapters 8 and 9: Baghdad, Rome; centuries and BCE years | version 1796108271 |
 | Dec 1 01:19 | Chapter 10, the finale, the credits and endless mode | version 1796109578 |
+| Dec 1 07:19 | Test tools hidden | version 1796131146 |
+| Dec 1 07:28 | Sound, round 1 | version 1796131707 |
+| Dec 2 05:08 | Readable text, collection stories, welcome back, shelf jars, top bar | version 1796209678 |

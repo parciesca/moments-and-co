@@ -109,7 +109,7 @@ function themedSpec(ev, f) {
 const KEY = 'moments-and-co-anim-v1';
 function newGame() {
   return {v:5, chapter:1, chapterStart:1, day:1, hours:0, slots:5, slotsBought:0, owned:JSON.parse(JSON.stringify(START)), alloc:{L:2, W:1, S:1, P:1, A:0, E:0, I:0, X:0},
-    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), regTurn:0, merchant:0, merchantCh:0,
+    phase:'prep', modal:'intro', regs:Object.fromEntries(Object.keys(MC.ERA1.regulars).map(k => [k, 0])), metNow:[], regLog:{}, regTurn:0, merchant:0, merchantCh:0,
     arch:{given:[], done:false}, perks:[], equipped:[], soldCount:{}, drawOrder:null, peek:null, peekUsed:false, watchUsed:false, lampUsed:false, lampFor:null, quill:null, quillUsed:false, crate:[],
     dayQueue:null, spyLooked:false, coinUsed:false, coinFor:null, astroUsed:false, finale:null, ending:null, historyPrice:null, endless:false, endlessFrom:null, shop:null, market:null, packReveal:null, detail:null, detailIdx:null, event:null};
 }
@@ -126,6 +126,10 @@ function migrate(s) {
   for (const d of DECKS) { if (!Array.isArray(s.owned[d.id])) s.owned[d.id] = []; if (s.alloc[d.id] == null) s.alloc[d.id] = 0; }
   if (!Array.isArray(s.perks)) s.perks = [];
   if (!Array.isArray(s.equipped)) s.equipped = [];
+  /* The family album: who has visited this chapter, and a note of each finished chapter's visits.
+     Older saves only know this chapter's finished requests; earlier chapters have no note. */
+  if (!Array.isArray(s.metNow)) s.metNow = Object.keys(s.regs || {}).filter(k => (s.regs[k] || 0) > 0);
+  if (!s.regLog || typeof s.regLog !== 'object') s.regLog = {};
   return s;
 }
 /* lastPlayed is stamped on every save, so the next visit can tell whether the player has been away. */
@@ -194,7 +198,32 @@ function restore(state) {
 }
 
 /* ---------- chapters ---------- */
+/* The family album: for each family, every ancestor met so far (oldest chapter last), with the thank-you
+   lines the player earned. A chapter that ended before the album existed has no note: its ancestors count
+   as met (they came through the shop) but their lines are left out rather than guessed. */
+const FAMILY_ORDER = ['pol', 'sol', 'inv', 'ath', 'art', 'exp', 'sch'];
+function families() {
+  return FAMILY_ORDER.map(rid => {
+    const people = [];
+    let total = 0, surname = '', role = '';
+    for (const e of ERAS) {
+      const r = e.regulars[rid]; if (!r) continue;
+      total++; surname = surname || r.name.split(' ').pop(); role = role || r.role;
+      const past = e.ch < S.chapter || (e.ch === S.chapter && endlessOn()), now = e.ch === S.chapter && !endlessOn();
+      let met = false, done = 0, known = true;
+      if (past) { const log = S.regLog[e.ch]; if (log) { done = log.done[rid] || 0; met = done > 0 || log.met.includes(rid); } else { met = true; known = false; } }
+      else if (now) { done = S.regs[rid] || 0; met = done > 0 || S.metNow.includes(rid); }
+      if (!met) continue;
+      people.push({ch:e.ch, name:r.name, from:r.from, look:r.look, known,
+        thanks:known ? r.steps.slice(0, done).map(st => st.thanks) : [],
+        hoping:now && done < r.steps.length ? r.steps[done].ask : null});
+    }
+    return {rid, surname, role, total, people};
+  }).filter(f => f.people.length);
+}
+function logChapter() { if (!S.regLog[S.chapter]) S.regLog[S.chapter] = {done:{...S.regs}, met:[...(S.metNow || [])]}; }
 function advanceChapter() {
+  logChapter(); S.metNow = [];
   S.chapter++; S.chapterStart = S.day;
   const era = ERA(), crate = [], dec = f => goalTest(f, era);
   S.arch = {given:[], done:false}; S.regs = Object.fromEntries(regOrder().map(k => [k, 0])); S.regTurn = 0; S.merchantCh = 0;
@@ -345,6 +374,7 @@ function arrive() {
   } else if (c.type === 'regular') {
     const R = REGS()[q.rid];
     Object.assign(c, {rid:q.rid, name:R.name, from:R.from, look:R.look, habit:MC.HABITS[q.rid], step:S.regs[q.rid] || 0, spec:regStep(q.rid).spec, endless:endlessOn()});
+    if (!endlessOn() && !S.metNow.includes(q.rid)) S.metNow.push(q.rid);
   } else if (c.type === 'archivist') {
     Object.assign(c, {name:'The Archivist', from:'an owl of no particular century', look:{owl:true}, spec:{k:'fresh', a:goalSpec(), ids:S.arch.given.slice()}});
   }
@@ -509,6 +539,7 @@ function genMarket() {
 /* ---------- the finale: the first market, the choice, and the shop that stays open ---------- */
 /* Seeing the first market starts endless mode the next morning. The price of your history is set once, a few days' trading away. */
 function seeFinale() {
+  if (!S.endless) logChapter();
   if (!S.historyPrice) S.historyPrice = Math.ceil((Math.max(0, S.hours) + 150) / 10) * 10;
   if (!S.endless) { S.endless = true; S.endlessFrom = S.day + 1; }
   if (S.finale === 'ask') S.finale = 'seen';
@@ -545,7 +576,7 @@ function archive(id) { const d = FX[id].deck; if (S.owned[d].length > 3) S.owned
 
 MC.rules = {DK, LIB, FX, ERAS, ERA_SPANS, ERA, REGS, SLOT_PRICES, price, packPrice, hrs, shine, worth, ownedAll, unlocked, LIVE, unowned, fitsStreet, buildReq, eraOf, eraLabel, eraPackPool,
   newGame, save, load, startPrep, allocSum, upcomingRegulars, openShop, avail, speech, act, genMarket, buy, archive, pickEvent, streetPool, shuffle, advanceChapter, jumpTo,
-  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since,
+  PERKS, perkSlots, choosing, has, equip, canCode, makeCode, readCode, restore, spyglassView, migrate, since, families,
   yr, periodOf, periodLabel, goalSpec, goalLabel, goalTest, turnAstrolabe, endlessOn, seeFinale, choose,
   get S() { return S; }, set S(v) { S = v; }, setRng(f) { rng = f; }};
 })();

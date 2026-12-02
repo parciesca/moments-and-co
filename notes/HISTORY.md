@@ -216,3 +216,4 @@ The midnight run built all four milestones by 1:19 a.m.: Chapters 5 to 10, each 
 | Dec 2 05:08 | Readable text, collection stories, welcome back, shelf jars, top bar | version 1796209678 |
 | Dec 2 07:24 | The memory album | version 1796217858 |
 | Dec 2 09:26 | Sound wakes on the first tap on iPhones | version 1796225161 |
+| Dec 2 16:08 | The family album; Chapter 6+ veils no longer cover faces | version 1796227695 |

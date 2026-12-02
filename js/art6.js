@@ -55,7 +55,8 @@ A.vehicles.mule = {ms:[8500, 11000], y:138, bob:(x) => Math.abs(Math.sin(x * 0.4
 /* ---------- Renaissance hats ---------- */
 A.hats.chaperon = (P, hc) => { const d = L().shade(hc, -0.22);
   return `<path d="M13 -95 C27 -93 30 -78 26 -64 L20 -64 C23 -77 21 -87 11 -91Z" fill="${d}"/><path d="M-16 -96 C-17 -113 17 -113 16 -96Z" fill="${d}"/><ellipse cx="0" cy="-95" rx="23" ry="7" fill="${hc}"/><path d="M-20 -97 Q0 -103 20 -97" stroke="${L().shade(hc, 0.2)}" stroke-width="1.2" fill="none"/>`; };
-A.hats.veil = () => `<path d="M-22 -72 C-26 -107 26 -107 22 -72 L27 -52 L19 -55 C19 -82 -19 -82 -19 -55 L-27 -52Z" fill="#f7f1e6" opacity=".95"/><path d="M-21 -84 Q0 -92 21 -84" stroke="#e0d6c4" stroke-width="1.3" fill="none"/>`;
+/* A veil that frames the face: over the hair, open from the forehead down, hanging to the shoulders. */
+A.hats.veil = () => `<path d="M-24 -60 C-30 -116 30 -116 24 -60 L29 -44 L18 -48 L17 -60 C18 -95 -18 -95 -17 -60 L-18 -48 L-29 -44Z" fill="#f7f1e6" opacity=".97"/><path d="M-19 -92 Q0 -99 19 -92" stroke="#e0d6c4" stroke-width="1.3" fill="none"/>`;
 
 A.hats.veil.covers = true; A.hats.chaperon.covers = true;
 

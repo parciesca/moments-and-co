@@ -27,7 +27,7 @@ const TEST_KEY = 'moments-and-co-testmode';
 let testMode = false, titleTaps = 0, titleTapAt = 0;
 try { if (/[?&]test\b/.test(location.search)) localStorage.setItem(TEST_KEY, '1'); testMode = localStorage.getItem(TEST_KEY) === '1'; } catch (e) {}
 function setTestMode(on) { testMode = on; try { on ? localStorage.setItem(TEST_KEY, '1') : localStorage.removeItem(TEST_KEY); } catch (e) {} }
-let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, lastModal = null, albumCh = 1;
+let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, lastModal = null, albumCh = 1, famRid = null;
 const canShare = typeof navigator.share === 'function';
 
 /* The view follows the story on small screens: the stage when something happens,
@@ -265,6 +265,24 @@ function renderModal() {
     const first = S.finale === 'done' && MC.ERA10.finaleMemory ? `<button type="button" class="apage" data-a="uruk"><svg viewBox="0 0 120 100" aria-hidden="true">${Scene.memoryArt(11, 4, 'ma')}</svg><b>${esc(MC.ERA10.finaleMemory.title)}</b><small>${esc(MC.ERA10.finaleMemory.date)}</small></button>` : '';
     h = letter('Your memories', `<p>${n} of ${R.ERAS.length} memories found. Tap one to remember it again.</p><div class="album">${pages}${first}</div>`, '<button type="button" class="btn pri" data-a="close">Close</button>');
   }
+  /* The family album: each family met so far, then a page per family, generation by generation. */
+  const plural = n => /(ch|sh|s|x|z)$/.test(n) ? n + 'es' : n + 's';
+  if (S.modal === 'families') {
+    const F = R.families();
+    const rows = F.map(f => { const last = f.people[f.people.length - 1];
+      return `<button type="button" class="famrow" data-a="family" data-v="${f.rid}"><span class="fp">${Scene.portrait(last.look)}</span><span><b>The ${esc(plural(f.surname))}</b><small>${esc(plural(f.role.replace(/^The /, '')))} · ${f.people.length} of ${f.total} met</small></span></button>`; }).join('');
+    h = letter('The families', `<p>Each regular comes from a family you meet again and again, one generation further back each chapter.</p>${rows || '<p class="dc">The families you meet will gather here.</p>'}`, '<button type="button" class="btn pri" data-a="close">Close</button>');
+  }
+  if (S.modal === 'family') {
+    const f = R.families().find(x => x.rid === famRid);
+    if (!f) S.modal = 'families';
+    else h = letter(`The ${plural(f.surname)}`, `<p class="dc">${esc(plural(f.role.replace(/^The /, '')))}, from today back through time.</p>` +
+      f.people.map(p => `<div class="anc"><span class="fp">${Scene.portrait(p.look)}</span><div><b>${esc(p.name)}</b><small>${esc(p.from)}</small>` +
+        p.thanks.map(t => `<q>${esc(t)}</q>`).join('') + (p.hoping ? `<p class="hope">Still hoping: <q>${esc(p.hoping)}</q></p>` : '') +
+        (!p.known ? `<p class="dc">You met in Chapter ${p.ch}.</p>` : '') + `</div></div>`).join('') +
+      (f.people.length < f.total ? '<div class="anc yet">More of the family to meet, further back in time.</div>' : ''),
+      '<button type="button" class="btn" data-a="families">Back to the families</button><button type="button" class="btn pri" data-a="close">Close</button>');
+  }
   if (S.modal === 'albummem') {
     const e = R.ERAS[albumCh - 1], m = e.memory;
     h = letter(m.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(m.title)}, ${esc(m.date)}">${Scene.memoryArt(albumCh, 3, 'mm')}</svg></div>
@@ -281,7 +299,7 @@ function renderModal() {
     `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
   const snd = MC.Sound, SL = {off:'Off', soft:'Soft', normal:'Normal'};
   if (S.modal === 'menu') h = letter('Moments & Co.', `<p>Welcome to your shop. Your progress is saved in this browser; keep a save code somewhere safe too.</p>
-    <div class="jump"><button type="button" class="btn sm" data-a="albumopen">Your memories</button></div>
+    <div class="jump"><button type="button" class="btn sm" data-a="albumopen">Your memories</button><button type="button" class="btn sm" data-a="families">The families</button></div>
     <h4>Sound</h4><div class="jump seg" role="group" aria-label="Sound">${snd.LEVELS.map(l => `<button type="button" class="btn sm${snd.level === l ? ' on' : ''}" data-a="sound" data-v="${l}" aria-pressed="${snd.level === l}">${SL[l]}</button>`).join('')}</div>
     <p class="dc">On an iPhone, the ring/silent switch mutes the game too.</p>
     <h4>Text</h4><div class="jump seg" role="group" aria-label="Text size"><button type="button" class="btn sm${bigText ? '' : ' on'}" data-a="text" data-v="standard" aria-pressed="${!bigText}">Standard</button><button type="button" class="btn sm${bigText ? ' on' : ''}" data-a="text" data-v="larger" aria-pressed="${bigText}">Larger</button></div>
@@ -334,6 +352,8 @@ function onClick(e) {
     case 'close': S.modal = null; S.packReveal = null; break;
     case 'albumopen': if (!holdMemory) S.modal = 'album'; break;
     case 'albummem': albumCh = +v; S.modal = 'albummem'; break;
+    case 'families': if (!holdMemory) S.modal = 'families'; break;
+    case 'family': famRid = v; S.modal = 'family'; break;
     case 'menu': S.modal = 'menu'; break;
     case 'coll': S.modal = 'coll'; collOpen = null; break;
     case 'cstory': collOpen = collOpen === v ? null : v; break;

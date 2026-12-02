@@ -659,6 +659,13 @@ function drawJars(decks) {
     return `<g transform="translate(${x.toFixed(1)} 160) scale(${sc})"><rect x="-9" y="-24" width="18" height="24" rx="5" fill="#fff8ec" opacity=".45" stroke="#d9c3a0"/><rect x="-6" y="-28" width="12" height="5" rx="1.5" fill="#9b6842"/><circle class="orb" style="animation-delay:${i * -1.1}s" cx="0" cy="-11" r="9" fill="${d.color}" opacity=".28"/><circle cx="0" cy="-11" r="4.6" fill="${d.color}"/></g>`; }).join('');
 }
 let lastDay = null, lastPhase = null, lastChapter = null;
+/* A still, neutral portrait of a regular (head and shoulders) for the family album. */
+function portrait(L) {
+  const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const p = makePuppet(L, host, 1);
+  p.blink = 1; p.happy = 0.35; p.talk = 0; renderPuppet(p);
+  return `<svg viewBox="-36 -128 72 84" aria-hidden="true">${p.g.innerHTML}</svg>`;
+}
 const Scene = {
   mount(host) {
     root = host; host.innerHTML = stageSVG(); svgEl = host.querySelector('svg');
@@ -690,6 +697,7 @@ const Scene = {
   memoryArt,
   ready() { return queue; }
 };
+Scene.portrait = portrait;
 MC.Scene = Scene;
 /* Shared drawing helpers for the art files (used when they draw, after this file has loaded). */
 ART.lib = {shade, mix, crowdRow, winLights, HORSE, SPARK, part:(cls, i, lit) => `${cls} ${cls}${i}${lit >= i ? ' on' : ''}`};

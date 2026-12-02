@@ -52,6 +52,10 @@ async def main():
             vis = await pg.evaluate("() => { const n = document.querySelector('.talk .note') || document.querySelector('.talk .reply'); if (!n) return 'no note'; const r = n.getBoundingClientRect(); return r.top >= 0 && r.bottom <= document.getElementById('bar').getBoundingClientRect().top ? 'note visible' : 'note hidden'; }")
             log.append(('miss', await y(), vis)); await pg.screenshot(path=f'{OUT}/g{W}-5-miss.png')
             await pg.click('[data-a=decline]'); await pg.wait_for_timeout(900)
+        else:
+            # every ware fits this shopper, so there's no wrong offer to try: send them on their way
+            log.append(('miss', 'skipped: every ware fits'))
+            await pg.click('[data-a=decline]'); await pg.wait_for_timeout(900)
         # the player scrolls during the walk-in: the reveal must not override them
         await seeker_next()
         await pg.click('[data-a=next]'); await pg.wait_for_timeout(900)

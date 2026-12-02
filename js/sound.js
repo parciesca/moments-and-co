@@ -166,29 +166,40 @@ function chain(c, dest) {
   return comp;
 }
 function ensure() {
-  if (ctx) return ctx;
+  if (ctx && ctx.state !== 'closed') return ctx;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
-  try { ctx = new AC(); } catch (e) { return null; }
+  try { ctx = new AC(); } catch (e) { ctx = null; return null; }
   fx = ctx.createGain(); fx.gain.value = LEVELS[level]; fx.connect(chain(ctx, ctx.destination));
   return ctx;
 }
+/* Phones only let a page make sound from inside a tap. So the audio is set up on the first tap (never at
+   page load), and every tap wakes it from any paused state: iPhones use "interrupted" as well as "suspended",
+   for example after the phone locks or a call comes in. A one-sample silent sound inside the tap finishes
+   unlocking audio on iPhones. */
+let primed = false;
 function wake() {
   if (level === 'off') return;
   const c = ensure();
-  if (c && c.state === 'suspended') c.resume().catch(() => {});
+  if (!c) return;
+  if (c.state !== 'running') c.resume().catch(() => {});
+  if (!primed) {
+    try { const src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, c.sampleRate); src.connect(c.destination); src.start(0); primed = true; } catch (e) {}
+  }
 }
-/* Phones let a page make sound only after a tap: start (or restart) audio on taps and keys. */
 ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, wake, {passive: true}));
 document.addEventListener('visibilitychange', () => {
   if (!ctx) return;
-  if (document.hidden) ctx.suspend().catch(() => {}); else if (level !== 'off') ctx.resume().catch(() => {});
+  if (document.hidden) ctx.suspend().catch(() => {});
+  /* Coming back to the page: try to resume; if the phone refuses without a tap, the next tap does it. */
+  else if (level !== 'off') ctx.resume().catch(() => {});
 });
 
 function play(name, force) {
   const fn = SFX[name];
   if (!fn || level === 'off') return;
-  const c = ensure();
+  /* Ordinary cues never set up the audio themselves: before the first tap they are simply silent. */
+  const c = force ? ensure() : (ctx && ctx.state !== 'closed' ? ctx : null);
   if (!c) return;
   const go = () => {
     const now = c.currentTime;

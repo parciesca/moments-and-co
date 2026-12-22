@@ -60,22 +60,5 @@ A.hats.veil = () => `<path d="M-24 -60 C-30 -116 30 -116 24 -60 L29 -44 L18 -48 
 
 A.hats.veil.covers = true; A.hats.chaperon.covers = true;
 
-/* ---------- the memory: a workshop street in Florence, spring 1492 ---------- */
-A.memories[6] = (lit, cls) => {
-  const p = i => L().part(cls, i, lit), crowd = L().crowdRow;
-  const arc = (x, y, w, h, f) => `<path d="M${x} ${y + h} V${y + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2} V${y + h}Z" fill="${f}"/>`;
-  return `<rect width="120" height="100" fill="#f3dcb0"/><path d="M58 36 V28 Q58 12 74 8 Q90 12 90 28 V36Z" fill="#c8643f"/><path d="M74 8 V2" stroke="#efe6d6" stroke-width="2"/><rect x="0" y="80" width="120" height="20" fill="#cdbb98"/>
-   <g class="${p(1)}"><rect x="0" y="30" width="54" height="52" fill="#d9c49c"/><rect x="-2" y="27" width="58" height="4" fill="#6b4428"/><rect x="66" y="34" width="56" height="48" fill="#e0cca4"/><rect x="64" y="31" width="58" height="4" fill="#6b4428"/>
-    ${arc(4, 52, 20, 28, '#5a4030')}${arc(28, 52, 20, 28, '#5a4030')}${arc(70, 54, 20, 26, '#5a4030')}${arc(94, 54, 20, 26, '#5a4030')}
-    <circle cx="14" cy="68" r="3" fill="#f2c14e"/><path d="M10 74 h8" stroke="#c9a15a" stroke-width="2"/><rect x="33" y="62" width="10" height="13" fill="#f3ead8"/><path d="M35 66 q3 -3 6 0 q-3 3 -6 0" fill="#3f6f8f"/>
-    <path d="M70 44 Q92 50 114 44" stroke="#7a6450" stroke-width=".6" fill="none"/>${[74, 82, 90, 98, 106].map((x, i) => `<rect x="${x}" y="${45 + Math.sin(i) * 1.2}" width="5" height="7" fill="#fffaf0" stroke="#c9b08a" stroke-width=".4"/>`).join('')}</g>
-   <g class="${p(2)}">${crowd([[44,86,4.5],[56,84,5],[68,87,4.5]], '#6a5a4a', '#fff3c4', 'cap')}<circle cx="60" cy="72" r="3.6" fill="#3d5a4a"/><path d="M54 84 Q54 76 60 76 Q66 76 66 84Z" fill="#3d5a4a"/><path d="M57 70 Q60 66 63 70" fill="#c0504a"/>
-    <path d="M66 78 L72 72" stroke="#3d5a4a" stroke-width="2" stroke-linecap="round"/><path d="M73 66 l8 0 l-2 4 h-5z" fill="#7a4e2e"/><path d="M77 66 V58 M77 59 L82 63 L77 64Z" stroke="#7a4e2e" stroke-width=".6" fill="#f3ead4"/></g>
-   <g class="${p(3)}"><path d="M2 84 H40 L36 78 H6Z" fill="#2f5d62"/><rect x="6" y="88" width="30" height="11" fill="#9b6842"/><rect x="6" y="88" width="30" height="2.4" fill="#c98f5c"/>
-    <circle cx="21" cy="83" r="4.5" fill="#4a3a63"/><path d="M13 94 Q13 87 21 87 Q29 87 29 94Z" fill="#4a3a63"/><path d="M17 81 Q21 77.5 25 81" stroke="#ffd27a" stroke-width="1" fill="none"/>
-    <path d="M28 90 L34 86" stroke="#4a3a63" stroke-width="2.4" stroke-linecap="round"/><circle cx="36.5" cy="84.5" r="3.2" fill="#e8a93c" stroke="#b07a22" stroke-width=".8"/><path d="M36.5 82.2 V86.8 M35.2 84.5 L36.5 82.2 L37.8 84.5" stroke="#7a3e48" stroke-width=".7" fill="none"/>
-    <path d="M80 84 H118 L114 78 H84Z" fill="#7a3e48"/><rect x="84" y="88" width="30" height="11" fill="#9b6842"/><rect x="84" y="88" width="30" height="2.4" fill="#c98f5c"/>
-    <circle cx="99" cy="83" r="4.5" fill="#3d3550"/><path d="M91 94 Q91 87 99 87 Q107 87 107 94Z" fill="#3d3550"/><ellipse cx="99" cy="78.6" rx="6.5" ry="2.4" fill="#7a3e48"/><path d="M104 78.6 C108 80 109 85 107 88 L105.5 88 C106.5 85 106 81.5 103 80Z" fill="#5a2a34"/>
-    <path d="M94 82 Q99 79 104 82" stroke="#9cc4ee" stroke-width="1" fill="none"/></g>`;
-};
+
 })();

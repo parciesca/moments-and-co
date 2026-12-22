@@ -31,7 +31,7 @@ async def main():
         n = await pg.locator('#modal [data-a=hear]').count()
         ok['sampler in test tools'] = n == len(stats)
         for k in ['bell', 'sold', 'memory', 'haggle']: await pg.click(f'#modal [data-a=hear][data-v={k}]'); await pg.wait_for_timeout(80)
-        await pg.locator('.sampler').scroll_into_view_if_needed(); await pg.screenshot(path=f'{OUT}/s2-sampler.png')
+        await pg.locator('.sampler').first.scroll_into_view_if_needed(); await pg.screenshot(path=f'{OUT}/s2-sampler.png')
         await pg.click('#modal [data-a=sound][data-v=off]'); await pg.wait_for_timeout(100)
         ok['off works'] = await pg.evaluate("() => MC.Sound.level") == 'off'
         await pg.click('#modal [data-a=sound][data-v=soft]')

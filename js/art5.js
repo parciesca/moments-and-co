@@ -85,28 +85,5 @@ A.hats.kufi = (P, hc) => `<path d="M-18 -89 C-18 -106 18 -106 18 -89Z" fill="${h
 
 A.hats.coif.covers = true; A.hats.kufi.covers = true;
 
-/* ---------- the memory: the Frost Fair on the Thames, winter 1683-84 ---------- */
-A.memories[5] = (lit, cls) => {
-  const p = i => L().part(cls, i, lit), crowd = L().crowdRow;
-  let arches = ''; for (let x = 6; x < 120; x += 12) arches += `<path d="M${x - 4} 52 V49.5 A4 3.6 0 0 1 ${x + 4} 49.5 V52Z" fill="#cdd7e0"/>`;
-  let houses = ''; [[2,8],[14,6],[24,9],[40,7],[52,8],[66,6],[78,9],[94,7],[106,8]].forEach(([x, h]) => { houses += `<rect x="${x}" y="${41 - h}" width="9" height="${h}" fill="#857a74"/><path d="M${x - 1} ${41 - h} L${x + 4.5} ${36 - h} L${x + 10} ${41 - h}Z" fill="#6f6560"/>`; });
-  const tents = [[9,'#c8553d'],[25,'#f2d7a7'],[41,'#3f6f8f'],[57,'#e7a33e'],[73,'#7a3e48'],[89,'#f2d7a7'],[105,'#3f9482']].map(([x, c], i) =>
-    `<path d="M${x - 7} 66 L${x - 6} 58 L${x} 53 L${x + 6} 58 L${x + 7} 66Z" fill="${c}"/><path d="M${x} 53 V47" stroke="#6b4428" stroke-width=".7"/><path d="M${x} 47 l4 1.2 l-4 1.2z" fill="${i % 2 ? '#c8553d' : '#3f6f8f'}"/><rect x="${x - 2}" y="61" width="4" height="5" fill="#5a3a26" opacity=".55"/>`).join('');
-  return `<rect width="120" height="100" fill="#dde4ec"/><circle cx="96" cy="16" r="6" fill="#f6f1e2" opacity=".8"/>
-   <path d="M0 36 L8 34 V28 L10 22 L12 28 V34 H30 V31 H38 V34 H54 L58 24 L62 34 H84 V30 H90 V34 H120 V44 H0Z" fill="#a3acbb"/>
-   <rect x="0" y="44" width="120" height="56" fill="#eef3f6"/><path d="M6 72 H40 M70 70 H112 M14 90 H52 M78 94 H110 M30 80 H60" stroke="#d6e0e8" stroke-width="1.2"/>
-   <g class="${p(1)}"><rect x="0" y="41" width="120" height="5" fill="#8f847d"/><rect x="0" y="46" width="120" height="6" fill="#9b9089"/>${arches}${houses}${tents}
-    <path d="M0 66 H120" stroke="#cbd6df" stroke-width="1"/></g>
-   <g class="${p(2)}"><g fill="#5a5a72">${[[8,69],[20,70],[33,68.5],[47,70],[63,69],[79,70],[92,68.5],[108,70]].map(([x, y]) => `<circle cx="${x}" cy="${y - 3.6}" r="2"/><path d="M${x - 2.4} ${y + 2} Q${x} ${y - 3} ${x + 2.4} ${y + 2}Z"/>`).join('')}</g>
-    ${crowd([[50,86,4.5],[66,88,4.5]], '#4a4a63', '#f6f1e2', 'cap')}
-    <g transform="translate(59 74) rotate(-14) scale(.8)"><circle cx="0" cy="-8" r="3.6" fill="#3d3550"/><path d="M-4 6 Q-5 -3 0 -4 Q5 -3 4 6Z" fill="#3d3550"/><path d="M-3 6 L-7 12 M3 6 L6 12" stroke="#3d3550" stroke-width="1.8" stroke-linecap="round"/><path d="M-10 12.5 H-3 M3 12.5 H10" stroke="#6a6a80" stroke-width="1"/><path d="M-3 -2 L-10 -6" stroke="#3d3550" stroke-width="1.6" stroke-linecap="round"/><path d="M-2 -4 L8 -9" stroke="#c8553d" stroke-width="1.6"/></g>
-    <path d="M44 99 h14 l2.5 -3" stroke="#6b4428" stroke-width="1.1" fill="none"/><rect x="45.5" y="94.5" width="11" height="3.6" rx="1" fill="#9b6842"/></g>
-   <g class="${p(3)}"><path d="M4 79 H42 L38 73 H8Z" fill="#2f5d62"/><rect x="8" y="87" width="30" height="12" fill="#9b6842"/><rect x="8" y="87" width="30" height="2.4" fill="#c98f5c"/>
-    <circle cx="23" cy="81" r="4.5" fill="#4a3a63"/><path d="M15 93 Q15 86 23 86 Q31 86 31 93Z" fill="#4a3a63"/><path d="M19 79 Q23 75.5 27 79" stroke="#ffd27a" stroke-width="1" fill="none"/>
-    <path d="M30 89 L35 84" stroke="#4a3a63" stroke-width="2.4" stroke-linecap="round"/><rect x="33" y="79.5" width="7" height="5" rx=".6" fill="#fffaf0" stroke="#c9b08a" stroke-width=".4" transform="rotate(-10 36 82)"/><path d="M34.5 81.6 h4 M34.6 83 h3" stroke="#3a2e22" stroke-width=".45" transform="rotate(-10 36 82)"/>
-    <path d="M76 79 H114 L110 73 H80Z" fill="#7a3e48"/><rect x="80" y="87" width="30" height="12" fill="#9b6842"/><rect x="80" y="87" width="30" height="2.4" fill="#c98f5c"/>
-    <circle cx="95" cy="81" r="4.5" fill="#3d3550"/><path d="M87 93 Q87 86 95 86 Q103 86 103 93Z" fill="#3d3550"/>
-    <ellipse cx="95" cy="77.6" rx="8.5" ry="1.8" fill="#2a1c24" transform="rotate(-8 95 78)"/><path d="M91 77.5 C91 72.5 99 72.5 99 77Z" fill="#2a1c24"/><path d="M97 74.5 C101 70 106 71 107 75 C104 73 101 73 98.5 76Z" fill="#f3ead4"/>
-    <path d="M89 79 Q95 75.5 101 79" stroke="#9cc4ee" stroke-width="1" fill="none"/><path d="M86 89 L82 85" stroke="#3d3550" stroke-width="2.4" stroke-linecap="round"/><rect x="77.5" y="80.5" width="6" height="4.4" rx=".6" fill="#fffaf0" stroke="#c9b08a" stroke-width=".4"/></g>`;
-};
+
 })();

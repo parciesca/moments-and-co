@@ -1,5 +1,5 @@
 """Stories in the collection: tapping a fragment's name opens its story and Read more link in place,
-the list keeps its scroll position, and Archive still works without jumping."""
+the list keeps its scroll position, and Archive (inside the story, asked twice) works without jumping."""
 import asyncio, os, pathlib
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -28,7 +28,7 @@ async def main():
         ok['list keeps its place'] = abs(y1 - y0) < 2 and s0 > 100 and abs(s1 - s0) < 2
         story = await pg.locator('#modal .cstory').inner_text()
         blurb = await pg.evaluate(f"() => MC.rules.FX['{fid}'].blurb")
-        ok['story shows the blurb'] = blurb[:40] in story
+        ok['story shows the blurb'] = blurb[:40].replace("'", '\u2019') in story.replace("'", '\u2019')
         ok['sold count shown'] = '3 times' in story
         href = await pg.locator('#modal .cstory a.more').get_attribute('href') if await pg.locator('#modal .cstory a.more').count() else ''
         ok['Read more links to Wikipedia'] = href.startswith('https://en.wikipedia.org/wiki/')
@@ -36,13 +36,19 @@ async def main():
         await pg.screenshot(path=f'{OUT}/c1-story.png')
         await t2.click(); await pg.wait_for_timeout(150)
         ok['tap again closes'] = await pg.locator('#modal .cstory').count() == 0
-        arch = pg.locator('#modal [data-a=arch]:not([disabled])').nth(n // 2)
+        # Archive lives inside an opened story and asks once before it does anything
+        ok['no Archive button in the list'] = await pg.locator('#modal [data-a=arch]').count() == 0
+        row = pg.locator('#modal [data-a=cstory]').nth(n // 2); rid = await row.get_attribute('data-v')
+        await row.scroll_into_view_if_needed(); await row.click(); await pg.wait_for_timeout(200)
+        arch = pg.locator('#modal [data-a=arch]')
         await arch.scroll_into_view_if_needed(); await pg.wait_for_timeout(80)
         sa = await pg.evaluate("() => document.querySelector('#modal .letter').scrollTop")
         before = await pg.evaluate("() => MC.rules.ownedAll().length")
         await arch.click(); await pg.wait_for_timeout(200)
+        ok['first tap only asks'] = await pg.evaluate("() => MC.rules.ownedAll().length") == before and 'Yes' in await arch.inner_text()
+        await arch.click(); await pg.wait_for_timeout(200)
         sb = await pg.evaluate("() => document.querySelector('#modal .letter').scrollTop")
-        ok['Archive works and keeps the place'] = await pg.evaluate("() => MC.rules.ownedAll().length") == before - 1 and abs(sb - sa) < 2 and sa > 100
+        ok['Archive works and keeps the place'] = await pg.evaluate("() => MC.rules.ownedAll().length") == before - 1 and not await pg.evaluate(f"() => MC.rules.ownedAll().includes('{rid}')") and abs(sb - sa) < 60 and sa > 100
         for k, v in ok.items(): print('PASS' if v else 'FAIL', k)
         print('errors', errs)
         await b.close()

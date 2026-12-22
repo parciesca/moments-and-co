@@ -1,6 +1,6 @@
 /* Sound for Moments & Co., made in code with Web Audio: no sound files, nothing to license.
    Every moment that should make a sound calls MC.Sound.cue(name). Round 1 (Dec 1) gives every cue
-   a short sound effect; era background music (ERA.mood) comes in round 2.
+   a short sound effect; the quiet era music (ERA.mood) is in music.js (round 2, D-73).
    - Phones only allow sound after a tap, so the audio starts on the player's first tap.
    - The menu sets the level: off, soft (the default) or normal. It's remembered on the device.
    - On an iPhone, the ring/silent switch also silences web sound.
@@ -34,7 +34,7 @@ const CUES = {
   astrolabe: 'the brass rings of an astrolabe turning',
   finale: 'the first market: the oldest, simplest version of the tune, on a plucked string',
   ledger: 'a ledger closing, or left open',
-  credits: 'the end credits (the music-box tune in full; a fuller song comes with the music)',
+  credits: 'the end credits (the music-box tune in full; with Music on, the whole song plays instead)',
   landmark: 'a bright flourish as a landmark comes out of a pack',
   equip: 'a keepsake set on the counter',
   window: 'the window opening onto a new era',
@@ -155,8 +155,10 @@ const PREF_KEY = 'moments-and-co-sound';
 const LEVELS = {off: 0, soft: 0.5, normal: 1};
 let level = 'soft';
 try { const v = localStorage.getItem(PREF_KEY); if (v in LEVELS) level = v; } catch (e) {}
-let ctx = null, fx = null;
+let ctx = null, fx = null, mix = null;
 const lastAt = {}, recent = [];
+/* The music steps back for these, for this many seconds. */
+const DUCK = {memory: 3.6, finale: 4.6, credits: 5.6, landmark: 1.2, window: 1.4};
 
 /* A gentle compressor keeps several sounds at once from getting harsh. */
 function chain(c, dest) {
@@ -170,7 +172,7 @@ function ensure() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   try { ctx = new AC(); } catch (e) { ctx = null; return null; }
-  fx = ctx.createGain(); fx.gain.value = LEVELS[level]; fx.connect(chain(ctx, ctx.destination));
+  mix = chain(ctx, ctx.destination); fx = ctx.createGain(); fx.gain.value = LEVELS[level]; fx.connect(mix);
   return ctx;
 }
 /* Phones only let a page make sound from inside a tap. So the audio is set up on the first tap (never at
@@ -205,6 +207,7 @@ function play(name, force) {
     const now = c.currentTime;
     if (!force && lastAt[name] && now - lastAt[name] < 0.06) return;
     lastAt[name] = now;
+    if (DUCK[name] && MC.Music) MC.Music.duck(DUCK[name]);
     try { fn(c, fx, now + 0.01); } catch (e) {}
   };
   if (c.state === 'running') go();
@@ -238,9 +241,12 @@ MC.Sound = {
   setMood(name) {
     if (name === this.mood) return;
     this.mood = name;
-    /* Round 2: fade to this era's background music here. */
+    if (MC.Music) MC.Music.setMood(name);
   },
   recent: () => recent.slice(),
+  /* For music.js: the running audio, where to plug in, and the shared noise. Null until a tap has started it. */
+  graph: () => ctx && ctx.state === 'running' && mix ? {ctx, out: mix} : null,
+  noise: noiseBuf,
   /* For tools/test_sound.py: render one cue offline and measure it. */
   async measure(name, seconds = 4) {
     const rate = 44100, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;

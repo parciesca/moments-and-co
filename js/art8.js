@@ -46,22 +46,5 @@ A.vehicles.porter = {ms:[7500, 10000], y:138, bob:(x) => Math.abs(Math.sin(x * 0
   return `<path d="M-6 0 Q-6 -16 0 -16 Q6 -16 6 0Z" fill="${coat}"/><circle cx="1" cy="-19.5" r="4" fill="${skin}"/><path d="M-3 -21 Q1 -26 5 -21Z" fill="#efe6d6"/>
   <rect x="-15" y="-26" width="11" height="15" rx="2" fill="${pick(['#c9a15a', '#e8dcc0', '#9b6842'])}"/><path d="M-15 -21 h11 M-15 -16 h11" stroke="#7a5a3c" stroke-width=".7"/><path d="M-5 -24 L2 -14" stroke="#6b4428" stroke-width=".9"/>`; }};
 
-/* ---------- the memory: the paper sellers of Baghdad, around 830 ---------- */
-A.memories[8] = (lit, cls) => {
-  const p = i => L().part(cls, i, lit), crowd = L().crowdRow;
-  const arc = (x, f) => `<path d="M${x} 70 V52 Q${x} 44 ${x + 8} 42 Q${x + 16} 44 ${x + 16} 52 V70Z" fill="${f}"/>`;
-  return `<rect width="120" height="100" fill="#f1d9b0"/><path d="M78 26 Q78 8 96 4 Q114 8 114 26Z" fill="#4f9a7e"/><rect x="0" y="72" width="120" height="28" fill="#dcc49e"/>
-   <g class="${p(1)}"><rect x="0" y="30" width="120" height="42" fill="#cfa77a"/><rect x="-2" y="27" width="124" height="4" fill="#8a6a4a"/>
-    ${[2, 22, 42, 62, 82, 102].map(x => arc(x, '#5a4030')).join('')}
-    ${[4, 24, 44, 64, 84, 104].map((x, i) => `<rect x="${x + 2}" y="60" width="9" height="6" fill="${['#f3ead8', '#e8dcc0', '#fffaf0'][i % 3]}" stroke="#c9b08a" stroke-width=".4"/><rect x="${x + 3}" y="56" width="7" height="4" fill="${['#7a3e48', '#2f5d62', '#c9a15a'][i % 3]}"/>`).join('')}
-    <path d="M0 34 Q30 38 60 34 Q90 38 120 34" stroke="#7a6450" stroke-width=".5" fill="none"/>${[8, 24, 40, 76, 92, 108].map(x => `<rect x="${x}" y="35" width="6" height="8" fill="#fffaf0" stroke="#c9b08a" stroke-width=".4"/>`).join('')}</g>
-   <g class="${p(2)}">${crowd([[46,84,5],[58,82,5.5],[72,85,5]], '#5a4a6a', '#fff3c4', '')}<g fill="#efe6d6"><path d="M42 79.5 Q46 75 50 79.5Z"/><path d="M53 77.5 Q58 72.5 63 77.5Z"/><path d="M67 80.5 Q72 75.5 77 80.5Z"/></g>
-    <rect x="62" y="86" width="9" height="6" fill="#7a3e48" transform="rotate(-8 66 89)"/><rect x="40" y="88" width="9" height="6" fill="#2f5d62" transform="rotate(6 44 91)"/></g>
-   <g class="${p(3)}"><path d="M2 84 H38 L34 78 H6Z" fill="#2f5d62"/><rect x="6" y="88" width="28" height="11" fill="#9b6842"/><rect x="6" y="88" width="28" height="2.4" fill="#c98f5c"/>
-    <circle cx="20" cy="83" r="4.5" fill="#4a3a63"/><path d="M12 94 Q12 87 20 87 Q28 87 28 94Z" fill="#4a3a63"/><path d="M16 81 Q20 77.5 24 81" stroke="#ffd27a" stroke-width="1" fill="none"/>
-    <g fill="#fffaf0" stroke="#c9b08a" stroke-width=".4"><rect x="26" y="83" width="8" height="2"/><rect x="26.5" y="85" width="8" height="2"/><rect x="26" y="87" width="8" height="2"/></g>
-    <path d="M82 84 H118 L114 78 H86Z" fill="#7a3e48"/><rect x="86" y="88" width="28" height="11" fill="#9b6842"/><rect x="86" y="88" width="28" height="2.4" fill="#c98f5c"/>
-    <circle cx="100" cy="83" r="4.5" fill="#3d3550"/><path d="M92 94 Q92 87 100 87 Q108 87 108 94Z" fill="#3d3550"/><path d="M95 81.5 C94 75 106 75 105 81.5 C102 80 98 80 95 81.5Z" fill="#3d6b4f"/>
-    <path d="M95 82.6 Q100 79.6 105 82.6" stroke="#9cc4ee" stroke-width="1" fill="none"/><rect x="85" y="84" width="7" height="6" rx="1.5" fill="#c99a6e"/><path d="M86.5 86 l1.5 .8 l-1.5 .8 M89 86 l1.5 .8 l-1.5 .8" stroke="#8a5a3a" stroke-width=".6" fill="none"/></g>`;
-};
+
 })();

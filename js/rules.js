@@ -373,8 +373,11 @@ function openShop() {
   arrive();
 }
 const avail = () => S.shop.stall.map((w, i) => ({...w, i})).filter(w => !w.sold);
+const hatsOf = y => { const i = y == null ? -1 : ERA_SPANS.findIndex(([a]) => y >= a); return (y > 2030 ? ['none', 'none', 'headband', 'beret'] : (ERAS[i] || ERA()).hats); };
 function randomPerson() {
-  return {name:pick(MC.NAMES), from:pick(MC.FROMS), look:{skin:pick(MC.SKIN), coat:pick(MC.COATS), hair:pick(MC.HAIR), hairStyle:pick(['short','short','long','bun','bob','pony']), hat:pick(ERA().hats), hatColor:pick(MC.HATCOL), acc:pick(['none','none','none','glasses','glasses','scarf']), scarf:pick(MC.COATS)}};
+  /* Travelers dress for their own time, neighbors for the street outside (seekerSpec swaps the hat for them). */
+  const from = pick(MC.FROMS);
+  return {name:pick(MC.NAMES), from, look:{skin:pick(MC.SKIN), coat:pick(MC.COATS), hair:pick(MC.HAIR), hairStyle:pick(['short','short','long','bun','bob','pony']), hat:pick(hatsOf(personYear({from}))), hatColor:pick(MC.HATCOL), acc:pick(['none','none','none','glasses','glasses','scarf']), scarf:pick(MC.COATS)}};
 }
 /* The year a shopper comes from, read from "a baker from 1920s Paris" or "300s BCE"; locals give theirs. */
 function personYear(c) {
@@ -467,7 +470,7 @@ function seekerSpec(w) {
   const loc = ERA().local;
   if (loc && rng() < 0.35) {
     const job = pick(loc.jobs);
-    o.from = `${an(job)} ${job} from just down the street, ${yr(loc.year)}`; o.local = true;
+    o.from = `${an(job)} ${job} from just down the street, ${yr(loc.year)}`; o.local = true; o.look.hat = pick(ERA().hats);
     const born = loc.year - 20 - Math.floor(rng() * 30);
     const rel = shuffle([{k:'future', v:loc.year}, {k:'life', v:loc.year, b:born}]).find(sp => w.some(buildReq(sp).test));
     if (rel && rng() < 0.6) { o.spec = rel; o.themed = false; }
@@ -525,7 +528,7 @@ function act(a, arg) {
       const w = lean.length && rng() < 0.5 ? pick(lean) : pick(av), ware = sh.stall[w.i], pay = sell(ware);
       c.done = true; c.bought = w.i; S.detail = ware.id; S.detailIdx = w.i;
       c.msg = `They picked ${FX[ware.id].name} (${yr(FX[ware.id].year)}).`; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '');
-      return {kind:'sold', slot:w.i}; }
+      return {kind:'sold', slot:w.i, gain:pay}; }
     case 'offer': {
       if (c.sel === null) return null;
       const slot = c.sel, ware = sh.stall[slot], f = FX[ware.id], req = buildReq(c.spec);
@@ -535,14 +538,14 @@ function act(a, arg) {
         if (c.tries >= 2) {
           c.done = true; c.msg += ' ' + (c.type === 'seeker' ? pick(MC.LEAVE) : "No rush. I'll come back another day.");
           const fit = findFit(req); if (fit) c.note = `Your ${fit.name} (${yr(fit.year)}) would have fit.`;
-          return {kind:'gaveup'};
+          return {kind:'gaveup', slot};
         }
-        return {kind:'miss'};
+        return {kind:'miss', slot};
       }
       const pay = sell(ware); let tip = 0;
       if (c.type === 'seeker' && (c.guest || c.hint >= 0 && hintTest(HINTS[c.hint], f))) { tip = 2; S.hours += 2; sh.earned += 2; sh.tips += 2; }
       c.done = true; c.sold = slot; c.pay = `+${hrs(pay)}` + (sh.lastBonus ? ' incl. street bonus' : '') + (sh.lastCoin ? ', doubled by the Bronze Coin' : '') + (tip ? ` · +${hrs(tip)} tip` : '');
-      const out = {kind:'sold', slot, tip:!!tip};
+      const out = {kind:'sold', slot, tip:!!tip, gain:pay + tip};
       if (c.type === 'seeker' && c.guest) { c.msg = `${MC.SECRETS.guests[c.guest].thanks} Here's a little extra.`; noteSale(c, f, false); }
       else if (c.type === 'seeker') {
         const y = personYear(c), puns = (MC.PUNS || []).filter(j => !j.since || y == null || y >= j.since);

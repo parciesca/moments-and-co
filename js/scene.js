@@ -51,17 +51,19 @@ function stepTweens() {
 }
 
 /* ---------- character drawing (head in the old 19px-radius coordinates, scaled up) ---------- */
+/* Hair that falls behind the shoulders is drawn before the body, and turns with the head. */
 function hairBack(L) {
   const hair = L.hair;
-  if (L.hairStyle === 'long') return `<path d="M-23 -84 C-29 -60 -27 -48 -20 -44 L20 -44 C27 -48 29 -60 23 -84Z" fill="${hair}"/>`;
-  if (L.hairStyle === 'pony') return `<path d="M14 -92 C36 -88 36 -60 27 -48 C22 -56 22 -74 12 -82Z" fill="${hair}"/>`;
+  if (L.hairStyle === 'long') return `<path d="M-21 -84 C-30 -62 -29 -46 -23 -36 Q0 -28 23 -36 C29 -46 30 -62 21 -84Z" fill="${shade(hair, -0.1)}"/>`;
+  if (L.hairStyle === 'pony') return `<path d="M12 -92 C37 -90 38 -60 28 -42 C21 -52 23 -72 10 -82Z" fill="${shade(hair, -0.06)}"/><circle cx="16.6" cy="-88" r="2.6" fill="${MC.Wear ? '#c8553d' : hair}"/>`;
   return '';
 }
 function hairFront(L) {
-  const hair = L.hair;
-  let s = L.hairStyle === 'bob' ? `<path d="M-21 -64 C-25 -98 25 -98 21 -64 L16 -64 C16 -82 8 -89 -4 -89 C-12 -87 -16 -80 -16 -64Z" fill="${hair}"/>`
-    : `<path d="M-19 -80 C-19 -101 19 -101 19 -80 C12 -91 -6 -93 -19 -80Z" fill="${hair}"/>`;
-  if (L.hairStyle === 'bun' && !(ART.hats[L.hat] && ART.hats[L.hat].covers)) s += `<circle cx="0" cy="-100" r="8" fill="${hair}"/>`;
+  const hair = L.hair, under = !!(ART.hats[L.hat] && ART.hats[L.hat].covers);
+  let s = L.hairStyle === 'bob' ? `<path d="M-22 -61 C-29 -112 29 -112 22 -61 Q19 -59 16 -62 C17 -79 10 -86 -3 -87 C-11 -85 -17 -79 -16 -62 Q-19 -59 -22 -61Z" fill="${hair}"/>`
+    : `<path d="M-19.4 -79 C-20 ${under ? -101 : -105.4} 20 ${under ? -101 : -105.4} 19.4 -79 C12 -90.6 -6 -92.6 -19.4 -79Z" fill="${hair}"/>`;
+  if (L.hairStyle === 'long') s += `<path d="M-19.6 -86 C-25 -72 -25 -58 -21.4 -49 C-16.8 -53 -15.6 -64 -17 -78Z M19.6 -86 C25 -72 25 -58 21.4 -49 C16.8 -53 15.6 -64 17 -78Z" fill="${hair}"/>`;
+  if (L.hairStyle === 'bun' && (!L.hat || L.hat === 'none' || L.hat === 'headband')) s += `<circle cx="0" cy="-100" r="8" fill="${hair}"/>`;
   return s;
 }
 function hatSVG(L) {
@@ -78,31 +80,37 @@ function hatSVG(L) {
     case 'boater': return `<ellipse cx="0" cy="-94" rx="27" ry="5" fill="#e3cfa9"/><rect x="-16" y="-107" width="32" height="13" rx="2" fill="#e3cfa9"/><rect x="-16" y="-100" width="32" height="4" fill="${hc}"/>`;
     case 'bonnet': return `<path d="M-24 -68 C-28 -106 28 -106 24 -68 L18 -68 C18 -92 -18 -92 -18 -68Z" fill="${hc}"/><path d="M-17 -66 L-21 -54 M17 -66 L21 -54" stroke="${shade(hc, 0.35)}" stroke-width="3" stroke-linecap="round"/>`;
     case 'tricorne': return `<path d="M-28 -92 Q-20 -100 -14 -110 Q0 -104 14 -110 Q20 -100 28 -92 Q0 -84 -28 -92Z" fill="${hc}"/><path d="M-26 -92 Q0 -86 26 -92" stroke="${L.band || '#c9a15a'}" stroke-width="1.6" fill="none"/>`;
-    case 'mobcap': return `<path d="M-23 -82 C-26 -108 26 -108 23 -82 C14 -88 -14 -88 -23 -82Z" fill="${hc}"/><path d="M-24 -82 Q-18 -78 -12 -82 Q-6 -78 0 -82 Q6 -78 12 -82 Q18 -78 24 -82" stroke="${shade(hc, -0.12)}" stroke-width="2" fill="none"/><rect x="-20" y="-89" width="40" height="3" rx="1.5" fill="${L.band || '#c0504a'}"/>`;
+    case 'mobcap': return `<g transform="translate(0 -5.4)"><path d="M-23 -82 C-26 -108 26 -108 23 -82 C14 -88 -14 -88 -23 -82Z" fill="${hc}"/><path d="M-24 -82 Q-18 -78 -12 -82 Q-6 -78 0 -82 Q6 -78 12 -82 Q18 -78 24 -82" stroke="${shade(hc, -0.12)}" stroke-width="2" fill="none"/><rect x="-20" y="-89" width="40" height="3" rx="1.5" fill="${L.band || '#c0504a'}"/></g>`;
     default: { const h = ART.hats[L.hat]; if (h) return h(L, hc); }
   }
   return '';
 }
 function headSVG(L) {
-  let s = hairBack(L) + `<circle cx="0" cy="-78" r="19" fill="${L.skin}"/>` + hairFront(L);
+  const covered = L.hat && L.hat !== 'none' && L.hat !== 'headband', brow = shade(L.hair, L.hair === '#d9d2c5' ? -0.3 : -0.12);
+  const ears = !['long', 'bob'].includes(L.hairStyle) && !['bonnet', 'veil', 'coif', 'headwrap'].includes(L.hat);
+  let s = (ears ? `<circle cx="-18.6" cy="-76.4" r="3.6" fill="${shade(L.skin, -0.08)}"/><circle cx="18.6" cy="-76.4" r="3.6" fill="${shade(L.skin, -0.08)}"/>` : '') + `<circle cx="0" cy="-78" r="19" fill="${L.skin}"/><circle cx="0" cy="-78" r="19" fill="url(#headG)"/>` + hairFront(L);
+  if (!covered && L.hairStyle !== 'bob') s += `<path d="M-11 -90.4 Q-4 -95.4 5 -94" stroke="${shade(L.hair, 0.28)}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75"/>`;
+  s += `<g class="pBrow" stroke="${brow}" stroke-width="1.5" fill="none" stroke-linecap="round"><path class="pBrowL" d="M-10 -84 Q-7.2 -85.8 -4.4 -84.6"/><path class="pBrowR" d="M10 -84 Q7.2 -85.8 4.4 -84.6"/></g>`;
   s += `<g class="pEyes"><ellipse cx="-7" cy="-78" rx="2.5" ry="3.3" fill="#2a1c24"/><ellipse cx="7" cy="-78" rx="2.5" ry="3.3" fill="#2a1c24"/><circle cx="-6.1" cy="-79.5" r=".9" fill="#fff"/><circle cx="7.9" cy="-79.5" r=".9" fill="#fff"/></g>`;
   s += `<g class="pHappy" opacity="0" fill="none" stroke="#2a1c24" stroke-width="1.8" stroke-linecap="round"><path d="M-10 -77 Q-7 -81.5 -4 -77"/><path d="M4 -77 Q7 -81.5 10 -77"/></g>`;
-  s += `<circle cx="-12" cy="-71" r="3.6" fill="#e07a7a" opacity=".38"/><circle cx="12" cy="-71" r="3.6" fill="#e07a7a" opacity=".38"/>`;
-  s += `<path class="pMouthC" d="M-4 -70 Q0 -66.5 4 -70" stroke="#2a1c24" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse class="pMouthO" cx="0" cy="-69" rx="2.6" ry="2.3" fill="#7a3b3b" opacity="0"/>`;
-  if (L.acc === 'glasses') s += `<g class="pGlasses" fill="none" stroke="#2a1c24" stroke-width="1.3"><circle cx="-7" cy="-78" r="5"/><circle cx="7" cy="-78" r="5"/><path d="M-2 -78h4"/></g>`;
+  s += `<circle class="pBlush" cx="-12" cy="-71" r="3.6" fill="#e07a7a" opacity=".38"/><circle class="pBlush" cx="12" cy="-71" r="3.6" fill="#e07a7a" opacity=".38"/><path d="M-1.3 -73.6 Q0 -72.4 1.3 -73.6" stroke="${shade(L.skin, -0.28)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  s += `<path class="pMouthC" d="M-4 -70 Q0 -66.5 4 -70" stroke="#2a1c24" stroke-width="1.5" fill="none" stroke-linecap="round"/><path class="pMouthS" d="M-5 -70.6 Q0 -63 5 -70.6 Q0 -69.2 -5 -70.6Z" fill="#7a3b3b" opacity="0"/><ellipse class="pMouthO" cx="0" cy="-69" rx="2.6" ry="2.3" fill="#7a3b3b" opacity="0"/>`;
+  if (L.acc === 'glasses') s += `<g class="pGlasses" fill="none" stroke="#2a1c24" stroke-width="1.3"><circle cx="-7" cy="-78" r="5"/><circle cx="7" cy="-78" r="5"/><path d="M-2 -78h4"/><path d="M-9.6 -80.4 q1 -1.6 2.6 -1.8 M4.4 -80.4 q1 -1.6 2.6 -1.8" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g>`;
   if (L.acc === 'goggles') s += `<g class="pGog"><rect x="-19" y="-93" width="38" height="4" fill="#5b4a3a"/><circle cx="-7" cy="-92" r="5.5" fill="#9fd3ea" stroke="#5b4a3a" stroke-width="2"/><circle cx="7" cy="-92" r="5.5" fill="#9fd3ea" stroke="#5b4a3a" stroke-width="2"/><circle cx="-8.5" cy="-93.5" r="1.4" fill="#fff" opacity=".8"/></g>`;
   s += `<g class="pHat">${hatSVG(L)}</g>`;
   return s;
 }
 const SPARK = 'M0 -5 L1.3 -1.3 L5 0 L1.3 1.3 L0 5 L-1.3 1.3 L-5 0 L-1.3 -1.3Z';
-function puppetSVG(L) {
-  const coat = L.coat, mitt = shade(coat, -0.14);
-  let s = `<g class="pRoot"><g class="pBody">`;
+/* Some outfits already use the scarf's colour in their own way, so the scarf isn't drawn twice. */
+const OWN_SCARF = ['wrapper', 'shirtsash', 'sash', 'usekh', 'sari'];
+function puppetSVG(L, wear = 'blazer') {
+  const coat = L.coat, bare = ['dhoti', 'tilma', 'jade', 'unku', 'chiton', 'wrapper', 'usekh'].includes(wear);
+  const hand = side => { const x = 31 * side; return `<circle cx="${x}" cy="-24" r="7.8" fill="${L.skin}"/><circle cx="${x}" cy="-24" r="7.8" fill="url(#handG)"/>${bare ? '' : `<path d="M${x - 8.2} -21 Q${x} -13.6 ${x + 8.2} -21 L${x + 7.4} -11.6 Q${x} -6.6 ${x - 7.4} -11.6Z" fill="${shade(coat, -0.14)}"/>`}`; };
+  let s = `<g class="pRoot"><g class="pBody"><g class="pHeadB"><g transform="translate(0 -90) scale(1.32) translate(0 78)">${hairBack(L)}</g></g>`;
   s += `<path d="M-31 0 C-35 -42 -24 -68 0 -68 C24 -68 35 -42 31 0 Z" fill="${coat}"/>`;
-  s += `<path d="M-12 -66 L-3 -46 L-17 -60Z M12 -66 L3 -46 L17 -60Z" fill="${shade(coat, -0.2)}"/><path d="M-9 -67 L0 -53 L9 -67Z" fill="#f7efe2"/>`;
-  s += `<circle cx="0" cy="-36" r="2" fill="${shade(coat, -0.3)}"/><circle cx="0" cy="-24" r="2" fill="${shade(coat, -0.3)}"/>`;
+  s += `<g clip-path="url(#bodyClip)">${MC.Wear ? MC.Wear.draw(wear, L) : ''}<path d="M-40 -70 H40 V2 H-40Z" fill="url(#bodyG)"/></g>`;
   if (L.acc === 'satchel') s += `<path d="M-24 -60 L24 -14" stroke="#6b4428" stroke-width="5"/><rect x="12" y="-22" width="24" height="18" rx="3" fill="#7a4e2e"/><rect x="12" y="-22" width="24" height="7" rx="3" fill="#8c5c36"/>`;
-  if (L.acc === 'scarf') s += `<path d="M-16 -66 Q0 -56 16 -66 L16 -57 Q0 -47 -16 -57Z" fill="${L.scarf}"/><path d="M5 -56 L11 -36 L1 -38Z" fill="${L.scarf}"/>`;
+  if (L.acc === 'scarf' && !OWN_SCARF.includes(wear)) s += `<path d="M-16 -66 Q0 -56 16 -66 L16 -57 Q0 -47 -16 -57Z" fill="${L.scarf}"/><path d="M5 -56 L11 -36 L1 -38Z" fill="${L.scarf}"/>`;
   if (L.prop === 'dogtag') s += `<path d="M-9 -66 Q0 -47 9 -66" stroke="#cfd5dd" stroke-width="1.4" fill="none"/><rect x="-4.5" y="-51" width="9" height="12" rx="2.2" fill="#dfe4ea" stroke="#9aa4b0" stroke-width=".8"/><path class="pGlint" d="${SPARK}" transform="translate(3 -48)" fill="#fff" opacity="0"/>`;
   if (L.prop === 'disc') s += `<path d="M-9 -66 Q0 -47 9 -66" stroke="#8a6a4a" stroke-width="1.4" fill="none"/><circle cx="0" cy="-45" r="5.5" fill="#c9a77e" stroke="#8a6a4a" stroke-width=".8"/><path class="pGlint" d="${SPARK}" transform="translate(3 -48)" fill="#fff" opacity="0"/>`;
   if (L.prop === 'token') s += `<path d="M-9 -66 Q0 -47 9 -66" stroke="#6b4428" stroke-width="1.4" fill="none"/><circle cx="0" cy="-45" r="6" fill="#e8a93c" stroke="#b07a22" stroke-width="1"/><circle cx="0" cy="-45" r="2.4" fill="none" stroke="#b07a22" stroke-width=".9"/><path class="pGlint" d="${SPARK}" transform="translate(3 -48)" fill="#fff" opacity="0"/>`;
@@ -111,107 +119,39 @@ function puppetSVG(L) {
   if (L.prop === 'scroll') s += `<g class="pBook" opacity="0"><rect x="-15" y="-40" width="30" height="17" fill="#f3e4c8"/><path d="M-11 -35 h22 M-11 -31 h22 M-11 -27 h15" stroke="#b9a37f" stroke-width=".8"/><rect x="-19" y="-42" width="5" height="21" rx="2.5" fill="#9b6842"/><rect x="14" y="-42" width="5" height="21" rx="2.5" fill="#9b6842"/></g>`;
   if (L.prop === 'tablet') s += `<g class="pBook" opacity="0"><rect x="-13" y="-42" width="24" height="19" rx="4" fill="#c99a6e"/><path d="M-9 -37 l2 1 l-2 1 M-4 -37 l2 1 l-2 1 M1 -37 l2 1 l-2 1 M-9 -31 l2 1 l-2 1 M-4 -31 l2 1 l-2 1 M3 -31 l2 1" stroke="#8a5a3a" stroke-width=".9" fill="none"/><path class="pPage" d="M8 -46 L16 -30" stroke="#c9b08a" stroke-width="2" stroke-linecap="round"/></g>`;
   if (L.acc === 'brooch') s += `<circle cx="-18" cy="-50" r="3.8" fill="#e8a93c"/><circle cx="-18" cy="-50" r="1.6" fill="#fff3c4"/><path class="pGlint" d="${SPARK}" transform="translate(-15 -53)" fill="#fff" opacity="0"/>`;
-  s += `<g class="pHandL"><circle cx="-31" cy="-24" r="8.5" fill="${mitt}"/></g>`;
+  s += `<g class="pHandL">${hand(-1)}</g>`;
   s += `<g class="pHead"><g transform="translate(0 -90) scale(1.32) translate(0 78)">${headSVG(L)}</g></g>`;
-  s += `<g class="pHandR"><circle cx="31" cy="-24" r="8.5" fill="${mitt}"/>${L.prop === 'lens' ? `<g class="pLens" opacity="0"><path d="M31 -31 L31 -21" stroke="#7a4e2e" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="-37" r="6.2" fill="#dff1f7" fill-opacity=".55" stroke="#b07a22" stroke-width="1.8"/><path d="M28 -40 q2 -2 4 -1.6" stroke="#fff" stroke-width="1" fill="none"/></g>` : ''}${L.prop === 'stone' ? `<g class="pStone" opacity="0"><ellipse cx="29" cy="-31" rx="5" ry="3.6" fill="#8d8a84"/><ellipse cx="28" cy="-32.2" rx="2" ry="1.1" fill="#b8b4ac"/></g>` : ''}${L.watch ? `<g class="pWatch" opacity="0"><path d="M31 -32 q6 -6 10 2" stroke="#c99a3a" stroke-width="1.2" fill="none"/><circle cx="31" cy="-36" r="5" fill="#e8a93c"/><circle cx="31" cy="-36" r="3.4" fill="#fff8e1"/><path d="M31 -36 v-2.4 M31 -36 h2" stroke="#3a2a1e" stroke-width=".8"/></g>` : ''}</g>`;
+  s += `<g class="pHandR">${hand(1)}${L.prop === 'lens' ? `<g class="pLens" opacity="0"><path d="M31 -31 L31 -21" stroke="#7a4e2e" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="-37" r="6.2" fill="#dff1f7" fill-opacity=".55" stroke="#b07a22" stroke-width="1.8"/><path d="M28 -40 q2 -2 4 -1.6" stroke="#fff" stroke-width="1" fill="none"/></g>` : ''}${L.prop === 'stone' ? `<g class="pStone" opacity="0"><ellipse cx="29" cy="-31" rx="5" ry="3.6" fill="#8d8a84"/><ellipse cx="28" cy="-32.2" rx="2" ry="1.1" fill="#b8b4ac"/></g>` : ''}${L.watch ? `<g class="pWatch" opacity="0"><path d="M31 -32 q6 -6 10 2" stroke="#c99a3a" stroke-width="1.2" fill="none"/><circle cx="31" cy="-36" r="5" fill="#e8a93c"/><circle cx="31" cy="-36" r="3.4" fill="#fff8e1"/><path d="M31 -36 v-2.4 M31 -36 h2" stroke="#3a2a1e" stroke-width=".8"/></g>` : ''}</g>`;
   s += `<g class="pPuff" opacity="0"><circle cx="30" cy="-128" r="10" fill="#fffdf6" stroke="#e0cda8"/><text x="30" y="-123.5" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="14" fill="#7a6450">?</text></g>`;
   s += `</g></g>`;
   return s;
 }
 function owlSVG() {
   return `<g class="oRoot">
-  <g class="oWingL"><ellipse cx="-31" cy="-38" rx="10" ry="24" fill="#7a5a3c"/></g><g class="oWingR"><ellipse cx="31" cy="-38" rx="10" ry="24" fill="#7a5a3c"/></g>
+  <g class="oWingL"><ellipse cx="-31" cy="-38" rx="10" ry="24" fill="#7a5a3c"/><path d="M-37 -30 q3 4 6 0 q3 4 6 0 M-36 -22 q3 4 5 0 q3 4 5 0" fill="none" stroke="#6a4c32" stroke-width="1.6" stroke-linecap="round"/></g><g class="oWingR"><ellipse cx="31" cy="-38" rx="10" ry="24" fill="#7a5a3c"/><path d="M25 -30 q3 4 6 0 q3 4 6 0 M26 -22 q3 4 5 0 q3 4 5 0" fill="none" stroke="#6a4c32" stroke-width="1.6" stroke-linecap="round"/></g>
   <path d="M-12 2 l-4 8 h8z M12 2 l-4 8 h8z" fill="#e09a3a"/>
   <ellipse cx="0" cy="-44" rx="34" ry="46" fill="#8a6a4a"/><ellipse cx="0" cy="-34" rx="22" ry="26" fill="#ecd7b0"/>
-  <path d="M-31 -24 C-28 -46 -12 -40 -8 -38 L0 -14 L8 -38 C12 -40 28 -46 31 -24 L28 4 Q0 14 -28 4Z" fill="#2f7f6e"/>
+  <path d="M-14 -46 q3.5 4 7 0 q3.5 4 7 0 q3.5 4 7 0 q3.5 4 7 0 M-9 -39 q3 3.6 6 0 q3 3.6 6 0 q3 3.6 6 0" fill="none" stroke="#d3b583" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M-31 -24 C-28 -46 -12 -40 -8 -38 L0 -14 L8 -38 C12 -40 28 -46 31 -24 L28 4 Q0 14 -28 4Z" fill="#2f7f6e"/><path d="M-8 -38 L0 -14 L8 -38" fill="none" stroke="#25685a" stroke-width="2.4"/><path d="M2 -8 Q12 -1 20 -10" fill="none" stroke="#e8a93c" stroke-width="1.3"/><path d="M15 -14 h9 v2 h-9z" fill="#25685a"/>
   <circle cx="0" cy="-8" r="2.4" fill="#e8a93c"/><circle cx="0" cy="0" r="2.4" fill="#e8a93c"/>
   <g class="oHead">
-   <path d="M-30 -80 L-24 -104 L-12 -84Z M30 -80 L24 -104 L12 -84Z" fill="#7a5a3c"/>
+   <path d="M-30 -80 L-24 -104 L-12 -84Z M30 -80 L24 -104 L12 -84Z" fill="#7a5a3c"/><path d="M-25.4 -84 L-23 -96 L-17 -86Z M25.4 -84 L23 -96 L17 -86Z" fill="#a98660"/>
    <circle cx="-12" cy="-66" r="12" fill="#fbf3e2"/><circle cx="12" cy="-66" r="12" fill="#fbf3e2"/>
    <g class="oEyes"><circle cx="-11" cy="-65" r="5.5" fill="#2a1c24"/><circle cx="13" cy="-65" r="5.5" fill="#2a1c24"/><circle cx="-9" cy="-67" r="1.7" fill="#fff"/><circle cx="15" cy="-67" r="1.7" fill="#fff"/></g>
    <g class="oShut" opacity="0" fill="none" stroke="#5a3f28" stroke-width="2" stroke-linecap="round"><path d="M-19 -65 Q-12 -60 -5 -65"/><path d="M5 -65 Q12 -60 19 -65"/></g>
-   <g fill="none" stroke="#e8a93c" stroke-width="2"><circle cx="-12" cy="-66" r="14"/><circle cx="12" cy="-66" r="14"/><path d="M-26 -68 L-32 -72M26 -68 L32 -72"/></g>
+   <g fill="none" stroke="#e8a93c" stroke-width="2"><circle cx="-12" cy="-66" r="14"/><circle cx="12" cy="-66" r="14"/><path d="M-26 -68 L-32 -72M26 -68 L32 -72"/></g><path d="M-21 -72 q2.4 -4 6 -5 M3 -72 q2.4 -4 6 -5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
    <path class="oBeak" d="M-4 -54 L0 -45 L4 -54Z" fill="#e8a93c"/>
   </g>
   <g class="oZz" opacity="0" font-family="Fredoka, Nunito, sans-serif" font-weight="600" fill="#7a6450"><text class="z1" x="26" y="-96" font-size="13">z</text><text class="z2" x="36" y="-110" font-size="17">z</text></g>
   </g>`;
 }
 
-/* ---------- the memory pictures, each in three parts that light up ---------- */
-function memory1(lit, cls) {
-  const on = i => lit >= i ? ' on' : '';
-  let tv = '';
-  for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const x = 25 + i * 18.5, y = 30 + j * 15;
-    tv += `<rect x="${x}" y="${y}" width="15" height="11" rx="2" fill="#2b2433"/><rect x="${x + 1.5}" y="${y + 1.5}" width="12" height="8" rx="1.5" fill="#cfe7ff"/><circle cx="${x + 10}" cy="${y + 4}" r="1.6" fill="#f6f2e2"/><circle cx="${x + 5.5}" cy="${y + 6.5}" r="1.1" fill="#ffffff"/>`; }
-  let aw = ''; for (let i = 0; i < 9; i++) aw += `<rect x="${16 + i * 10}" y="17" width="10" height="7" fill="${i % 2 ? '#f2d7a7' : '#c8553d'}"/>`;
-  let crowd = '';
-  [[10,82,8],[24,78,9],[40,84,8],[86,80,9],[101,84,8],[114,79,9],[54,90,7],[74,91,7]].forEach(([x, y, r]) => {
-    crowd += `<path d="M${x - r * 1.8} 100 Q${x - r * 1.8} ${y + r * 0.9} ${x} ${y + r * 0.9} Q${x + r * 1.8} ${y + r * 0.9} ${x + r * 1.8} 100Z" fill="#2a2238"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2a2238"/><path d="M${x - r * 0.8} ${y - r * 0.55} Q${x} ${y - r * 1.15} ${x + r * 0.8} ${y - r * 0.55}" stroke="#9cc4ee" stroke-width="1.1" fill="none"/>`; });
-  const you = `<path d="M42 100 Q42 79 64 78 Q86 79 86 100Z" fill="#3d2f52"/><circle cx="64" cy="69" r="9.5" fill="#3d2f52"/>
-    <path d="M57 63 q-3 7 -1 13 M71 63 q3 7 1 13" stroke="#4a3a63" stroke-width="4" stroke-linecap="round" fill="none"/>
-    <ellipse cx="64" cy="57" rx="7" ry="8" fill="#4a3a63"/><circle cx="64" cy="44" r="6.5" fill="#4a3a63"/>
-    <circle cx="57.5" cy="42" r="2.6" fill="#4a3a63"/><circle cx="70.5" cy="42" r="2.6" fill="#4a3a63"/>
-    <path d="M59 53 L45 41" stroke="#4a3a63" stroke-width="3.2" stroke-linecap="round"/><path d="M69 54 Q72 60 70 64" stroke="#4a3a63" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <rect x="81" y="80" width="5" height="7" rx="1" fill="#f8f1e4"/>
-    <path d="M55 66 Q64 58 73 66" stroke="#ffd27a" stroke-width="1.2" fill="none"/><path d="M58.5 41 Q64 36.5 69.5 41" stroke="#ffd27a" stroke-width="1.1" fill="none"/><path d="M58 52 Q64 48 70 52" stroke="#ffd27a" stroke-width="1" fill="none"/>`;
-  return `<rect width="120" height="100" fill="#232647"/><circle cx="12" cy="8" r=".9" fill="#f6e7b0"/><circle cx="104" cy="11" r=".9" fill="#f6e7b0"/><circle cx="62" cy="6" r=".7" fill="#f6e7b0"/>
-   <rect x="0" y="66" width="120" height="34" fill="#2e2c48"/>
-   <g class="${cls} ${cls}1${on(1)}"><rect x="16" y="22" width="88" height="44" rx="2" fill="#3a2f45"/>${aw}<rect x="20" y="26" width="80" height="36" fill="#cfe7ff" opacity=".18"/>${tv}</g>
-   <g class="${cls} ${cls}2${on(2)}">${crowd}</g>
-   <g class="${cls} ${cls}3${on(3)}">${you}</g>`;
-}
-
-
 /* ---------- the street through the window, one per era ---------- */
-const SCENES = {
-  main:{base:'#c9a58f', road:'#9a9084', curb:'#cdbca2', walk:'#e2cfae', vehicles:['car']},
-  jazz:{base:'#b9826a', road:'#8e8478', curb:'#c4b49a', walk:'#dccaa8', vehicles:['oldcar','oldcar','tram']},
-  gaslight:{base:'#a99a94', road:'#8a8178', curb:'#b9ad9c', walk:'#d6c7ae', vehicles:['cab']},
-  printers:{base:'#cdb08a', road:'#9b8f7c', curb:'#b8a88e', walk:'#d9c7a5', vehicles:['cart','cab']}
-};
-const sceneDef = n => SCENES[n] || ART.scenes[n] || SCENES.main;
+/* Every street lives in an art file: art1.js (Chapters 1 to 4) and art5.js to art10.js. */
+const sceneDef = n => ART.scenes[n] || ART.scenes.main;
 const winLights = pts => `<g class="lit" fill="#ffd27a">${pts.map(([x, y, w = 6, h = 7]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join('')}</g>`;
-function streetSVG(sc) {
-  if (ART.scenes[sc]) return ART.scenes[sc].street();
-  if (sc === 'jazz') return `<path d="M20 46 L204 54" stroke="#3a2e2a" stroke-width=".8"/>
-    <rect class="b" x="22" y="74" width="34" height="56"/><rect class="bd" x="21" y="71" width="36" height="4"/>
-    <path d="M66 58 V46 M78 58 V46" stroke="#3a2e2a" stroke-width="1.2"/><rect x="64" y="36" width="16" height="12" rx="3" fill="#7a5a44"/><path d="M63 37 L72 30 L81 37Z" fill="#5a4030"/>
-    <rect class="b" x="58" y="58" width="36" height="72"/><rect class="bd" x="57" y="55" width="38" height="4"/>
-    <rect class="b" x="98" y="80" width="48" height="50"/><rect class="bd" x="97" y="77" width="50" height="4"/>
-    <rect x="100" y="97" width="44" height="10" rx="1" fill="#f2d7a7"/><text x="122" y="104.4" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="6.5" fill="#7a3e48">PICTURES</text>
-    <g class="glow" fill="#fff1b8">${Array.from({length:9}, (_, i) => `<circle cx="${102 + i * 5}" cy="95.5" r="1.2"/><circle cx="${102 + i * 5}" cy="108.5" r="1.2"/>`).join('')}</g>
-    <rect class="b" x="150" y="68" width="30" height="62"/><rect class="bd" x="149" y="65" width="32" height="4"/>
-    <path d="M152 80 H178 L152 92 H178 L152 104 H178" stroke="#3a2e2a" stroke-width=".9" fill="none"/>
-    <rect class="b" x="182" y="86" width="22" height="44"/>
-    ${winLights([[28,82],[42,82],[28,96],[64,66],[80,66],[64,80],[80,94],[106,86],[132,86],[158,74],[170,74],[188,94]])}`;
-  if (sc === 'gaslight') return `<rect class="b" x="22" y="78" width="44" height="52"/><rect class="bd" x="28" y="70" width="5" height="9"/><rect class="bd" x="54" y="72" width="5" height="7"/>
-    <rect class="b" x="68" y="70" width="38" height="60"/><rect class="bd" x="74" y="62" width="5" height="9"/><rect class="bd" x="94" y="63" width="5" height="8"/>
-    <rect class="b" x="112" y="40" width="22" height="90"/><path class="bd" d="M110 41 L123 20 L136 41Z"/>
-    <circle class="glow" cx="123" cy="56" r="6" fill="#f3e7c0"/><path d="M123 56 V52 M123 56 L126 57.5" stroke="#3a2a2a" stroke-width="1"/>
-    <rect class="b" x="138" y="80" width="36" height="50"/><rect class="bd" x="144" y="72" width="5" height="9"/><rect class="bd" x="164" y="73" width="5" height="8"/>
-    <rect class="b" x="176" y="74" width="28" height="56"/>
-    ${winLights([[28,86,5,8],[40,86,5,8],[52,86,5,8],[74,78,5,8],[86,78,5,8],[74,94,5,8],[98,94,5,8],[118,72,4,7],[118,90,4,7],[144,88,5,8],[160,88,5,8],[182,82,5,8],[194,96,5,8]])}
-    <rect x="20" y="104" width="184" height="24" fill="#f4eee6" opacity=".16"/>`;
-  if (sc === 'printers') return `<rect class="b" x="22" y="76" width="30" height="54"/><path class="bd" d="M20 77 L37 56 L54 77Z"/>
-    <rect class="b" x="54" y="66" width="34" height="64"/><path class="bd" d="M52 67 L71 44 L90 67Z"/><rect class="bd" x="66" y="54" width="10" height="9"/>
-    <rect class="b" x="92" y="80" width="40" height="50"/><path class="bd" d="M90 81 L112 62 L134 81Z"/>
-    <path d="M112 87 H130 M128 87 V90" stroke="#3a2e2a" stroke-width="1"/><rect x="116" y="90" width="22" height="10" rx="1" fill="#f2d7a7" stroke="#8a6a4a" stroke-width=".6"/><text x="127" y="97.2" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="5.6" fill="#5b3f6b">PRESS</text>
-    <g fill="#f8f1e4" opacity=".9"><rect x="95" y="104" width="6" height="8"/><rect x="103" y="108" width="5" height="7"/><rect x="61" y="100" width="5" height="7"/><rect x="26" y="106" width="6" height="7"/></g>
-    <rect class="b" x="134" y="70" width="32" height="60"/><path class="bd" d="M132 71 L150 50 L168 71Z"/>
-    <rect class="b" x="168" y="82" width="36" height="48"/><path class="bd" d="M166 83 L186 64 L206 83Z"/>
-    <g stroke="#5a4636" stroke-width=".9" opacity=".55"><path d="M22 92 H52 M22 110 H52 M54 86 H88 M54 106 H88 M134 90 H166 M168 100 H204"/></g>
-    <path d="M58 92 H64 M146 88 H152" stroke="#3a2e2a" stroke-width="1"/><path class="glow" d="M64 90 l3 3 l-3 4 l-3 -4z M152 86 l3 3 l-3 4 l-3 -4z" fill="#ffd27a"/>
-    ${winLights([[28,84,4,6],[40,84,4,6],[28,98,4,6],[60,74,5,7],[76,74,5,7],[60,92,5,7],[98,88,5,7],[140,78,4,6],[154,78,4,6],[140,96,4,6],[174,90,5,7],[190,90,5,7]])}`;
-  return `<rect class="b" x="24" y="84" width="30" height="46"/><rect class="b" x="56" y="66" width="38" height="64"/><rect class="b" x="98" y="90" width="26" height="40"/><rect class="b" x="126" y="72" width="40" height="58"/><rect class="b" x="170" y="88" width="32" height="42"/>
-    <rect x="60" y="102" width="30" height="5" rx="1" fill="#e07aa8"/><text class="glow" x="75" y="98" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="8" fill="#ffd1e6">DINER</text>
-    ${winLights([[30,92],[42,92],[30,106],[64,76],[80,76],[64,88],[104,98],[132,80],[148,80],[132,94],[156,94],[176,96],[190,96],[176,110]])}`;
-}
-function frontSVG(sc) {
-  if (ART.scenes[sc]) return ART.scenes[sc].front ? ART.scenes[sc].front() : '';
-  if (sc === 'gaslight') return `<rect x="187" y="112" width="2.4" height="40" fill="#2a2622"/><path d="M184 112 L192.4 112 L190.8 104 L185.6 104Z" fill="#2a2622"/><circle class="lit" cx="188.2" cy="108" r="9" fill="url(#glowG)"/><rect class="glow" x="186" y="105" width="4.4" height="6" fill="#ffe7a8"/>`;
-  if (sc === 'printers') return `<rect x="30" y="118" width="2" height="34" fill="#3a2e2a"/><path d="M27 118 h8 l-1 -7 h-6z" fill="#3a2e2a"/><circle class="lit" cx="31" cy="115" r="8" fill="url(#glowG)"/><rect class="glow" x="29.2" y="112" width="3.6" height="5" fill="#ffd27a"/>`;
-  return '';
-}
+const streetSVG = sc => sceneDef(sc).street();
+const frontSVG = sc => sceneDef(sc).front ? sceneDef(sc).front() : '';
 const HORSE = `<ellipse cx="0" cy="-14" rx="13" ry="6.5" fill="#7a5236"/><path d="M9 -17 L17 -28 L24 -26 L22 -22 L15 -15Z" fill="#7a5236"/><path d="M-12 -17 q-6 3 -4 9" stroke="#4a3022" stroke-width="2" fill="none"/>
   <path d="M-8 -9 V0 M-3 -9 V0 M5 -9 V0 M9 -9 V0" stroke="#5a3a26" stroke-width="2"/><circle cx="19" cy="-25.5" r=".9" fill="#2a1c14"/>`;
 function vehicleSVG(kind) {
@@ -228,90 +168,107 @@ function vehicleSVG(kind) {
 
 
 const crowdRow = (pts, fill, rim, hat) => pts.map(([x, y, r]) => `<path d="M${x - r * 1.8} 100 Q${x - r * 1.8} ${y + r * 0.9} ${x} ${y + r * 0.9} Q${x + r * 1.8} ${y + r * 0.9} ${x + r * 1.8} 100Z" fill="${fill}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>${hat === 'tricorne' ? `<path d="M${x - r * 1.3} ${y - r * 0.5} L${x} ${y - r * 1.5} L${x + r * 1.3} ${y - r * 0.5}Z" fill="${fill}"/>` : hat === 'top' ? `<rect x="${x - r * 0.6}" y="${y - r * 2}" width="${r * 1.2}" height="${r * 1.2}" fill="${fill}"/>` : hat === 'cap' ? `<path d="M${x - r} ${y - r * 0.4} Q${x} ${y - r * 1.5} ${x + r * 1.5} ${y - r * 0.5}" fill="${fill}"/>` : ''}<path d="M${x - r * 0.8} ${y - r * 0.55} Q${x} ${y - r * 1.15} ${x + r * 0.8} ${y - r * 0.55}" stroke="${rim}" stroke-width="1.1" fill="none"/>`).join('');
-function memory2(lit, cls) { const on = i => lit >= i ? ' on' : '';
-  return `<rect width="120" height="100" fill="#1b1d3a"/><circle cx="14" cy="10" r=".8" fill="#f6e7b0"/><circle cx="98" cy="6" r=".8" fill="#f6e7b0"/><circle cx="40" cy="14" r=".6" fill="#f6e7b0"/>
-   <rect x="0" y="66" width="120" height="34" fill="#24223a"/><rect x="6" y="58" width="26" height="9" fill="#2a2840"/><rect x="88" y="56" width="28" height="11" fill="#2a2840"/>
-   <g class="${cls} ${cls}1${on(1)}"><path d="M20 68 L48 4 L56 6Z" fill="#e8eefc" opacity=".22"/><path d="M102 68 L70 2 L78 1Z" fill="#e8eefc" opacity=".22"/>
-    <g transform="translate(64 24)"><ellipse cx="0" cy="0" rx="10" ry="2.2" fill="#cfd6de"/><rect x="-8" y="-1.6" width="17" height="2" rx="1" fill="#e6eaef"/><path d="M-9 0 L-12 -3 V1Z" fill="#cfd6de"/><circle cx="10" cy="0" r="1.6" fill="#fff3c4"/><circle cx="-8" cy="-1" r=".8" fill="#ffd27a"/><circle cx="8.5" cy="-1" r=".8" fill="#ffd27a"/></g></g>
-   <g class="${cls} ${cls}2${on(2)}">${crowdRow([[8,80,7],[22,84,8],[36,78,7],[86,80,8],[100,85,7],[114,79,8],[48,90,6],[78,91,6]], '#2a2238', '#9cc4ee', 'cap')}</g>
-   <g class="${cls} ${cls}3${on(3)}"><path d="M44 100 Q44 80 64 79 Q84 80 84 100Z" fill="#3d2f52"/><circle cx="64" cy="71" r="9" fill="#3d2f52"/>
-    <path d="M54 84 L50 66 M74 84 L78 66" stroke="#3d2f52" stroke-width="4" stroke-linecap="round"/><ellipse cx="64" cy="60" rx="6" ry="7" fill="#5a4878"/><circle cx="64" cy="48" r="5.5" fill="#5a4878"/>
-    <path d="M58.5 46 Q64 41.5 69.5 46" stroke="#ffd27a" stroke-width="1.1" fill="none"/><path d="M58 56 Q64 52 70 56" stroke="#ffd27a" stroke-width="1" fill="none"/><path d="M56 68 Q64 61 72 68" stroke="#9cc4ee" stroke-width="1" fill="none"/></g>`; }
-function memory3(lit, cls) { const on = i => lit >= i ? ' on' : '';
-  let grid = ''; for (let x = 14; x <= 106; x += 8) grid += `<path d="M${x} 70 V${(16 + Math.abs(60 - x) * 0.85).toFixed(1)}" stroke="#ffffff" stroke-width=".7"/>`;
-  return `<rect width="120" height="100" fill="#efe6d6"/><rect x="0" y="76" width="120" height="24" fill="#d9cdb8"/>
-   <g class="${cls} ${cls}1${on(1)}"><path d="M6 72 Q60 4 114 72Z" fill="#d6e6ef"/>${grid}<path d="M6 72 Q60 4 114 72" stroke="#ffffff" stroke-width="2" fill="none"/><path d="M20 72 Q60 28 100 72" stroke="#ffffff" stroke-width="1" fill="none"/>
-    <path d="M60 12 L44 76 L54 76Z M70 16 L66 76 L76 76Z" fill="#fff8dc" opacity=".45"/></g>
-   <g class="${cls} ${cls}2${on(2)}"><ellipse cx="62" cy="70" rx="14" ry="3" fill="#bcd9e6"/><rect x="60.5" y="56" width="3" height="14" fill="#cfe1ea"/><ellipse cx="62" cy="58" rx="7" ry="2" fill="#bcd9e6"/><path d="M62 52 q-6 2 -7 6 M62 52 q6 2 7 6" stroke="#ffffff" stroke-width="1" fill="none"/>
-    ${crowdRow([[78,86,6],[92,82,7],[106,88,6],[66,92,5]], '#7a6a8a', '#fff8dc', 'top')}${crowdRow([[100,94,5]], '#8a6a5a', '#fff8dc', '')}</g>
-   <g class="${cls} ${cls}3${on(3)}"><rect x="10" y="61" width="38" height="9" rx="1" fill="#f3e4c8" stroke="#8a6a4a" stroke-width=".6"/><text x="29" y="67.4" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="5" fill="#5b3f6b">Moments &amp; Co.</text>
-    <circle cx="29" cy="76" r="5" fill="#4a3a63"/><path d="M19 90 Q19 81 29 81 Q39 81 39 90Z" fill="#4a3a63"/><path d="M24.5 74 Q29 70 33.5 74" stroke="#ffd27a" stroke-width="1" fill="none"/>
-    <rect x="12" y="84" width="34" height="14" fill="#9b6842"/><rect x="12" y="84" width="34" height="2.5" fill="#c98f5c"/>
-    <circle cx="54" cy="88" r="3.4" fill="#e3c1a0"/><path d="M50 88 Q50 82 54 82 Q58 82 58 88 L56.5 88 Q56.5 84.5 54 84.5 Q51.5 84.5 51.5 88Z" fill="#c8553d"/><path d="M50.5 100 Q50.5 92 54 92 Q57.5 92 57.5 100Z" fill="#c8553d"/></g>`; }
-function memory4(lit, cls) { const on = i => lit >= i ? ' on' : '';
-  return `<rect width="120" height="100" fill="#d8e6ee"/><rect x="0" y="48" width="120" height="26" fill="#f2dcb8" opacity=".7"/>
-   <path d="M0 70 V60 H10 V54 L16 50 L22 54 V58 H34 V52 H38 V58 H52 L58 52 L64 58 H80 V50 H84 V58 H98 L104 53 L110 58 H120 V70Z" fill="#8a7a8a"/>
-   <g class="${cls} ${cls}1${on(1)}"><circle cx="58" cy="64" r="5" fill="#d9d2c5" opacity=".7"/><circle cx="64" cy="60" r="4" fill="#d9d2c5" opacity=".6"/><circle cx="60" cy="56" r="3" fill="#d9d2c5" opacity=".5"/>
-    <path d="M60 46 C44 44 42 22 52 14 C58 9 62 9 68 14 C78 22 76 44 60 46Z" fill="#3f5fa0"/><path d="M46 24 Q60 28 74 24 M44 33 Q60 37 76 33" stroke="#e7a33e" stroke-width="1.6" fill="none"/><circle cx="60" cy="19" r="2.2" fill="#e7a33e"/>
-    <rect x="56" y="46" width="8" height="3" fill="#7a4e2e"/><circle cx="60" cy="50" r="1.4" fill="#ffb347"/></g>
-   <g class="${cls} ${cls}2${on(2)}"><circle cx="8" cy="66" r="9" fill="#6f9a5b"/><circle cx="112" cy="64" r="10" fill="#6f9a5b"/><rect x="0" y="72" width="120" height="28" fill="#a9b98e"/>
-    ${crowdRow([[46,80,5],[58,78,5.5],[70,81,5],[82,79,5.5],[52,88,5],[66,89,5]], '#3d3550', '#fff8dc', 'tricorne')}</g>
-   <g class="${cls} ${cls}3${on(3)}"><path d="M8 78 H44 L40 72 H12Z" fill="#c8553d"/><rect x="12" y="86" width="30" height="12" fill="#9b6842"/><circle cx="27" cy="80" r="4.5" fill="#4a3a63"/><path d="M19 92 Q19 85 27 85 Q35 85 35 92Z" fill="#4a3a63"/>
-    <path d="M23 78 Q27 74.5 31 78" stroke="#ffd27a" stroke-width="1" fill="none"/><rect x="20" y="86" width="9" height="4" fill="#f8f1e4"/><path d="M33 86 L38 79" stroke="#f8f1e4" stroke-width="1.2"/>
-    <path d="M76 78 H112 L108 72 H80Z" fill="#2f5d62"/><rect x="80" y="86" width="30" height="12" fill="#9b6842"/><circle cx="95" cy="80" r="4.5" fill="#3d3550"/><path d="M87 92 Q87 85 95 85 Q103 85 103 92Z" fill="#3d3550"/>
-    <path d="M89 74 L95 69 L101 74Z" fill="#2a1c24" transform="rotate(-18 95 72) translate(1 -3)"/><path d="M102 86 L104 77" stroke="#3d3550" stroke-width="2.4" stroke-linecap="round"/><path d="M91 78 Q95 74.5 99 78" stroke="#9cc4ee" stroke-width="1" fill="none"/></g>`; }
-function memoryArt(ch, lit, cls = 'mp') { const f = (typeof ch === 'number' && [memory1, memory2, memory3, memory4][(ch || 1) - 1]) || ART.memories[ch]; return f ? f(lit, cls) : ''; }
+/* Each memory's picture lives in memories.js or its chapter's art file. A little warm light and a soft edge go over
+   all of them, so they look remembered. */
+function memoryArt(ch, lit, cls = 'mp') { const f = ART.memories[ch]; return f ? f(lit, cls) + '<rect width="120" height="100" fill="url(#memVig)" pointer-events="none"/>' : ''; }
 
 /* ---------- the stage ---------- */
 let root, svgEl, els = {}, lastT = null;
 const X0 = 160, Y0 = 248;
 const PERCH = {x:332, y:104, sc:0.5}, COUNTER = {x:160, y:232, sc:0.78};
 
+/* The window's own outline, used to clip the street and to leave a hole in the night shade. */
+const ARCH = 'M24 150 V58 Q24 24 58 24 H166 Q200 24 200 58 V150 Z';
+const FF = 'font-family="Fredoka, Nunito, sans-serif" font-weight="600"';
+/* A string of small warm lights along the ceiling. */
+function fairySVG() {
+  /* The bulbs breathe in four groups, not one by one: seventy separate animations made slow phones work for nothing. */
+  let wire = ''; const sets = ['', '', '', ''];
+  for (let k = -5; k < 9; k++) { const x0 = k * 90; wire += `M${x0} 3 Q${x0 + 45} 19 ${x0 + 90} 3 `;
+    [0.12, 0.31, 0.5, 0.69, 0.88].forEach((u, i) => { const x = x0 + 90 * u, y = 3 + 32 * u * (1 - u) + 2.6; sets[(k * 5 + i * 3 + 40) % 4] += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="url(#glowG)"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.7" ry="2.3" fill="${['#ffe7a8', '#ffd27a', '#ffdf9a'][(k + i + 15) % 3]}"/>`; }); }
+  return `<path d="${wire}" fill="none" stroke="#7a6a52" stroke-width=".8"/>${sets.map((b, i) => `<g class="fb" style="animation-delay:${i * -1.4}s">${b}</g>`).join('')}`;
+}
 function stageSVG() {
-  let stripes = ''; for (let x = -400; x < 760; x += 28) stripes += `<rect x="${x}" y="0" width="14" height="300" fill="#efdcbc"/>`;
-  let planks = ''; for (let x = -390; x < 760; x += 62) planks += `<path d="M${x} 238 V300" stroke="#9b6842" stroke-width="1.4"/>`;
-
+  let planks = '', panels = '';
+  for (let x = -390; x < 760; x += 62) planks += `<path d="M${x} 238 V300" stroke="#9b6842" stroke-width="1.2" opacity=".7"/>`;
+  for (let x = -384; x < 760; x += 48) panels += `<rect class="pnl" x="${x + 5}" y="190" width="38" height="40" rx="2" fill="none" stroke-width="1.6"/>`;
+  const star = [[34, 66], [46, 50], [62, 60], [80, 48], [94, 62], [126, 46], [140, 60], [152, 44], [168, 56], [184, 48], [190, 70], [72, 74], [132, 76], [160, 78]];
+  const cloud = (x, y, k, d) => `<g class="cloud" style="animation-duration:${d}s;animation-delay:${-d * k}s"><path d="M${x} ${y} q-9 0 -9 -5 q0 -5 6 -5 q2 -6 9 -6 q7 0 9 5 q8 -2 9 4 q1 7 -8 7Z"/></g>`;
+  const dust = [[60, 90], [84, 130], [110, 160], [132, 120], [150, 175], [96, 196], [70, 170], [172, 200]].map(([x, y], i) => `<circle class="dust" style="animation-delay:${i * -1.7}s" cx="${x}" cy="${y}" r="${i % 3 ? 0.8 : 1.2}"/>`).join('');
   return `<svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The shop" xmlns="http://www.w3.org/2000/svg">
   <defs>
+   <g id="paperDefs">${MC.Room.paper(1)}</g>
    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="skyTop" offset="0" stop-color="#f6b98c"/><stop id="skyBot" offset="1" stop-color="#fde6c4"/></linearGradient>
    <radialGradient id="glowG"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+   <linearGradient id="fogG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eee6" stop-opacity="0"/><stop offset="1" stop-color="#f4eee6" stop-opacity=".9"/></linearGradient>
    <radialGradient id="moteG"><stop offset="0" stop-color="#fff8dc" stop-opacity="1"/><stop offset=".35" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-   <clipPath id="winClip"><path d="M24 150 V58 Q24 24 58 24 H166 Q200 24 200 58 V150 Z"/></clipPath>
+   <linearGradient id="beamG" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="226"><stop class="beamC" offset="0" stop-color="#fff3cf" stop-opacity=".5"/><stop class="beamC" offset="1" stop-color="#fff3cf" stop-opacity="0"/></linearGradient>
+   <linearGradient id="coneG" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="232"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient>
+   <radialGradient id="nightG" gradientUnits="userSpaceOnUse" cx="178" cy="96" r="250"><stop offset="0" stop-color="#4a2f52" stop-opacity=".1"/><stop offset=".45" stop-color="#3a2a55" stop-opacity=".34"/><stop offset="1" stop-color="#241d44" stop-opacity=".66"/></radialGradient>
+   <linearGradient id="bodyG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1c34" stop-opacity=".2"/></linearGradient>
+   <radialGradient id="headG" cx=".38" cy=".34" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2a2a" stop-opacity=".16"/></radialGradient>
+   <radialGradient id="handG" cx=".4" cy=".3" r=".8"><stop offset=".4" stop-color="#5a2a2a" stop-opacity="0"/><stop offset="1" stop-color="#5a2a2a" stop-opacity=".2"/></radialGradient>
+   <linearGradient id="topG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0ab74"/><stop offset="1" stop-color="#cb9059"/></linearGradient>
+   <linearGradient id="frontG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a56d43"/><stop offset=".25" stop-color="#b37a4e"/><stop offset="1" stop-color="#a87048"/></linearGradient>
+   <linearGradient id="caseG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f2a"/><stop offset="1" stop-color="#6b4634"/></linearGradient>
+   <radialGradient id="memVig" cx=".5" cy=".46" r=".74"><stop offset=".5" stop-color="#fff0c8" stop-opacity=".07"/><stop offset=".74" stop-color="#3a2440" stop-opacity=".04"/><stop offset="1" stop-color="#2a1838" stop-opacity=".42"/></radialGradient>
+   <clipPath id="winClip"><path d="${ARCH}"/></clipPath>
+   <clipPath id="bodyClip"><path d="M-31 0 C-35 -42 -24 -68 0 -68 C24 -68 35 -42 31 0 Z"/></clipPath>
   </defs>
-  <rect x="-400" y="0" width="1160" height="300" fill="#f4e4c9"/>${stripes}
+  <rect id="wallR" x="-400" y="0" width="1160" height="300" fill="url(#paperP)"/>
+  <rect id="wains" x="-400" y="184" width="1160" height="60" fill="#c9d0b4"/><g id="pnls">${panels}</g>
+  <rect x="-400" y="180" width="1160" height="5" fill="#b98a5e"/><rect x="-400" y="180" width="1160" height="1.4" fill="#d3a878"/><rect x="-400" y="185" width="1160" height="2.4" fill="#5a3a26" opacity=".14"/>
+  <path d="M18 152 V58 Q18 18 58 18 H166 Q206 18 206 58 V152 Z" fill="#6b4428" opacity=".16" transform="translate(3 5)"/>
   <g clip-path="url(#winClip)">
    <rect x="20" y="20" width="184" height="134" fill="url(#skyG)"/>
-   <circle id="sun" cx="60" cy="60" r="10" fill="#fff3c4" opacity=".95"/>
+   <g id="stars" fill="#fff6d8" opacity="0">${[0, 1, 2].map(k => `<g class="tw" style="animation-delay:${k * -1.2}s">${star.map(([x, y], i) => i % 3 === k ? `<circle cx="${x}" cy="${y}" r="${(i * 7) % 3 ? 0.7 : 1.05}"/>` : '').join('')}</g>`).join('')}</g>
+   <circle id="sunGlow" cx="60" cy="60" r="26" fill="url(#glowG)" opacity=".8"/><circle id="sun" cx="60" cy="60" r="10" fill="#fff3c4" opacity=".95"/>
+   <g id="moon" opacity="0"><circle cx="162" cy="52" r="20" fill="url(#glowG)" opacity=".6"/><circle cx="162" cy="52" r="8.6" fill="#fbf3d6"/><circle cx="159.4" cy="50" r="1.7" fill="#e6dcb8"/><circle cx="165" cy="54.6" r="1.3" fill="#e6dcb8"/><circle cx="163" cy="48" r=".9" fill="#e6dcb8"/></g>
+   <g id="clouds" fill="#fffaf0" opacity=".75">${cloud(20, 58, 0.15, 95)}${cloud(20, 74, 0.6, 130)}${cloud(20, 46, 0.85, 110)}</g>
    <g id="balloons"></g>
    <g id="bld"></g>
    <rect id="road" x="20" y="128" width="184" height="12" fill="#9a9084"/><rect id="curb" x="20" y="126" width="184" height="3" fill="#cdbca2"/><g id="roadDeco"></g>
    <g id="cars"></g>
    <rect id="walk" x="20" y="140" width="184" height="14" fill="#e2cfae"/><g id="front"></g>
    <g id="walkers"></g>
+   <g id="rain"></g>
+   <path d="M34 150 L78 24 H92 L48 150Z M126 150 L166 34 H172 L132 150Z" fill="#fff" opacity=".07"/>
+   <path d="M24 150 V58 Q24 24 58 24 H166 Q200 24 200 58 V150" fill="none" stroke="#3a2418" stroke-width="12" opacity=".14"/>
    <g id="bunting"></g>
-   <g transform="translate(30 24)"><path d="M6 0 L10 8 M38 0 L34 8" stroke="#8a6a4a" stroke-width="1"/><rect x="0" y="8" width="44" height="16" rx="4" fill="#fff8ec" stroke="#b07a4a" stroke-width="1.5"/><text id="signTxt" x="22" y="20" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="10" fill="#a0333b">Closed</text></g>
+   <g id="sign" transform="translate(67 26)"><path d="M-14 0 L-10 9 M14 0 L10 9" stroke="#8a6a4a" stroke-width="1"/><g class="signFace"><rect x="-22" y="9" width="44" height="16" rx="4" fill="#fff8ec" stroke="#b07a4a" stroke-width="1.5"/><text id="signTxt" x="0" y="21" text-anchor="middle" ${FF} font-size="10" fill="#a0333b">Closed</text></g></g>
   </g>
-  <path d="M24 150 V58 Q24 24 58 24 H166 Q200 24 200 58 V150 Z" fill="none" stroke="#a86b45" stroke-width="7"/>
-  <rect x="110" y="24" width="4" height="126" fill="#a86b45"/>
-  <rect x="16" y="148" width="192" height="8" rx="2" fill="#c98f5c"/>
-  <g id="memFrame"><path d="M237 18 L216 30 M237 18 L258 30" stroke="#8a6a4a" stroke-width="1"/><circle cx="237" cy="18" r="1.6" fill="#8a6a4a"/>
-   <g class="wallframe" data-a="albumopen" role="button" aria-label="Your memories"><rect x="211" y="28" width="52" height="45" rx="3" fill="#b07a4a"/><svg id="memArt" x="216" y="33" width="42" height="35" viewBox="0 0 120 100">${memoryArt(1, 0)}</svg></g>
+  <path d="${ARCH}" fill="none" stroke="#a86b45" stroke-width="7"/><path d="M21.6 150 V58 Q21.6 21.6 58 21.6 H166 Q202.4 21.6 202.4 58 V150" fill="none" stroke="#c98f5c" stroke-width="1.6"/>
+  <rect x="110" y="24" width="4" height="126" fill="#a86b45"/><rect x="110" y="24" width="1.2" height="126" fill="#c98f5c"/>
+  <rect x="16" y="148" width="192" height="8" rx="2" fill="#c98f5c"/><rect x="16" y="148" width="192" height="2" rx="1" fill="#e0ab78"/><rect x="20" y="156" width="184" height="3" fill="#5a3a26" opacity=".16"/>
+  <g id="beams"><path fill="url(#beamG)" d=""/><path fill="url(#beamG)" d=""/><g fill="#fffbe8">${dust}</g></g>
+  <g id="memFrame"><path d="M237 21 L216 32 M237 21 L258 32" stroke="#8a6a4a" stroke-width="1"/><circle cx="237" cy="21" r="1.6" fill="#8a6a4a"/><rect x="213" y="31" width="52" height="45" rx="3" fill="#5a3a26" opacity=".16"/>
+   <g class="wallframe" data-a="albumopen" role="button" aria-label="Your memories"><rect x="211" y="28" width="52" height="45" rx="3" fill="#b07a4a"/><path d="M212.4 71.6 V29.4 H261.6" fill="none" stroke="#cf9c68" stroke-width="1.4"/><rect x="214.6" y="31.6" width="44.8" height="37.8" rx="1" fill="#e8b84a" opacity=".6"/><svg id="memArt" x="216" y="33" width="42" height="35" viewBox="0 0 120 100">${memoryArt(1, 0)}</svg></g>
    <rect id="memFlash" x="211" y="28" width="52" height="45" rx="3" fill="#fff3c4" opacity="0"/></g>
-  <g id="cal"><circle cx="277" cy="29" r="1.8" fill="#8a7a6a"/><circle cx="295" cy="29" r="1.8" fill="#8a7a6a"/>
-   <rect x="270" y="30" width="32" height="10" rx="2" fill="#c8553d"/><text x="286" y="37.6" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="7" fill="#fff" id="calMon">JUNE</text>
-   <g id="calPage"><rect x="270" y="40" width="32" height="30" rx="2" fill="#fff8ec" stroke="#e0cda8"/><text x="286" y="62" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="600" font-size="18" fill="#3a2e22" id="calDay">12</text></g>
+  <g id="cal"><rect x="272" y="34" width="32" height="39" rx="2" fill="#5a3a26" opacity=".14"/><circle cx="277" cy="29" r="1.8" fill="#8a7a6a"/><circle cx="295" cy="29" r="1.8" fill="#8a7a6a"/>
+   <rect x="270" y="30" width="32" height="10" rx="2" fill="#c8553d"/><text x="286" y="37.6" text-anchor="middle" ${FF} font-size="7" fill="#fff" id="calMon">JUNE</text>
+   <g id="calPage"><rect x="270" y="40" width="32" height="30" rx="2" fill="#fff8ec" stroke="#e0cda8"/><text x="286" y="62" text-anchor="middle" ${FF} font-size="18" fill="#3a2e22" id="calDay">12</text></g>
    <g id="calFall"></g></g>
-  <rect x="212" y="104" width="144" height="6" rx="2" fill="#a86b45"/><rect x="212" y="160" width="144" height="6" rx="2" fill="#a86b45"/>
-  <g transform="translate(220 104)"><rect x="0" y="-16" width="8" height="16" fill="#5a7fb5"/><rect x="9" y="-20" width="7" height="20" fill="#c0504a"/><rect x="17" y="-14" width="9" height="14" fill="#e7a33e"/><rect x="27" y="-18" width="6" height="18" fill="#3f9482" transform="rotate(10 30 0)"/></g>
-  <g transform="translate(284 104)"><path d="M-7 0 L-6 -10 H6 L7 0Z" fill="#c8553d"/><path d="M0 -10 C-10 -16 -9 -26 -2 -24 C-4 -18 -1 -13 0 -10 C1 -14 6 -22 10 -20 C8 -14 3 -11 0 -10Z" fill="#5f9a5b"/></g>
-  <g id="jars"></g>
+  <g fill="#8a5636"><path d="M224 110 V118 Q224 110 232 110Z M344 110 V118 Q344 110 336 110Z M224 166 V174 Q224 166 232 166Z M344 166 V174 Q344 166 336 166Z"/></g>
+  <rect x="214" y="110" width="140" height="3.4" fill="#5a3a26" opacity=".13"/><rect x="214" y="166" width="140" height="3.4" fill="#5a3a26" opacity=".13"/>
+  <rect x="212" y="104" width="144" height="6" rx="2" fill="#a86b45"/><rect x="212" y="104" width="144" height="1.6" rx=".8" fill="#c98f5c"/><rect x="212" y="160" width="144" height="6" rx="2" fill="#a86b45"/><rect x="212" y="160" width="144" height="1.6" rx=".8" fill="#c98f5c"/>
+  <g transform="translate(220 104)"><rect x="0" y="-16" width="8" height="16" rx=".8" fill="#5a7fb5"/><path d="M0 -12.6 h8 M0 -3.4 h8" stroke="#8fb0dc" stroke-width="1"/><rect x="9" y="-20" width="7" height="20" rx=".8" fill="#c0504a"/><path d="M9 -16 h7 M9 -14.4 h7" stroke="#f2d7a7" stroke-width=".9"/><rect x="17" y="-14" width="9" height="14" rx=".8" fill="#e7a33e"/><path d="M19 -10 h5 M19 -7.6 h5" stroke="#8a5a22" stroke-width=".9"/><rect x="27" y="-18" width="6" height="18" rx=".8" fill="#3f9482" transform="rotate(10 30 0)"/></g>
+  <g transform="translate(284 104)"><g class="plant"><path d="M0 -10 C-10 -16 -9 -26 -2 -24 C-4 -18 -1 -13 0 -10 C1 -14 6 -22 10 -20 C8 -14 3 -11 0 -10Z" fill="#5f9a5b"/><path d="M0 -10 C-3 -15 -4 -19 -3 -22 M0 -10 C2 -14 5 -17 8 -18.6" stroke="#86bd7c" stroke-width=".8" fill="none"/></g><path d="M-7 0 L-6 -10 H6 L7 0Z" fill="#c8553d"/><path d="M-7 -11.4 h14 v3 h-14z" fill="#d96f55"/></g>
   <g id="souv" pointer-events="none"></g>
-  <path d="M178 0 V14" stroke="#4a3a2e" stroke-width="1.5"/><circle id="lampGlow" cx="178" cy="30" r="56" fill="url(#glowG)" opacity=".35"/><path d="M163 27 Q178 8 193 27Z" fill="#2f7f6e"/><circle cx="178" cy="28" r="4" fill="#fff3c4"/>
   <g id="owl">${owlSVG()}</g>
+  <path id="nightWall" d="M-400 0 H760 V300 H-400Z ${ARCH.replace('M24', 'M20.6').replace('V58 Q24 24 58 24', 'V58 Q20.6 20.6 58 20.6').replace('Q200 24 200 58', 'Q203.4 20.6 203.4 58')}" fill="url(#nightG)" fill-rule="evenodd" opacity="0" pointer-events="none"/>
+  <g id="jars"></g>
+  <g id="fairy" opacity=".4" pointer-events="none">${fairySVG()}</g>
+  <path id="cone" d="M165 28 H191 L262 232 H94Z" fill="url(#coneG)" opacity="0" pointer-events="none"/>
+  <path d="M178 0 V14" stroke="#4a3a2e" stroke-width="1.5"/><circle id="lampGlow" cx="178" cy="30" r="56" fill="url(#glowG)" opacity=".35"/><path d="M175 12 h6 v3 h-6z" fill="#c9912c"/><path d="M162 28 Q165 13 178 13 Q191 13 194 28Z" fill="#2f7f6e"/><path d="M166 25 Q168.6 16.6 175 15.4" stroke="#5fae9c" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M162 28 H194" stroke="#e8b84a" stroke-width="1.6" stroke-linecap="round"/><path d="M173.6 28.8 a4.4 4.4 0 0 0 8.8 0z" fill="#fff3c4"/>
   <g id="cust"></g>
-  <rect x="-400" y="226" width="1160" height="12" fill="#d39a63"/><rect x="-400" y="237" width="1160" height="63" fill="#b37a4e"/>${planks}
-  <g id="bell" transform="translate(300 227)"><g class="bellIn"><path d="M-10 0 C-10 -13 10 -13 10 0Z" fill="#e8a93c"/><rect x="-12" y="-1" width="24" height="3" rx="1.5" fill="#b07a22"/><circle cx="0" cy="-13" r="2.4" fill="#e8a93c"/></g></g>
-  <g transform="translate(28 226)"><path d="M0 0 L22 -5 L44 0 L44 2 L22 -3 L0 2Z" fill="#f8efdd" stroke="#c9b08a" stroke-width=".8"/><path d="M22 -5 V-3" stroke="#c9b08a"/><path d="M5 -1.5 H17 M27 -1.5 H39" stroke="#b9a37f" stroke-width=".7"/></g>
+  <rect x="-400" y="226" width="1160" height="12" fill="url(#topG)"/><path d="M-400 226.7 H760" stroke="#f0c492" stroke-width="1.4"/><path d="M20 230.4 q40 -1.4 70 .4 M118 233 q50 1.6 96 -.4 M236 230 q44 1.8 90 0 M-60 232 q30 1 50 0 M380 232 q30 -1 60 0" stroke="#b98050" stroke-width=".8" fill="none" opacity=".6"/>
+  <rect x="-400" y="237" width="1160" height="63" fill="url(#frontG)"/><rect x="-400" y="237" width="1160" height="3" fill="#5a3422" opacity=".3"/>${planks}
+  <g id="caseBox"><rect x="10" y="241.6" width="340" height="31" rx="6" fill="#8a5636"/><rect x="13" y="244" width="334" height="26" rx="4.4" fill="url(#caseG)"/><path d="M17 245.4 H343" stroke="#ffd890" stroke-width="1.2" stroke-linecap="round" opacity=".75"/><path d="M13 266 h334 v-.4 q0 4.4 -4.4 4.4 h-325.2 q-4.4 0 -4.4 -4.4z" fill="#8a5a3c"/></g>
+  <rect id="nightFront" x="-400" y="226" width="1160" height="74" fill="#2a1f48" opacity="0" pointer-events="none"/>
+  <g id="wares" pointer-events="none"></g><path d="M22 247 L16 262 M30 247 L22 266" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".22"/>
+  <g id="keeps" pointer-events="none"></g>
+  <g id="bell" transform="translate(300 227)"><ellipse cx="1" cy="2.4" rx="13" ry="1.6" fill="#5a3422" opacity=".22"/><g class="bellIn"><path d="M-10 0 C-10 -13 10 -13 10 0Z" fill="#e8a93c"/><path d="M-6.6 -4 Q-5 -8.4 -1.6 -9.2" stroke="#fbe3a4" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="-12" y="-1" width="24" height="3" rx="1.5" fill="#b07a22"/><circle cx="0" cy="-13" r="2.4" fill="#e8a93c"/></g></g>
+  <g transform="translate(28 226)"><path d="M-1 2.6 L22 -2 L45 2.6 L45 4 H-1Z" fill="#7a3e48"/><path d="M0 0 L22 -5 L44 0 L44 2 L22 -3 L0 2Z" fill="#f8efdd" stroke="#c9b08a" stroke-width=".8"/><path d="M22 -5 V-3" stroke="#c9b08a"/><path d="M5 -1.5 H17 M27 -1.5 H39" stroke="#b9a37f" stroke-width=".7"/><path d="M31 -3 L33 5.6 L34.6 4 L36 5.6 L34 -2.4Z" fill="#c0504a"/></g>
   <g id="treat" transform="translate(92 226)" pointer-events="none"></g>
   <g id="owlCounter"></g>
   <g id="motes"></g>
@@ -319,13 +276,13 @@ function stageSVG() {
 }
 
 /* ---------- actors ---------- */
-function makePuppet(L, host, scale = 1) {
+function makePuppet(L, host, scale = 1, wear) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.innerHTML = puppetSVG(L); host.appendChild(g);
+  g.innerHTML = puppetSVG(L, wear); host.appendChild(g);
   const q = c => g.querySelector(c);
-  return {g, el:{root:q('.pRoot'), head:q('.pHead'), eyes:q('.pEyes'), happy:q('.pHappy'), mc:q('.pMouthC'), mo:q('.pMouthO'), hr:q('.pHandR'), hl:q('.pHandL'), hat:q('.pHat'), gog:q('.pGog'), glint:q('.pGlint'), watch:q('.pWatch'), puff:q('.pPuff'), glasses:q('.pGlasses'), stone:q('.pStone'), map:q('.pMap'), book:q('.pBook'), page:q('.pPage'), lens:q('.pLens')},
+  return {g, el:{root:q('.pRoot'), head:q('.pHead'), headB:q('.pHeadB'), eyes:q('.pEyes'), happy:q('.pHappy'), mc:q('.pMouthC'), mo:q('.pMouthO'), ms:q('.pMouthS'), brow:q('.pBrow'), bl:q('.pBrowL'), br:q('.pBrowR'), hr:q('.pHandR'), hl:q('.pHandL'), hat:q('.pHat'), gog:q('.pGog'), glint:q('.pGlint'), watch:q('.pWatch'), puff:q('.pPuff'), glasses:q('.pGlasses'), stone:q('.pStone'), map:q('.pMap'), book:q('.pBook'), page:q('.pPage'), lens:q('.pLens')},
     prop:L.prop || null, gogs:L.acc === 'goggles', specs:L.acc === 'glasses',
-    x:0, y:0, sc:scale, sx:1, sy:1, rot:0, oy:0, head:0, lx:0, ly:0, blink:1, happy:0, talk:0, hx:0, hy:0, lhx:0, lhy:0, hatY:0, hatRot:0, gog:0, glint:0, watch:0, puff:0, op:1, glassY:0, stone:0, map:0, book:0, page:0, lens:0,
+    x:0, y:0, sc:scale, sx:1, sy:1, rot:0, oy:0, head:0, lx:0, ly:0, blink:1, happy:0, talk:0, hx:0, hy:0, lhx:0, lhy:0, hatY:0, hatRot:0, gog:0, glint:0, watch:0, puff:0, op:1, glassY:0, stone:0, map:0, book:0, page:0, lens:0, brow:0, quirk:0,
     walking:false, phase:Math.random() * 6, nextBlink:now + rand(1, 3), busy:0, habit:null, nextHabit:0, kind:'person'};
 }
 function renderPuppet(p) {
@@ -333,11 +290,14 @@ function renderPuppet(p) {
   p.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + p.oy).toFixed(1)})`);
   p.g.setAttribute('opacity', p.op.toFixed(2));
   e.root.setAttribute('transform', `rotate(${p.rot.toFixed(2)}) scale(${(p.sc * p.sx * (1 - br * 0.6)).toFixed(3)} ${(p.sc * p.sy * (1 + br)).toFixed(3)})`);
-  e.head.setAttribute('transform', `rotate(${p.head.toFixed(2)} 0 -64)`);
+  e.head.setAttribute('transform', `rotate(${p.head.toFixed(2)} 0 -64)`); e.headB.setAttribute('transform', `rotate(${(p.head * 0.6).toFixed(2)} 0 -64)`);
   e.eyes.setAttribute('transform', `translate(${p.lx.toFixed(2)} ${p.ly.toFixed(2)}) translate(0 -78) scale(1 ${p.blink.toFixed(2)}) translate(0 78)`);
   e.eyes.setAttribute('opacity', (1 - p.happy).toFixed(2)); e.happy.setAttribute('opacity', p.happy.toFixed(2));
   const open = p.talk > 0 && Math.sin(now * 17) > -0.1;
-  e.mo.setAttribute('opacity', open ? 1 : 0); e.mc.setAttribute('opacity', open ? 0 : 1);
+  const grin = p.happy > 0.6 && !open;
+  e.mo.setAttribute('opacity', open ? 1 : 0); e.mc.setAttribute('opacity', open || grin ? 0 : 1); e.ms.setAttribute('opacity', grin ? 1 : 0);
+  e.brow.setAttribute('transform', `translate(${(p.lx * 0.4).toFixed(2)} ${(p.brow - p.happy * 1.6 + p.ly * 0.4).toFixed(2)})`);
+  e.br.setAttribute('transform', `translate(0 ${(-1.8 * p.quirk).toFixed(2)}) rotate(${(-9 * p.quirk).toFixed(1)} 7 -85)`); e.bl.setAttribute('transform', `rotate(${(-7 * p.quirk).toFixed(1)} -7 -85)`);
   e.hr.setAttribute('transform', `translate(${p.hx.toFixed(1)} ${p.hy.toFixed(1)})`);
   e.hl.setAttribute('transform', `translate(${p.lhx.toFixed(1)} ${p.lhy.toFixed(1)})`);
   if (e.hat) e.hat.setAttribute('transform', `translate(0 ${p.hatY.toFixed(1)}) rotate(${p.hatRot.toFixed(1)} 0 -98)`);
@@ -358,7 +318,7 @@ function updatePuppet(p, dt) {
   if (!p.walking && !p.busy && p.habit && now > p.nextHabit) { p.nextHabit = now + rand(5.5, 8.5); runHabit(p); }
   if (!p.walking && !p.busy && !p.habit && now > p.nextHabit) { p.nextHabit = now + rand(3, 6); glance(p); }
 }
-async function glance(p) { const t = rand(-2, 2); await tw(p, {lx:t}, 220); await wait(rand(600, 1200)); await tw(p, {lx:0}, 260); }
+async function glance(p) { const t = rand(-2, 2), b = Math.random() < 0.35 ? -1.4 : 0; await tw(p, {lx:t, brow:b}, 220); await wait(rand(600, 1200)); await tw(p, {lx:0, brow:0}, 260); }
 
 async function runHabit(p) {
   p.busy++;
@@ -477,13 +437,13 @@ async function toFrame(x, y, part) {
   const tick = () => { fl.setAttribute('opacity', f.o.toFixed(2)); if (f.o > 0.001 || f.run) requestAnimationFrame(tick); };
   f.run = true; tick(); await tw(f, {o:0.85}, 180); lightMemory(part); await tw(f, {o:0}, 700); f.run = false;
 }
-function lightMemory(n) { for (let i = 1; i <= 4; i++) { const g = svgEl.querySelector(`#memFrame .mp${i}`); if (g) g.classList.toggle('on', n >= i); } }
+function lightMemory(n) { for (let i = 1; i <= 4; i++) svgEl.querySelectorAll(`#memFrame .mp${i}`).forEach(g => g.classList.toggle('on', n >= i)); }
 
 /* life passing the window */
 const walkers = [];
 function spawnWalker() {
   const L = {skin:pickR(MC.SKIN), coat:pickR(MC.COATS), hair:pickR(MC.HAIR), hairStyle:pickR(['short','bun','bob','pony','long']), hat:pickR(sceneHats), hatColor:pickR(MC.HATCOL), acc:'none'};
-  const p = makePuppet(L, els.walkers, 0.27), dir = Math.random() < 0.5 ? 1 : -1;
+  const E = MC.rules.ERA(), p = makePuppet(L, els.walkers, 0.27, MC.Wear.pick({look:L, year:E.local ? E.local.year : 1990})), dir = Math.random() < 0.5 ? 1 : -1;
   p.x = dir > 0 ? 8 : 216; p.y = 151; p.walking = true; walkers.push(p);
   tw(p, {x:dir > 0 ? 216 : 8}, rand(6500, 9500), 'lin').then(() => { walkers.splice(walkers.indexOf(p), 1); p.g.remove(); });
 }
@@ -495,8 +455,6 @@ function spawnCar() {
   const tick = () => { const bob = V && V.bob ? V.bob(c.x, now) : horse ? Math.abs(Math.sin(c.x * 0.35)) * -1.2 : 0; g.setAttribute('transform', `translate(${c.x.toFixed(1)} ${((V && V.y || 138) + bob).toFixed(1)})`); if (g.isConnected) requestAnimationFrame(tick); };
   tick(); tw(c, {x:dir > 0 ? 270 : -50}, V ? rand(V.ms[0], V.ms[1]) : horse ? rand(7000, 9000) : kind === 'tram' ? rand(6000, 7500) : rand(3200, 4600), 'lin').then(() => g.remove());
 }
-const BALLOON = {svg:() => `<path d="M0 14 C-9 13 -11 -2 -6 -7 C-3 -10 3 -10 6 -7 C11 -2 9 13 0 14Z" fill="#3f5fa0"/><path d="M-8 0 Q0 2 8 0 M-9 6 Q0 8 9 6" stroke="#e7a33e" stroke-width="1.2" fill="none"/><path d="M-2 14 L-2 18 M2 14 L2 18" stroke="#7a4e2e" stroke-width=".6"/><rect x="-3" y="18" width="6" height="3" fill="#7a4e2e"/>`,
-  every:[30, 50], ms:[22000, 30000], y:[50, 70], rise:30, scale:[0.6, 0.9], one:true};
 /* Something drifting across the sky: a balloon over Paris, gulls over a canal. Scenes name theirs as `flyer`. */
 function spawnFlyer(F) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), dir = F.both && Math.random() < 0.5 ? -1 : 1;
@@ -523,7 +481,7 @@ async function enter(c) {
     cur = {kind:'owl', key:c.key}; owl.mode = 'awake';
     await owlHop('counter'); owl.talk = 2.2; return;
   }
-  const p = makePuppet(c.look, els.cust, 1); p.habit = c.habit || null; p.key = c.key;
+  const p = makePuppet(c.look, els.cust, 1, MC.Wear.pick({rid:c.rid, ch:MC.rules.ERA().ch, from:c.from, look:c.look, merchant:c.type === 'trader'})); p.habit = c.habit || null; p.key = c.key;
   p.x = -70; p.y = Y0; cur = p; people.push(p);
   bellRing();
   if (RM) { p.x = X0; p.op = 0; await tw(p, {op:1}, 300); }
@@ -565,9 +523,13 @@ async function react(out, c) {
   if (out.kind === 'sold') {
     if (out.memory) {
       if (p && p.kind === 'owl') { owl.busy++; (async () => { await tw(owl, {sy:0.86, sx:1.1}, 100); await tw(owl, {oy:-12, sy:1.08, sx:0.94}, 160, 'out'); await tw(owl, {oy:0, sy:1, sx:1}, 160, 'in'); owl.talk = 1.4; owl.busy--; })(); }
+      { const e = await present(out.slot); if (e) { tw(e, {y:200, s:0.5, o:0}, 380, 'in').then(() => { e.on = false; }); await wait(160); } }
       await toFrame(cx, cy, out.memory); return;
     }
-    burst(cx, cy, out.tip ? 14 : 10);
+    const e = await present(out.slot);
+    cue('sold'); if (out.tip) cue('tip');
+    burst(cx, cy - 6, out.tip ? 16 : 10); gain(out.gain);
+    if (e) tw(e, {y:186, s:0.4, o:0}, 460, 'in').then(() => { e.on = false; });
     if (p && p.kind === 'person') { p.busy++; p.talk = 1.3; p.happy = 1; if (!RM) await hop(p); await wait(900); await tw(p, {happy:0}, 200); p.busy--; }
   } else if (out.kind === 'heard') {
     /* A shopper back to say what their echo meant: a happy little hop, nothing changes hands. */
@@ -576,10 +538,12 @@ async function react(out, c) {
     burst(cx, cy, 6);
     if (p && p.kind === 'person') { p.busy++; p.talk = 1.2; await tw(p, {hx:-14, hy:-86}, 280); await tw(p, {hatY:-7, hatRot:-14}, 200, 'out'); await wait(260); await tw(p, {hatY:0, hatRot:0}, 200); await tw(p, {hx:0, hy:0}, 260); p.busy--; }
   } else if (out.kind === 'miss') {
-    if (p && p.kind === 'person') { p.busy++; p.talk = 1.3; await tw(p, {head:11, ly:1.4, puff:1}, 260); await wait(900); await tw(p, {head:0, ly:0, puff:0}, 280); p.busy--; }
+    const e = await present(out.slot, false);
+    if (e) (async () => { for (const d of [5, -5, 3, 0]) await tw(e, {x:X0 + d}, 90); const a = {x:slotX(out.slot, MC.rules.S.shop ? MC.rules.S.shop.stall.length : 5)}; await wait(260); await tw(e, {x:a.x, y:257, s:1}, 420); e.on = false; })();
+    if (p && p.kind === 'person') { p.busy++; p.talk = 1.3; await tw(p, {head:11, ly:1.4, puff:1, quirk:1}, 260); await wait(900); await tw(p, {head:0, ly:0, puff:0, quirk:0}, 280); p.busy--; }
     else if (p) { owl.busy++; owl.talk = 1.3; await tw(owl, {head:16}, 260); await wait(700); await tw(owl, {head:0}, 260); owl.busy--; }
   } else if (out.kind === 'gaveup' || out.kind === 'declined') {
-    if (p && p.kind === 'person') { p.busy++; p.talk = 1.2; await tw(p, {hx:-6, hy:-16, lhx:6, lhy:-16, head:-6}, 260); await wait(500); await tw(p, {hx:0, hy:0, lhx:0, lhy:0, head:0}, 300); p.busy--; }
+    if (p && p.kind === 'person') { p.busy++; p.talk = 1.2; await tw(p, {hx:-6, hy:-16, lhx:6, lhy:-16, head:-6, brow:-1.6}, 260); await wait(500); await tw(p, {hx:0, hy:0, lhx:0, lhy:0, head:0, brow:0}, 300); p.busy--; }
     else if (p) { owl.talk = 1.2; }
   } else if (out.kind === 'redraw') {
     burst(cx, cy, 5);
@@ -602,7 +566,7 @@ function frame(ts) {
   if (streetBusy > 0 && !document.hidden) {
     if (now > nextWalker) { nextWalker = now + rand(2.5, 6) / streetBusy; if (walkers.length < 3) spawnWalker(); }
     if (now > nextCar) { nextCar = now + rand(9, 16) / streetBusy; spawnCar(); }
-    const F = sceneName === 'printers' ? BALLOON : sceneDef(sceneName).flyer;
+    const F = sceneDef(sceneName).flyer;
     if (F && now > nextBalloon) { nextBalloon = now + rand(F.every[0], F.every[1]); if (!F.one || !els.balloons.children.length) spawnFlyer(F); }
   }
   for (const p of people) renderPuppet(p);
@@ -614,12 +578,15 @@ function frame(ts) {
 /* ---------- public API ---------- */
 let sceneName = 'main', sceneHats = ['none'];
 function setScene(name, hats, ch) {
-  if (MC.Sound) MC.Sound.setMood((MC.rules.ERAS[(ch || 1) - 1] || {}).mood || name);
-  sceneName = SCENES[name] || ART.scenes[name] ? name : 'main'; sceneHats = hats || ['none'];
+  if (MC.Sound) MC.Sound.setMood((MC.rules.ERAS.find(e => e.scene === name) || {}).mood || name);
+  sceneName = ART.scenes[name] ? name : 'main'; sceneHats = hats || ['none'];
   els.bld.innerHTML = streetSVG(sceneName); els.front.innerHTML = frontSVG(sceneName);
   els.roadDeco.innerHTML = ART.scenes[sceneName] && ART.scenes[sceneName].roadDeco ? ART.scenes[sceneName].roadDeco() : '';
   els.cars.innerHTML = ''; els.balloons.innerHTML = '';
   els.memArt.innerHTML = memoryArt(ch, 0);
+  /* The room is dressed for the era in the window: its wallpaper and the paint on the panelling. */
+  const E = MC.rules.ERA().ch, [pn, fr] = MC.Room.PANEL[E] || MC.Room.PANEL[1];
+  els.paperDefs.innerHTML = MC.Room.paper(E); els.wains.setAttribute('fill', pn); els.pnls.setAttribute('stroke', fr);
   lastT = null;
 }
 function setTime(t, open) {
@@ -627,8 +594,19 @@ function setTime(t, open) {
   lastT = t; els.open = open;
   const [top, bot] = sky(t), lit = clamp((t - 0.62) * 3, 0, 1);
   els.skyTop.setAttribute('stop-color', top); els.skyBot.setAttribute('stop-color', bot);
-  els.sun.setAttribute('cx', (40 + t * 140).toFixed(1)); els.sun.setAttribute('cy', (50 + Math.abs(t - 0.45) * 70).toFixed(1));
-  els.sun.setAttribute('fill', t > 0.9 ? '#f3ecd2' : '#fff3c4');
+  const sx = (40 + t * 140).toFixed(1), sy = (50 + Math.abs(t - 0.45) * 70).toFixed(1), night = clamp((t - 0.9) * 10, 0, 1), dusk = clamp((t - 0.55) * 2.2, 0, 1);
+  for (const o of [els.sun, els.sunGlow]) { o.setAttribute('cx', sx); o.setAttribute('cy', sy); }
+  els.sun.setAttribute('fill', mix('#fff3c4', '#ffd9a0', clamp((t - 0.6) * 3, 0, 1))); els.sun.setAttribute('opacity', (0.95 * (1 - night)).toFixed(2)); els.sunGlow.setAttribute('opacity', (0.8 * (1 - night)).toFixed(2));
+  root.classList.toggle('dusk', dusk > 0.25);  /* stars, fairy lights and marquees only move once they can be seen */
+  els.moon.setAttribute('opacity', night.toFixed(2)); els.stars.setAttribute('opacity', clamp((t - 0.82) * 6, 0, 1).toFixed(2));
+  els.clouds.setAttribute('fill', mix(mix('#fffaf0', '#ffd9bd', clamp((t - 0.5) * 2.4, 0, 1)), '#6a5f8a', night)); els.clouds.setAttribute('opacity', (0.78 - night * 0.4).toFixed(2));
+  /* Daylight falls through the two panes and swings across the shop as the sun moves; the lamp takes over at dusk. */
+  const lean = lerp(74, -46, clamp(t / 0.9, 0, 1)), glow = clamp(1 - Math.max(0, t - 0.5) * 2.1, 0, 1) * (wet ? 0.25 : 1);
+  [[30, 108], [116, 194]].forEach(([a, b], i) => els.beams.children[i].setAttribute('d', `M${a} 36 H${b} L${(b + lean + 14).toFixed(1)} 226 H${(a + lean - 4).toFixed(1)}Z`));
+  els.beams.setAttribute('opacity', (glow * 0.62).toFixed(2));
+  svgEl.querySelectorAll('.beamC').forEach(q => q.setAttribute('stop-color', mix('#fff3cf', '#ffbd85', clamp((t - 0.3) * 2, 0, 1))));
+  els.nightWall.setAttribute('opacity', dusk.toFixed(2)); els.nightFront.setAttribute('opacity', (dusk * 0.4).toFixed(2));
+  els.cone.setAttribute('opacity', (dusk * 0.62).toFixed(2)); els.fairy.setAttribute('opacity', (0.42 + dusk * 0.58).toFixed(2));
   const SC = sceneDef(sceneName), b = mix(SC.base, '#2f2740', t);
   svgEl.querySelectorAll('#bld .b').forEach((r, i) => r.setAttribute('fill', shade(b, i % 2 ? -0.08 : 0.04)));
   svgEl.querySelectorAll('#bld .bd').forEach(r => r.setAttribute('fill', shade(b, -0.22)));
@@ -637,16 +615,92 @@ function setTime(t, open) {
   if (SC.tint) SC.tint(svgEl, t, lit);
   els.road.setAttribute('fill', mix(SC.road, '#4a4558', t)); els.curb.setAttribute('fill', mix(SC.curb, '#5a5468', t)); els.walk.setAttribute('fill', mix(SC.walk, '#6a6070', t * 0.8));
   els.lampGlow.setAttribute('opacity', (0.3 + lit * 0.6).toFixed(2));
-  if (els.open !== undefined && els.signTxt.textContent !== (open ? 'Open' : 'Closed')) cue(open ? 'open' : 'close');
-  els.signTxt.textContent = open ? 'Open' : 'Closed'; els.signTxt.setAttribute('fill', open ? '#2f7f6e' : '#a0333b');
+  if (els.shown !== open) turnSign(open);
   streetBusy = open ? 1.3 : t >= 0.9 ? 0.35 : 0.8;
 }
+/* The sign swings round on its cord. */
+async function turnSign(open) {
+  const first = els.shown === undefined; els.shown = open;
+  const face = els.sign.querySelector('.signFace'), put = () => { els.signTxt.textContent = els.shown ? 'Open' : 'Closed'; els.signTxt.setAttribute('fill', els.shown ? '#2f7f6e' : '#a0333b'); };
+  if (first || RM) { put(); if (!first) cue(open ? 'open' : 'close'); return; }
+  cue(open ? 'open' : 'close');
+  const f = {k:1, r:0}; let on = true;
+  const tick = () => { face.setAttribute('transform', `rotate(${f.r.toFixed(1)} 0 0) scale(${f.k.toFixed(3)} 1)`); if (on) requestAnimationFrame(tick); };
+  tick(); await tw(f, {k:0.02}, 170, 'in'); put(); await tw(f, {k:1, r:7}, 190, 'out'); await tw(f, {r:-5}, 200); await tw(f, {r:2.5}, 200); await tw(f, {r:0}, 200); on = false; face.removeAttribute('transform');
+}
+/* Bunting for the day's street event, pinned along the top of the window. */
 function setEvent(ev) {
+  const key = ev ? ev.color : ''; if (els.evKey === key) return; els.evKey = key;
   if (!ev) { els.bunting.innerHTML = ''; return; }
-  let s = '<path d="M26 34 Q112 58 198 34" fill="none" stroke="#fff8ec" stroke-width="1.2"/>';
-  for (let i = 0; i < 13; i++) { const x = 32 + i * 13.5, u = (x - 26) / 172, y = 34 + 48 * u * (1 - u);
-    s += `<path d="M${(x - 5).toFixed(1)} ${y.toFixed(1)} L${(x + 5).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y + 11).toFixed(1)}Z" fill="${i % 2 ? '#fff8ec' : ev.color}"/>`; }
-  els.bunting.innerHTML = s;
+  let s = '', i = 0;
+  for (let x = 32; x <= 192.5; x += 10.7, i++) { const e = x < 58 ? 58 - x : x > 166 ? x - 166 : 0, y = 58 - Math.sqrt(Math.max(0, 30.5 * 30.5 - e * e)), a = x < 58 ? -e * 1.5 : x > 166 ? e * 1.5 : 0;
+    s += `<path d="M-4.6 0 H4.6 L0 10.4Z" fill="${i % 2 ? '#fff8ec' : ev.color}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 0.5).toFixed(0)})"/>`; }
+  els.bunting.innerHTML = `<path d="M29 66 Q29 28 58 28 H166 Q195 28 195 66" fill="none" stroke="#fff8ec" stroke-width="1.1"/>${s}`;
+}
+/* ---------- the display case and the counter ---------- */
+/* The day's stall as echoes in the case under the counter: a glow in each shelf's colour while the morning's
+   choices are made, then the fragments themselves. A sold echo leaves its place empty. */
+let caseKeys = [];
+const slotX = (i, n) => 180 + (i - (n - 1) / 2) * Math.min(42, 324 / n);
+function drawCase(S) {
+  const DK = MC.rules.DK, FX = MC.rules.FX, list = [];
+  if (S.phase === 'prep') {
+    if (S.quill && MC.rules.has('quill')) list.push({k:'q' + S.quill, c:DK[FX[S.quill].deck].color, f:FX[S.quill]});
+    for (let i = 0; i < (S.alloc.X || 0); i++) list.push({k:'X' + S.event.color, c:S.event.color});
+    for (const d of MC.rules.unlocked()) for (let i = 0; i < (S.alloc[d.id] || 0); i++) list.push({k:d.id, c:d.color});
+    list.length = Math.min(list.length, S.slots);
+    while (list.length < S.slots) list.push({k:'-'});
+  } else if (S.phase === 'shop' && S.shop) {
+    const c = S.shop.cur, req = c && S.lampFor === S.shop.ci && !c.done && c.spec ? MC.rules.buildReq(c.spec) : null;
+    for (const w of S.shop.stall) { const f = FX[w.id]; list.push(w.sold ? {k:'-'} : {k:w.id + (req && req.test(f) ? '*' : ''), c:DK[f.deck].color, f, lit:!!(req && req.test(f))}); }
+  }
+  const keys = list.map(o => o.k); if (keys.join() === caseKeys.join()) return;
+  const n = list.length, same = n === caseKeys.length, r = n > 7 ? 9 : 9.6;
+  els.wares.innerHTML = list.map((o, i) => `<g transform="translate(${slotX(i, n).toFixed(1)} 257)"><g class="echo${same && caseKeys[i] !== o.k && o.k !== '-' ? ' new' : ''}">${o.k === '-' ? '<circle r="8" fill="#2f1d22" opacity=".45"/><circle r="8" fill="none" stroke="#a07a5c" stroke-width="1" stroke-dasharray="2.2 2.6" opacity=".7"/>' : (o.lit ? '<circle r="17" fill="url(#moteG)"/>' : '') + MC.Room.orb(o.c, o.f, r)}</g></g>`).join('');
+  caseKeys = keys;
+}
+/* The keepsakes brought for the day sit on the counter, each with a soft shine until it has been used. */
+let keepKey = '';
+function drawKeeps(S) {
+  const on = S.phase === 'closed' ? [] : (S.perks || []).filter(p => MC.rules.has(p) && MC.Room.KEEP[p]).slice(0, 3), key = on.map(p => p + (MC.Room.SPENT[p](S) ? '-' : '+')).join();
+  if (key === keepKey) return;
+  const was = keepKey.replace(/[+-]/g, '').split(',');
+  els.keeps.innerHTML = on.map((p, i) => { const spent = MC.Room.SPENT[p](S);
+    return `<g transform="translate(${[236, 266, 335][i]} 227.4)"><ellipse cx="1" cy=".6" rx="9" ry="1.4" fill="#5a3422" opacity=".22"/><g class="keepo${was.includes(p) ? '' : ' new'}">${spent ? '' : '<circle class="kshine" cy="-9" r="15" fill="url(#glowG)"/>'}${MC.Room.KEEP[p]}</g></g>`; }).join('');
+  keepKey = key;
+}
+/* An echo rises out of its place in the case and settles in front of the customer. */
+async function present(slot, look = true) {
+  /* The view may still be gliding back to the stage: wait for it, a moment at most. */
+  if (look && !RM) for (let k = 0; k < 9; k++) { const b = root.getBoundingClientRect(); if (b.top > -b.height * 0.45) break; await wait(70); }
+  const S = MC.rules.S, w = S.shop && S.shop.stall[slot]; if (!w) return null;
+  const f = MC.rules.FX[w.id], g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), n = S.shop.stall.length;
+  g.innerHTML = `<circle r="22" fill="url(#moteG)" opacity=".8"/>${MC.Room.orb(MC.rules.DK[f.deck].color, f, 9.6)}`; els.motes.appendChild(g);
+  const e = {g, x:slotX(slot, n), y:257, s:1, o:1, on:true}, a = {x:e.x, y:e.y}, u = {t:0};
+  const tick = () => { g.setAttribute('transform', `translate(${e.x.toFixed(1)} ${e.y.toFixed(1)}) scale(${e.s.toFixed(3)})`); g.setAttribute('opacity', e.o.toFixed(2)); if (e.on) requestAnimationFrame(tick); else g.remove(); };
+  tick();
+  const run = tw(u, {t:1}, 420, 'io'), follow = () => { e.x = lerp(a.x, X0, u.t); e.y = lerp(a.y, 212, u.t) - Math.sin(Math.PI * u.t) * 26; e.s = 1 + 0.45 * u.t; if (u.t < 1 && e.on) requestAnimationFrame(follow); };
+  follow(); await run; e.x = X0; e.y = 212; e.s = 1.45;
+  return e;
+}
+/* "+5" drifts up beside the customer. */
+function gain(n) {
+  if (!n) return;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), m = {y:196, o:0};
+  g.innerHTML = `<text text-anchor="middle" ${FF} font-size="19" fill="#2f7f6e" stroke="#fff8ec" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+${n}</text>`; els.motes.appendChild(g);
+  const tick = () => { g.setAttribute('transform', `translate(212 ${m.y.toFixed(1)})`); g.setAttribute('opacity', m.o.toFixed(2)); if (g.isConnected) requestAnimationFrame(tick); };
+  tick(); (async () => { await tw(m, {o:1, y:186}, 220, 'out'); await tw(m, {y:166}, 900, 'out'); await tw(m, {o:0, y:158}, 380, 'in'); g.remove(); })();
+}
+/* Now and then it rains on the street outside (D-71): about one day in seven, never on a chapter's first morning. Only for looks. */
+let wet = false;
+function setWeather(S) {
+  const E = MC.rules.ERA(), roll = Math.abs(Math.sin((S.day + 1) * 12.9898 + E.ch * 78.233) * 43758.5453) % 1;
+  const on = roll < 0.15 && S.day !== (S.chapterStart || 1) && S.day > 2 && !(S.event && ['stars', 'balloon', 'airshow'].includes(S.event.id));
+  if (on === wet && els.wetSet) return; wet = on; els.wetSet = true; lastT = null;
+  let s = '';
+  if (on) { for (let i = 0; i < 26; i++) { const x = 18 + (i * 37) % 196, y = (i * 53) % 130; s += `<path class="drop" style="animation-delay:${(-(i * 0.137) % 1).toFixed(2)}s;animation-duration:${(0.75 + (i % 5) * 0.09).toFixed(2)}s" d="M${x} ${y} l-3 11"/>`; }
+    s = `<rect x="20" y="20" width="184" height="134" fill="#5f6b86" opacity=".3"/><g stroke="#e8f0f6" stroke-width=".8" stroke-linecap="round" opacity=".62">${s}</g><g fill="#fff" opacity=".45">${[[40, 70], [58, 110], [84, 84], [96, 128], [130, 66], [150, 104], [176, 78], [188, 122], [70, 48], [142, 136]].map(([x, y], i) => `<path class="bead" style="animation-delay:${i * -1.3}s" d="M${x} ${y} q1.5 2.6 0 3.8 q-1.5 -1.2 0 -3.8z"/>`).join('')}</g>`; }
+  els.rain.innerHTML = s; els.clouds.style.display = on ? 'none' : '';
 }
 async function tearCalendar() {
   cue('calendar');
@@ -723,16 +777,18 @@ function drawJars(decks) {
 }
 let lastDay = null, lastPhase = null, lastChapter = null;
 /* A still, neutral portrait of a regular (head and shoulders) for the family album. */
-function portrait(L) {
+function portrait(L, who = {}) {
   const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  const p = makePuppet(L, host, 1);
-  p.blink = 1; p.happy = 0.35; p.talk = 0; renderPuppet(p);
-  return `<svg viewBox="-36 -128 72 84" aria-hidden="true">${p.g.innerHTML}</svg>`;
+  const p = makePuppet(L, host, 1, MC.Wear.pick({...who, look:L}));
+  p.blink = 1; p.happy = 0; p.talk = 0; renderPuppet(p);
+  /* Leave room for a tall hat or a bun, and come in closer when there's neither. */
+  const top = ['top', 'capotain', 'felt'].includes(L.hat) ? -164 : L.hat && L.hat !== 'none' && L.hat !== 'headband' || L.hairStyle === 'bun' ? -138 : -124, h = -36 - top, w = h * 0.86;
+  return `<svg viewBox="${(-w / 2).toFixed(1)} ${top} ${w.toFixed(1)} ${h}" aria-hidden="true">${p.g.innerHTML}</svg>`;
 }
 const Scene = {
   mount(host) {
     root = host; host.innerHTML = stageSVG(); svgEl = host.querySelector('svg');
-    for (const id of ['jars','souv','calMon','calDay','treat','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
+    for (const id of ['paperDefs','wains','pnls','stars','sunGlow','moon','clouds','rain','sign','beams','nightWall','nightFront','cone','fairy','wares','keeps','jars','souv','calMon','calDay','treat','skyTop','skyBot','sun','bld','front','roadDeco','balloons','road','curb','walk','lampGlow','signTxt','bunting','walkers','cars','cust','owl','owlCounter','motes','bell','memFrame','memArt','memFlash','calPage','calFall']) els[id] = svgEl.querySelector('#' + id);
     const q = c => els.owl.querySelector(c);
     owl.el = {root:q('.oRoot'), head:q('.oHead'), eyes:q('.oEyes'), shut:q('.oShut'), wl:q('.oWingL'), wr:q('.oWingR'), zz:q('.oZz'), beak:q('.oBeak')};
     requestAnimationFrame(frame);
@@ -749,11 +805,13 @@ const Scene = {
       if (k !== lastDayMark) { lastDayMark = k; els.calMon.textContent = sd ? sd.month : 'JUNE'; els.calDay.textContent = sd ? sd.day : '12'; els.treat.innerHTML = sd ? TREAT[sd.thing] || '' : ''; } }
     { const E = MC.rules.ERA(), endless = MC.rules.endlessOn(), key = E.ch + (endless ? 'e' : '');
       if (key !== lastChapter) { lastChapter = key; setScene(E.scene, E.hats, endless ? 11 : E.ch); } }
+    setWeather(S);
     let t = 0.04, open = false, c = null;
     if (S.phase === 'shop') { t = 0.05 + 0.85 * S.shop.ci / S.shop.queue.length; open = true; c = S.shop.cur; }
     if (S.phase === 'closed') t = 0.92;
     if (S.phase === 'market') t = 1;
-    setTime(t, open);
+    setTime(t, open); drawCase(S); drawKeeps(S);
+    if (MC.Music) MC.Music.setNight(S.phase === 'closed' || S.phase === 'market');
     setEvent(S.phase === 'prep' || S.phase === 'shop' ? S.event : null);
     owl.mode = S.phase === 'closed' || S.phase === 'market' || MC.rules.endlessOn() ? 'doze' : 'awake';
     if (S.arch) lightMemory(MC.rules.endlessOn() ? 4 : S.arch.given.length - (Scene.pendingMemory ? 1 : 0));
@@ -767,6 +825,8 @@ const Scene = {
   ready() { return queue; }
 };
 Scene.portrait = portrait;
+/* The Archivist's face, for letters and beside her words. */
+Scene.owlFace = () => `<svg viewBox="-38 -110 76 88" aria-hidden="true">${owlSVG().replace(/<g class="oZz"[\s\S]*?<\/g>/, '')}</svg>`;
 MC.Scene = Scene;
 /* Shared drawing helpers for the art files (used when they draw, after this file has loaded). */
 ART.lib = {shade, mix, crowdRow, winLights, HORSE, SPARK, part:(cls, i, lit) => `${cls} ${cls}${i}${lit >= i ? ' on' : ''}`};

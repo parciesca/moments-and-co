@@ -20,7 +20,7 @@ async def main():
         ch = await pg.evaluate("() => MC.rules.S.chapter")
         await pg.click('#modal [data-a=close]'); await pg.wait_for_timeout(300)
         # the Quill
-        await pg.evaluate("() => { const R = MC.rules; R.jumpTo(4); R.S.perks.push('quill'); R.S.modal = null; R.save(); }")
+        await pg.evaluate("() => { const R = MC.rules; R.jumpTo(4); R.S.perks.push('quill'); R.S.equipped = ['quill']; R.S.modal = null; R.save(); }")
         await pg.reload(); await pg.wait_for_timeout(500)
         await pg.click('[data-a=quillpick]'); await pg.wait_for_timeout(300)
         await pg.click('#modal [data-a=quill] >> nth=3'); await pg.wait_for_timeout(300)

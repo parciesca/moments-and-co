@@ -3,7 +3,16 @@
 const MC = window.MC, R = MC.rules, Scene = MC.Scene, {DECKS, HINTS, MERCHANT} = MC, DK = R.DK, FX = R.FX;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
+/* Curly quotes and apostrophes for everything on screen. Works on the finished HTML, touching only the words
+   between tags; save codes (in a textarea) are left alone. */
+const curl = t => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+  .replace(/^'(?=(s|t|d|m|re|ll|ve)\b)/, '’').replace(/^"(?=[\s.,!?;:)]|$)/, '”')
+  .replace(/(^|[\s(\[“‘—–])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[“—–])'/g, '$1‘').replace(/'/g, '’');
+const smart = html => html.split(/(<textarea[\s\S]*?<\/textarea>)/).map((part, i) => i % 2 ? part : part.replace(/(^|>)([^<]+)/g, (m, a, t) => a + curl(t))).join('');
+const Pics = MC.Pics, pic = (f, cls = '') => `<span class="picw ${cls}">${Pics.svg(f)}</span>`;
+const pennant = '<svg class="pen" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0H10L5 12Z"/></svg>';
 const glass = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h8M3 13h8M4 1c0 4 6 4 6 6s-6 2-6 6M10 1c0 4-6 4-6 6s6 2 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+let moodKey = [null, 0, false];
 let S, talkKey = null, holdMemory = false, confirmReset = false, confirmJump = null;
 /* Test tools (jump to any chapter) are hidden from players. Tap the menu's title five times to show
    or hide them on this device, or open the game with ?test in its address. */
@@ -27,7 +36,7 @@ const TEST_KEY = 'moments-and-co-testmode';
 let testMode = false, titleTaps = 0, titleTapAt = 0;
 try { if (/[?&]test\b/.test(location.search)) localStorage.setItem(TEST_KEY, '1'); testMode = localStorage.getItem(TEST_KEY) === '1'; } catch (e) {}
 function setTestMode(on) { testMode = on; try { on ? localStorage.setItem(TEST_KEY, '1') : localStorage.removeItem(TEST_KEY); } catch (e) {} }
-let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, lastModal = null, albumCh = 1, famRid = null;
+let codeText = '', codeMsg = '', codeDraft = '', codeCheck = null, collOpen = null, archAsk = null, lastModal = null, albumCh = 1, famRid = null;
 const canShare = typeof navigator.share === 'function';
 
 /* The view follows the story on small screens: the stage when something happens,
@@ -84,25 +93,42 @@ function revealRequest(c) {
 const yrHTML = y => y < 0 ? `${-y}<small class="bce"> BCE</small>` : `${y}`;
 function card(id, o = {}) {
   const f = FX[id], d = DK[f.deck], b = R.shine(id);
-  const cls = `card${o.sel ? ' sel' : ''}${o.sold ? ' sold' : ''}${o.lit ? ' lit' : ''}`;
-  const fit = o.street && R.fitsStreet(f) ? `<i class="fit" style="--ev:${S.event.color}" title="Fits today's street"></i>` : '';
+  const street = o.street && R.fitsStreet(f), cls = `card${o.sel ? ' sel' : ''}${o.sold ? ' sold' : ''}${o.lit ? ' lit' : ''}${o.cls ? ' ' + o.cls : ''}`;
+  const fit = street ? `<i class="fit" style="--ev:${S.event.color}" title="Fits today's street">${pennant}</i>` : '';
   const tags = f.tags.length ? `<span class="tg">${f.tags.map(esc).join(' · ')}</span>` : '';
-  const inner = `<span class="yr">${yrHTML(f.year)}</span><span class="nm">${esc(f.name)}</span>${tags}<span class="meta">${esc(d.short)} · ${esc(f.region)}</span>${fit}
-    ${o.sold ? '<span class="stamp">Sold</span>' : b ? `<span class="bright" title="This echo has grown brighter">+${b}</span>` : ''}${o.sealed ? '<span class="wax" title="Under the Wax Seal"></span>' : ''}${o.landmark ? '<span class="landmark">Landmark</span>' : ''}`;
+  const inner = `<span class="yr${f.year <= -1000 ? ' long' : f.year <= -100 ? ' mid' : ''}">${yrHTML(f.year)}</span>${pic(f)}${o.landmark ? '<span class="landmark">Landmark</span>' : ''}<span class="nm">${esc(f.name)}</span>${tags}<span class="meta">${esc(d.short)} · ${esc(f.region)}</span>${fit}
+    ${o.sold ? '<span class="stamp">Sold</span>' : b ? `<span class="bright" title="This echo has grown brighter">+${b}</span>` : ''}${o.sealed ? '<span class="wax" title="Under the Wax Seal"></span>' : ''}`;
   if (o.action) return `<button type="button" class="${cls}" style="--dc:${d.color}" data-a="${o.action}" data-v="${esc(o.arg)}" aria-pressed="${!!o.sel}" aria-label="${esc(`${f.name}, ${R.yr(f.year)}, ${f.region}, ${d.short}${o.sold ? ', sold' : ''}`)}">${inner}</button>`;
-  return `<div class="${cls}" style="--dc:${d.color}">${inner}</div>`;
+  return `<div class="${cls}" style="--dc:${d.color}${o.delay != null ? `;animation-delay:${o.delay}s` : ''}">${inner}</div>`;
 }
+/* The hours count up (or down) to their new total instead of jumping. */
+let shownHours = null, hoursRun = 0;
+function countHours() {
+  const to = S.hours, id = ++hoursRun, el = () => $('hrs');
+  if (shownHours === null || RM || shownHours === to) { shownHours = to; if (el()) el().textContent = to; return; }
+  const from = shownHours, up = to > from, t0 = performance.now() + (S.phase === 'shop' && up ? 650 : 60), ms = Math.min(900, 320 + Math.abs(to - from) * 22);
+  if (el()) el().textContent = from;
+  (function step(now) {
+    if (id !== hoursRun) return;
+    const u = Math.max(0, Math.min(1, (now - t0) / ms)); shownHours = Math.round(from + (to - from) * (1 - (1 - u) ** 2));
+    const e = el(); if (e) { e.textContent = shownHours; if (u > 0 && u < 1) e.closest('.pill').classList.add(up ? 'gain' : 'spend'); }
+    if (u < 1) requestAnimationFrame(step); else if (e) setTimeout(() => { const q = el(); if (q && id === hoursRun) q.closest('.pill').classList.remove('gain', 'spend'); }, 260);
+  })(performance.now());
+}
+let dotsOn = null;
 function renderTop() {
-  const g = R.ERA().goal, dots = Array.from({length:g.n}, (_, i) => `<i class="${i < S.arch.given.length ? 'on' : ''}"></i>`).join('');
+  const g = R.ERA().goal, dots = Array.from({length:g.n}, (_, i) => `<i class="${i < S.arch.given.length ? 'on' : ''}${dotsOn !== null && i >= dotsOn && i < S.arch.given.length ? ' new' : ''}"></i>`).join('');
+  dotsOn = S.arch.given.length;
   const endless = R.endlessOn();
   $('top').innerHTML = `<div class="brand"><span class="title">Moments &amp; Co.</span><span class="sub">${endless ? 'Every era' : `Chapter ${S.chapter}`} · Day ${S.day}</span></div>
-   <div class="stats"><span class="pill" title="Hours">${glass}<b>${S.hours}</b></span>
+   <div class="stats"><span class="pill" title="Hours">${glass}<b id="hrs">${shownHours === null ? S.hours : shownHours}</b></span>
    ${endless ? '' : `<span class="pill" title="Memory: echoes from ${esc(R.goalLabel())} given to the Archivist"><span class="dots">${dots}</span></span>`}
    <button type="button" class="pill btnpill" data-a="menu" aria-label="Menu">Menu</button></div>`;
+  countHours();
 }
 function renderPrep() {
   const ev = S.event, xn = S.alloc.X || 0, xpool = S.drawOrder.X.length, peek = R.has('peek') && !S.peekUsed;
-  const row = (k, name, sub, n, max, color) => `<div class="deckrow" style="--dc:${color}"><span class="sw"></span>
+  const row = (k, name, sub, n, max, color) => `<div class="deckrow" style="--dc:${color}">${k === 'X' ? `<span class="picw shelf">${pennant}</span>` : `<span class="picw shelf">${Pics.svg(Pics.shelf(k))}</span>`}
      <div><div class="dn">${esc(name)}</div><div class="dc">${sub}${peek && max ? ` · <button type="button" class="linkbtn" data-a="peek" data-v="${k}">Peek</button>` : ''}</div></div>
      <div class="stepper"><button type="button" class="round" data-a="dec" data-v="${k}" ${n ? '' : 'disabled'} aria-label="One fewer from ${esc(name)}">−</button><b aria-live="polite">${n}</b><button type="button" class="round" data-a="inc" data-v="${k}" ${R.allocSum() < S.slots && n < max ? '' : 'disabled'} aria-label="One more from ${esc(name)}">+</button></div></div>`;
   const rows = row('X', 'Window display', `Only wares that fit today's street · ${xpool} fit`, xn, xpool, ev.color) +
@@ -121,17 +147,20 @@ function renderPrep() {
   const ledger = S.finale === 'seen' && !S.ending ? `<div class="onward"><b>The ledger is still open.</b><p>Buy your history back for ${S.historyPrice} hours, or keep the shop open for whoever comes next.</p><button type="button" class="btn pri" data-a="choice">Open the ledger</button></div>` : '';
   const through = R.endlessOn() ? `<p class="also">Through the window today: ${esc(R.ERA().label)}.</p>` : '';
   return `<section class="sheet">${onward}${ledger}<h2>Good morning</h2>${counter()}${spyglass()}
-   <div class="street" style="--ev:${ev.color}"><b>On the street: ${esc(ev.name)}</b>${through}<p>${esc(ev.desc)} Wares that fit earn 2 extra hours.</p>${expect.length ? `<p class="also">Expected today</p><ul>${expect.join('')}</ul>` : ''}</div>
+   <div class="street" style="--ev:${ev.color}"><b>On the street: ${esc(ev.name)}</b>${through}<p>${esc(ev.desc)} Wares that fit fly this flag ${pennant} and earn 2 extra hours.</p>${expect.length ? `<p class="also">Expected today</p><ul>${expect.join('')}</ul>` : ''}</div>
    ${tip}${nudge}<h3>Fill your stall</h3><p class="lead">Choose how many of your ${S.slots} slots come from each shelf. You'll see what you drew when you open.</p>${quill}
    <div class="panel">${rows}<div class="slots" aria-label="${R.allocSum()} of ${S.slots} slots set">${slots.join('')}<em>${R.allocSum()} of ${S.slots}</em></div></div>${peeked}</section>`;
 }
 function renderShop() {
   const sh = S.shop, c = sh.cur, needs = !c.done && c.type !== 'browser' && c.type !== 'back';
-  const badge = c.type === 'regular' ? `<span class="badge">${esc(R.REGS()[c.rid].role)} · ${S.regs[c.rid]}/${R.REGS()[c.rid].steps.length}</span>`
+  const badge = c.type === 'regular' ? `<span class="badge">${esc(R.REGS()[c.rid].role.replace(/^The /, ''))} · ${S.regs[c.rid]}/${R.REGS()[c.rid].steps.length}</span>`
     : c.type === 'trader' ? `<span class="badge">${MERCHANT.role}</span>` : c.type === 'back' ? '<span class="badge">Back to say thanks</span>' : c.type === 'archivist' ? `<span class="badge glow">Memory ${S.arch.given.length}/${R.ERA().goal.n}</span>` : '';
   const fresh = talkKey !== c.key; talkKey = c.key;
+  /* The small portrait nods when a sale lands and shakes its head at a near miss. */
+  const mood = c.key !== moodKey[0] || c.tries === moodKey[1] && c.done === moodKey[2] ? '' : c.done && (c.pay || c.sold != null) ? ' yes' : c.tries > moodKey[1] ? ' no' : '';
+  moodKey = [c.key, c.tries, c.done];
   const mem = c.memLine ? `<div class="memline"><span>A memory stirs</span>${esc(c.memLine)}</div>` : '';
-  const talk = `<section class="talk${fresh ? ` fresh${c.type === 'archivist' ? ' owlturn' : ''}` : ''}" aria-live="polite"><div class="who"><b>${esc(c.name)}</b><span>${esc(c.from)}</span>${badge}</div>
+  const talk = `<section class="talk${fresh ? ` fresh${c.type === 'archivist' ? ' owlturn' : ''}` : ''}" aria-live="polite"><div class="who"><span class="face${mood}" aria-hidden="true">${c.type === 'archivist' ? Scene.owlFace() : Scene.portrait(c.look, {rid:c.rid, ch:R.ERA().ch, from:c.from, merchant:c.type === 'trader'})}</span><span class="wn"><b>${esc(c.name)}</b>${badge}</span><span class="wf">${esc(c.from)}</span></div>
     <p class="say">${esc(c.line || R.speech(c))}</p>
     ${c.type === 'trader' && !c.done ? (c.offers ? `<div class="offer two">${c.offers.map(id => card(id, {action:'pickoffer', arg:id, sel:c.offer === id})).join('')}</div>` : `<div class="offer">${card(c.offer)}</div>`) : ''}
     ${c.type === 'back' ? `<div class="offer">${card(c.echo)}</div>` : ''}
@@ -140,14 +169,14 @@ function renderShop() {
   const d = S.detail && FX[S.detail];
   const di = S.detailIdx, canSeal = R.has('seal') && di != null && sh.stall[di] && !sh.stall[di].sold && sh.stall[di].id === S.detail;
   const canWatch = R.has('watch') && !S.watchUsed && S.detailIdx != null && sh.stall[S.detailIdx] && !sh.stall[S.detailIdx].sold && sh.stall[S.detailIdx].id === S.detail;
-  const detail = d ? `<div class="detail"><b>${esc(d.name)}, ${R.yr(d.year)}.</b> ${esc(d.blurb)}${d.src ? ` <a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}${canWatch ? `<div><button type="button" class="linkbtn" data-a="redraw" data-v="${S.detailIdx}">Wind the Pocket Watch: swap this ware for another</button></div>` : ''}${canSeal ? `<div><button type="button" class="linkbtn" data-a="seal" data-v="${di}">${sh.sealed === di ? 'Break the Wax Seal' : 'Press the Wax Seal: browsers will leave this one'}</button></div>` : ''}</div>` : '';
+  const detail = d ? `<div class="detail" style="--dc:${DK[d.deck].color}">${pic(d, 'big')}<div><b>${esc(d.name)}, ${R.yr(d.year)}.</b> ${esc(d.blurb)}${d.src ? ` <a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}${canWatch ? `<div><button type="button" class="linkbtn" data-a="redraw" data-v="${S.detailIdx}">Wind the Pocket Watch: swap this ware for another</button></div>` : ''}${canSeal ? `<div><button type="button" class="linkbtn" data-a="seal" data-v="${di}">${sh.sealed === di ? 'Break the Wax Seal' : 'Press the Wax Seal: browsers will leave this one'}</button></div>` : ''}</div></div>` : '';
   const glow = S.lampFor === sh.ci && !c.done && c.spec ? R.buildReq(c.spec) : null;
   const grid = sh.stall.map((w, i) => card(w.id, {action:'sel', arg:i, sel:c.sel === i, sold:w.sold, sealed:R.has('seal') && sh.sealed === i && !w.sold, lit:c.bought === i || c.sold === i || (glow && !w.sold && glow.test(FX[w.id])), street:true})).join('');
   const lamp = (R.has('lamp') && !S.lampUsed && !c.done && c.spec ? ' <button type="button" class="linkbtn" data-a="lamp">Light the gas lamp</button>' : '')
     + (R.has('bronze') && !S.coinUsed && !c.done && c.type !== 'trader' && c.type !== 'back' ? ' <button type="button" class="linkbtn" data-a="haggle">Flip the Bronze Coin</button>' : '')
     + (R.has('bronze') && S.coinFor === sh.ci && !c.done ? ' <b class="coinon">The Bronze Coin is spinning: this sale pays double.</b>' : '');
-  const sealTip = R.has('seal') && sh.sealed == null && !S.detail ? ' Tap a ware to press the Wax Seal on it.' : '';
-  return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? (c.offers ? 'Tap the fragment you want, then a ware to give for it.' : 'Tap a ware to offer in trade.') : 'Tap a ware, then Offer.') : 'Tap any ware to read about it.'}${sealTip}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
+  const sealTip = R.has('seal') && sh.sealed == null && !S.detail;
+  return `${talk}<section class="sheet"><p class="lead">${needs ? (c.type === 'trader' ? (c.offers ? 'Tap the fragment you want, then a ware to give for it.' : 'Tap a ware to offer in trade.') : `Tap a ware, then Offer${sealTip ? ', or press the Wax Seal on it' : ''}.`) : `Tap any ware to read about it${sealTip ? ', or to press the Wax Seal on it' : ''}.`}${lamp}</p>${detail}<div class="stall">${grid}</div></section>`;
 }
 /* The Spyglass: the day's first two shoppers, seen while the stall is still being set. */
 function spyglass() {
@@ -163,23 +192,23 @@ function counter() {
   if (!S.perks.length) return '';
   const P = R.PERKS(), pick = R.choosing(), n = R.perkSlots(), full = S.equipped.length >= n;
   const chips = S.perks.map(p => { const k = P[p], on = R.has(p), short = (k && (k.short || SHORT[p])) || '';
-    const body = `<b>${esc(k ? k.name : p)}</b><span>${esc(short)}</span>`;
+    const body = `${MC.Room.keepIcon(p)}<b>${esc(k ? k.name : p)}</b><span>${esc(short)}</span>`;
     return pick ? `<button type="button" class="keep${on ? ' on' : ''}" data-a="equip" data-v="${p}" aria-pressed="${on}" ${!on && full ? 'disabled' : ''}>${body}</button>` : `<div class="keep on">${body}</div>`; }).join('');
   const lead = pick ? (full ? `Your counter holds ${n} keepsakes. Tap one to put it away, then choose another.` : `Choose ${n - S.equipped.length} more to bring today.`) : 'Your keepsakes are all on the counter today.';
   return `<div class="counter"><h3>On the counter</h3><p class="dc">${lead}</p><div class="keeps">${chips}</div></div>`;
 }
 function renderMarket() {
-  const singles = S.market.singles.map(id => `<div class="mk">${S.market.hint === id ? '<span class="owlpick">The Archivist left this for you</span>' : ''}${card(id)}<button type="button" class="btn sm" data-a="buy1" data-v="${id}" ${S.hours < R.price(FX[id].value) ? 'disabled' : ''}>${R.price(FX[id].value)} hours</button></div>`).join('');
+  const singles = S.market.singles.map(id => `<div class="mk">${S.market.hint === id ? '<span class="owlpick">The Archivist&#39;s pick</span>' : ''}${card(id)}<button type="button" class="btn sm" data-a="buy1" data-v="${id}" ${S.hours < R.price(FX[id].value) ? 'disabled' : ''}>${glass}${R.price(FX[id].value)} hours</button></div>`).join('');
   const packs = R.unlocked().map(d => { const left = R.unowned().filter(f => f.deck === d.id).length;
-    return `<div class="packrow" style="--dc:${d.color}"><div><b>${esc(d.short)} pack</b><span>3 random fragments${R.since('landmarkPacks') ? ', one a landmark' : ''} · ${left} left to find</span></div><button type="button" class="btn sm" data-a="pack" data-v="${d.id}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${R.packPrice()} hours</button></div>`; }).join('');
+    return `<div class="packrow" style="--dc:${d.color}"><span class="picw shelf">${Pics.svg(Pics.shelf(d.id))}</span><div><b>${esc(d.short)} pack</b><span>${left} left to find</span></div><button type="button" class="btn sm" data-a="pack" data-v="${d.id}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${glass}${R.packPrice()} hours</button></div>`; }).join('');
   const eras = S.chapter >= 4 ? Array.from({length:S.chapter}, (_, k) => S.chapter - k).map(n => { const left = R.eraPackPool(n).length;
-    return `<div class="packrow" style="--dc:var(--plum)"><div><b>${esc(R.eraLabel(n))} pack</b><span>3 random fragments from that era · ${left} left to find</span></div><button type="button" class="btn sm" data-a="era" data-v="${n}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${R.packPrice()} hours</button></div>`; }).join('') : '';
+    return `<div class="packrow" style="--dc:var(--plum)"><span class="picw shelf">${Pics.svg('hourglass')}</span><div><b>${esc(R.eraLabel(n))} pack</b><span>${left} left to find</span></div><button type="button" class="btn sm" data-a="era" data-v="${n}" ${S.hours < R.packPrice() || !left ? 'disabled' : ''}>${glass}${R.packPrice()} hours</button></div>`; }).join('') : '';
   const sp = R.SLOT_PRICES[S.slotsBought];
   const nudge = S.codeNudge ? `<div class="onward"><b>A memory came back today.</b><p>A good moment to keep a save code somewhere safe, like Notes or an email to yourself.</p><button type="button" class="btn pri" data-a="code">Get my save code</button></div>` : '';
   return `<section class="sheet">${nudge}<h2>The evening market</h2><p class="lead">Spend your hours on new fragments. They join your shelves for tomorrow.</p>
    <div class="mkgrid">${singles || '<p class="lead">You have collected every fragment in this era!</p>'}</div>${R.has('astrolabe') && !S.astroUsed && R.unowned().length > S.market.singles.length ? '<p class="lead"><button type="button" class="linkbtn" data-a="astro">Turn the Astrolabe: a fresh set of fragments, free</button></p>' : ''}
-   <h3>Sealed packs</h3><div class="packs">${packs}</div>${eras ? `<h3>Era packs</h3><div class="packs">${eras}</div>` : ''}
-   <h3>A bigger stall</h3><div class="packrow" style="--dc:var(--brass)"><div><b>${S.slots} slots</b><span>${sp !== undefined ? 'Add one more slot' : 'Your stall is as big as it gets'}</span></div>${sp !== undefined ? `<button type="button" class="btn sm" data-a="slot" ${S.hours < sp ? 'disabled' : ''}>${sp} hours</button>` : ''}</div></section>`;
+   <h3>Sealed packs</h3><p class="lead">Three random fragments from one shelf${R.since('landmarkPacks') ? ', one of them a landmark' : ''}.</p><div class="packs">${packs}</div>${eras ? `<h3>Era packs</h3><p class="lead">Three random fragments from one era.</p><div class="packs">${eras}</div>` : ''}
+   <h3>A bigger stall</h3><div class="packrow" style="--dc:var(--brass)"><span class="picw shelf">${Pics.svg('crate')}</span><div><b>${S.slots} slots</b><span>${sp !== undefined ? 'Add one more slot' : 'Your stall is as big as it gets'}</span></div>${sp !== undefined ? `<button type="button" class="btn sm" data-a="slot" ${S.hours < sp ? 'disabled' : ''}>${glass}${sp} hours</button>` : ''}</div></section>`;
 }
 function renderBar() {
   let h = '';
@@ -193,26 +222,27 @@ function renderBar() {
     else if (c.type === 'trader') h = `${msg}<button type="button" class="btn" data-a="decline">No thanks</button><button type="button" class="btn pri" data-a="swap" ${c.sel === null ? 'disabled' : ''}>Swap</button>`;
     else h = `${msg}<button type="button" class="btn" data-a="decline">Nothing today</button><button type="button" class="btn pri" data-a="offer" ${c.sel === null ? 'disabled' : ''}>Offer</button>`;
   } else if (S.phase === 'market') h = `<span class="msg">${S.hours} hours to spend</span><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="morning">Open tomorrow</button>`;
-  $('bar').innerHTML = `<div class="in">${h}</div>`;
+  $('bar').innerHTML = smart(`${S.phase === 'shop' && S.shop ? `<i class="daybar" style="--p:${Math.min(98, Math.round(100 * (S.shop.ci + (S.shop.cur.done ? 1 : 0.4)) / S.shop.queue.length))}%"></i>` : ''}<div class="in">${h}</div>`);
 }
-const letter = (title, body, buttons, cls = '') => `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="letter ${cls}"><h3>${esc(title)}</h3>${body}<div class="row">${buttons}</div></div></div>`;
-const HOWTO = `<ul><li>Each morning, choose how many stall slots to fill from each shelf.</li>
- <li>Customers browse, ask for something specific, or offer trades. Every ware shows its year, region and theme, so you never need to know the history. It just helps.</li>
- <li>Check the street. A parade or a science fair tilts what people ask for, and wares that fit sell for 2 extra hours.</li>
- <li>A sale only sells the echo. The fragment is back on its shelf by morning.</li>
- <li>In the evening market, spend your hours on new fragments.</li></ul>`;
+const letter = (title, body, buttons, cls = '') => `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="letter ${cls}" tabindex="-1">${/\bfromowl\b/.test(cls) ? `<span class="owlface">${Scene.owlFace()}</span>` : ''}<h3>${esc(title)}</h3>${body}<div class="row">${buttons}</div></div></div>`;
+const how = (k, t) => `<li>${Pics.svg(k)}<span>${t}</span></li>`;
+const HOWTO = `<ul class="how">${how('crate', '<b>Each morning,</b> choose how many wares come from each shelf.')}
+ ${how('hands', '<b>Customers</b> browse, trade, or ask for something. Every ware shows its year, region and theme, so you never need to know the history. It just helps.')}
+ ${how('flag', '<b>Check the street.</b> A parade or a science fair tilts what people ask for, and wares that fit sell for 2 extra hours.')}
+ ${how('spark', '<b>A sale only sells the echo.</b> The fragment is back on its shelf by morning.')}
+ ${how('hourglass', '<b>In the evening market,</b> spend your hours on new fragments.')}</ul>`;
 function renderModal() {
   let h = '';
   const m = R.ERA().memory;
   if (S.modal === 'intro') h = letter("Hoo. You're awake.", `<p>You don't remember me. You don't remember much of anything, I expect. I'm the Archivist, and this is your shop: Moments &amp; Co.</p>
     <p>It sits outside of time. Travelers from every century stop in for echoes of history, and every so often one of those echoes turns out to be yours.</p>${HOWTO}
-    <p>I'll come down from my shelf each day for an echo from ${esc(R.goalLabel())}. Bring me ${R.ERA().goal.n}, and we'll wake your first memory.</p>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>');
+    <p>I'll come down from my shelf each day for an echo from ${esc(R.goalLabel())}. Bring me ${R.ERA().goal.n}, and we'll wake your first memory.</p>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>', 'fromowl');
   if (S.modal === 'memory') h = letter(m.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(m.title)}, ${esc(m.date)}">${Scene.memoryArt(S.chapter, 3, 'mm')}</svg></div>
     <p class="memdate">${esc(m.date)}</p>${m.lines.map((l, i) => `<p class="memory" style="animation-delay:${0.4 + i * 1.1}s">${esc(l)}</p>`).join('')}
-    ${m.perk ? `<div class="perkbox" style="animation-delay:${0.4 + m.lines.length * 1.1}s"><b>Keepsake found: ${esc(m.perkName)}.</b> ${esc(m.perkText)}${R.choosing() ? ' It goes on your counter tomorrow morning.' : ''}</div>` : ''}${m.souvenir ? `<p class="souvnote" style="animation-delay:${0.9 + m.lines.length * 1.1}s">It left something in your shop: ${esc(m.souvenir)}.</p>` : ''}<p class="dc">${esc(R.ERAS[S.chapter] || R.ERA().finale ? m.next : `That's as far back as the window goes for now. Keep trading in Chapter ${S.chapter} as long as you like.`)}</p>`, S.finale === 'ask' ? '<button type="button" class="btn pri" data-a="finale">Hoo?</button>' : '<button type="button" class="btn pri" data-a="close">Back to the counter</button>', 'memletter');
+    ${m.perk ? `<div class="perkbox" style="animation-delay:${0.4 + m.lines.length * 1.1}s">${MC.Room.keepIcon(m.perk)}<b>Keepsake found: ${esc(m.perkName)}.</b> ${esc(m.perkText)}${R.choosing() ? ' It goes on your counter tomorrow morning.' : ''}</div>` : ''}${m.souvenir ? `<p class="souvnote" style="animation-delay:${0.9 + m.lines.length * 1.1}s">It left something in your shop: ${esc(m.souvenir)}.</p>` : ''}<p class="dc">${esc(R.ERAS[S.chapter] || R.ERA().finale ? m.next : `That's as far back as the window goes for now. Keep trading in Chapter ${S.chapter} as long as you like.`)}</p>`, S.finale === 'ask' ? '<button type="button" class="btn pri" data-a="finale">Hoo?</button>' : '<button type="button" class="btn pri" data-a="close">Back to the counter</button>', 'memletter');
   /* The finale: the owl's last ask, the first market, the choice, the counter, the credits. */
   const F = R.ERAS[R.ERAS.length - 1].finaleMemory;
-  if (S.modal === 'finale') h = letter('Hoo.', `<p>That was the last of my echoes. But you saw it too, on that old tablet: there is one more memory, older than Babylon, older than anything I could fetch for you.</p><p>I can't bring this one to you. Close your eyes, and go and look.</p>`, '<button type="button" class="btn pri" data-a="uruk">Close your eyes</button>');
+  if (S.modal === 'finale') h = letter('Hoo.', `<p>That was the last of my echoes. But you saw it too, on that old tablet: there is one more memory, older than Babylon, older than anything I could fetch for you.</p><p>I can't bring this one to you. Close your eyes, and go and look.</p>`, '<button type="button" class="btn pri" data-a="uruk">Close your eyes</button>', 'fromowl');
   if (S.modal === 'uruk' && F) h = letter(F.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(F.title)}, ${esc(F.date)}">${Scene.memoryArt(11, 4, 'mm')}</svg></div>
     <p class="memdate">${esc(F.date)}</p>${F.lines.map((l, i) => `<p class="memory" style="animation-delay:${0.4 + i * 1.4}s">${esc(l)}</p>`).join('')}
     <div class="perkbox" style="animation-delay:${0.4 + F.lines.length * 1.4}s"><b>The Clay Tablet.</b> Your first ledger. You've been keeping it ever since.</div>`, `<button type="button" class="btn pri" data-a="${S.finale === 'done' ? 'close' : 'choice'}">Open your eyes</button>`, 'memletter');
@@ -229,7 +259,8 @@ function renderModal() {
   if (S.modal === 'credits') h = letter('Moments & Co.', `<div class="credits"><p class="ded">For Kirsten.</p><p>Made with Claude.</p><p>Every fragment was checked against Wikipedia.</p><p class="dc">The shop stays open in every era. Thank you for keeping it.</p></div>`, '<button type="button" class="btn pri" data-a="close">Back to the shop</button>', 'memletter credletter');
   if (S.modal === 'summary') { const sh = S.shop;
     const br = sh.brightened.length ? `<p>Glowing brighter: ${sh.brightened.map(id => `<b>${esc(FX[id].name)}</b> (+${R.shine(id)})`).join(', ')}.</p>` : '';
-    h = letter(`Day ${S.day} is done`, `<p>${sh.soldOut ? 'You sold out before the last customers arrived. ' : ''}You sold ${sh.sales} ${sh.sales === 1 ? 'echo' : 'echoes'} and earned <b>${R.hrs(sh.earned)}</b>${sh.tips ? `, including ${R.hrs(sh.tips)} in tips` : ''}.${sh.street ? ` The ${esc(S.event.name)} added ${R.hrs(sh.street)}.` : ''}</p>${br}<p>Overnight, every echo drifts back to its shelf.</p>`, '<button type="button" class="btn pri" data-a="market">To the evening market</button>'); }
+    const soldNow = sh.stall.filter(w => w.sold);
+    h = letter(`Day ${S.day} is done`, `${soldNow.length ? `<div class="soldrow" aria-hidden="true">${soldNow.map((w, i) => `<span style="--dc:${DK[FX[w.id].deck].color};animation-delay:${0.15 + i * 0.09}s">${Pics.svg(FX[w.id])}</span>`).join('')}</div>` : ''}<p>${sh.soldOut ? 'You sold out before the last customers arrived. ' : ''}You sold ${sh.sales} ${sh.sales === 1 ? 'echo' : 'echoes'} and earned <b>${R.hrs(sh.earned)}</b>${sh.tips ? `, including ${R.hrs(sh.tips)} in tips` : ''}.${sh.street ? ` The ${esc(S.event.name)} added ${R.hrs(sh.street)}.` : ''}</p>${br}<p>Overnight, every echo drifts back to its shelf.</p>`, '<button type="button" class="btn pri" data-a="market">To the evening market</button>'); }
   if (S.modal === 'chapter') { const e = R.ERA();
     h = letter('The window has changed', `${e.arrive.map(t => `<p>${esc(t)}</p>`).join('')}
     <h4>New in Chapter ${S.chapter}</h4><ul>${DECKS.filter(d => d.ch === S.chapter).map(d => `<li>A new shelf: ${esc(d.name)}.</li>`).join('')}
@@ -238,13 +269,13 @@ function renderModal() {
     <h4>A welcome crate for your shelves</h4><div class="mkgrid">${(S.crate || []).map(id => card(id)).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Open the shutters</button>'); }
   if (S.modal === 'quill') h = letter('The Quill', `<p>Choose one fragment to put on today's stall. It takes one of your slots.</p>` +
     R.unlocked().map(d => `<h4 style="color:${ink(d.color)}">${esc(d.name)}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
-      `<div class="crow"><span class="y">${yrHTML(f.year)}</span><span>${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span><button type="button" class="btn sm" data-a="quill" data-v="${f.id}">Choose</button></div>`).join('')).join(''),
+      `<div class="crow" style="--dc:${d.color}">${pic(f)}<span><span class="y">${yrHTML(f.year)}</span> ${esc(f.name)}<small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></span><button type="button" class="btn sm" data-a="quill" data-v="${f.id}">Choose</button></div>`).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
-  if (S.modal === 'pack') h = letter('You opened a pack', `<div class="mkgrid">${S.packReveal.map(id => card(id, {landmark:id === S.packLandmark})).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Shelve them</button>');
-  if (S.modal === 'coll') h = letter('Your collection', `<p>${R.ownedAll().length} of ${R.LIVE().length} fragments. Archiving takes a fragment off its shelf so your draws stay focused. A shelf keeps at least 3.</p>` +
+  if (S.modal === 'pack') h = letter('You opened a pack', `<div class="mkgrid reveal">${S.packReveal.map((id, i) => card(id, {landmark:id === S.packLandmark, cls:id === S.packLandmark ? 'star' : '', delay:0.12 + i * 0.3})).join('')}</div>`, '<button type="button" class="btn pri" data-a="close">Shelve them</button>');
+  if (S.modal === 'coll') h = letter('Your collection', `<p>${R.ownedAll().length} of ${R.LIVE().length} fragments. Tap one to read its story.${S.phase === 'shop' ? '' : ' You can also archive a fragment there, to take it off its shelf and keep your draws focused.'}</p>` +
     R.unlocked().map(d => `<h4 style="color:${ink(d.color)}">${esc(d.name)} · ${S.owned[d.id].length}</h4>` + S.owned[d.id].map(id => FX[id]).sort((a, b) => a.year - b.year).map(f =>
-      `<div class="crow${collOpen === f.id ? ' open' : ''}"><span class="y">${yrHTML(f.year)}</span><button type="button" class="cname" data-a="cstory" data-v="${f.id}" aria-expanded="${collOpen === f.id}"><span class="cn">${esc(f.name)}</span><small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></button>${S.phase === 'shop' ? '' : `<button type="button" class="btn sm" data-a="arch" data-v="${f.id}" ${S.owned[d.id].length > 3 ? '' : 'disabled'}>Archive</button>`}</div>` +
-      (collOpen === f.id ? `<div class="cstory"><p>${esc(f.blurb)}</p>${S.soldCount[f.id] ? `<p class="dc">Its echo has sold ${S.soldCount[f.id] === 1 ? 'once' : `${S.soldCount[f.id]} times`}.</p>` : ''}${(hb => hb ? `<p class="heard"><q>${esc(hb.line)}</q> <span>${esc(hb.who)}, came back to tell you.</span></p>` : '')(R.heardOf(f.id))}${f.src ? `<a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}</div>` : '')).join('')).join(''),
+      `<div class="crow${collOpen === f.id ? ' open' : ''}" style="--dc:${d.color}">${pic(f)}<button type="button" class="cname" data-a="cstory" data-v="${f.id}" aria-expanded="${collOpen === f.id}"><span class="cn"><span class="y">${yrHTML(f.year)}</span> ${esc(f.name)}</span><small>${esc(f.region)}${f.tags.length ? ' · ' + esc(f.tags.join(', ')) : ''}</small></button>${R.shine(f.id) ? `<span class="glows" title="Its echo has grown brighter">+${R.shine(f.id)}</span>` : ''}</div>` +
+      (collOpen === f.id ? `<div class="cstory"><p>${esc(f.blurb)}</p>${S.soldCount[f.id] ? `<p class="dc">Its echo has sold ${S.soldCount[f.id] === 1 ? 'once' : `${S.soldCount[f.id]} times`}.</p>` : ''}${(hb => hb ? `<p class="heard"><q>${esc(hb.line)}</q> <span>${esc(hb.who)}, came back to tell you.</span></p>` : '')(R.heardOf(f.id))}${f.src ? `<a class="more" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.src.replace(/ /g, '_'))}" target="_blank" rel="noopener">Read more</a>` : ''}${S.phase === 'shop' ? '' : S.owned[d.id].length > 3 ? `<p class="archline"><button type="button" class="btn sm" data-a="arch" data-v="${f.id}">${archAsk === f.id ? 'Yes, archive it' : 'Archive'}</button>${archAsk === f.id ? '<span class="dc">It leaves this shelf. The market may bring it back.</span>' : ''}</p>` : '<p class="dc archline">A shelf keeps at least 3 fragments, so this one stays.</p>'}</div>` : '')).join('')).join(''),
     '<button type="button" class="btn pri" data-a="close">Close</button>');
   if (S.modal === 'welcome') {
     const e = R.ERA(), g = e.goal, P = R.PERKS(), endless = R.endlessOn();
@@ -254,7 +285,7 @@ function renderModal() {
       : `I'm still hoping for echoes from ${esc(R.goalLabel())}: ${S.arch.given.length} of ${g.n} so far.`;
     const keeps = S.perks.filter(p => R.has(p)).map(p => P[p] ? P[p].name : p);
     const counter = keeps.length ? ` On the counter: ${esc(keeps.length > 1 ? keeps.slice(0, -1).join(', ') + ' and ' + keeps[keeps.length - 1] : keeps[0])}.` : '';
-    h = letter('Welcome back', `<p>Hoo, there you are. ${where}</p><p>${want}${counter}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the shop</button>');
+    h = letter('Welcome back', `<p>Hoo, there you are. ${where}</p><p>${want}${counter}</p>`, '<button type="button" class="btn pri" data-a="close">Back to the shop</button>', 'fromowl');
   }
   /* The memory album: every memory found so far, the one coming back now, and empty frames for the rest. */
   if (S.modal === 'album') {
@@ -272,14 +303,14 @@ function renderModal() {
   if (S.modal === 'families') {
     const F = R.families();
     const rows = F.map(f => { const last = f.people[f.people.length - 1];
-      return `<button type="button" class="famrow" data-a="family" data-v="${f.rid}"><span class="fp">${Scene.portrait(last.look)}</span><span><b>The ${esc(plural(f.surname))}</b><small>${esc(plural(f.role.replace(/^The /, '')))} · ${f.people.length} of ${f.total} met</small></span></button>`; }).join('');
+      return `<button type="button" class="famrow" data-a="family" data-v="${f.rid}"><span class="fp">${Scene.portrait(last.look, {rid:f.rid, ch:last.ch})}</span><span><b>The ${esc(plural(f.surname))}</b><small>${esc(plural(f.role.replace(/^The /, '')))} · ${f.people.length} of ${f.total} met</small></span></button>`; }).join('');
     h = letter('The families', `<p>Each regular comes from a family you meet again and again, one generation further back each chapter.</p>${rows || '<p class="dc">The families you meet will gather here.</p>'}`, '<button type="button" class="btn pri" data-a="close">Close</button>');
   }
   if (S.modal === 'family') {
     const f = R.families().find(x => x.rid === famRid);
     if (!f) S.modal = 'families';
     else h = letter(`The ${plural(f.surname)}`, `<p class="dc">${esc(plural(f.role.replace(/^The /, '')))}, from today back through time.</p>` +
-      f.people.map(p => `<div class="anc"><span class="fp">${Scene.portrait(p.look)}</span><div><b>${esc(p.name)}</b><small>${esc(p.from)}</small>` +
+      f.people.map(p => `<div class="anc"><span class="fp">${Scene.portrait(p.look, {rid:f.rid, ch:p.ch})}</span><div><b>${esc(p.name)}</b><small>${esc(p.from)}</small>` +
         p.thanks.map(t => `<q>${esc(t)}</q>`).join('') + (p.hoping ? `<p class="hope">Still hoping: <q>${esc(p.hoping)}</q></p>` : '') +
         (!p.known ? `<p class="dc">You met in Chapter ${p.ch}.</p>` : '') + `</div></div>`).join('') +
       (f.people.length < f.total ? '<div class="anc yet">More of the family to meet, further back in time.</div>' : ''),
@@ -290,7 +321,7 @@ function renderModal() {
     h = letter(m.title, `<div class="memart"><svg viewBox="0 0 120 100" role="img" aria-label="${esc(m.title)}, ${esc(m.date)}">${Scene.memoryArt(albumCh, 3, 'mm')}</svg></div>
       <p class="memdate">${esc(m.date)}</p>${m.lines.map((l, i) => `<p class="memory" style="animation-delay:${0.4 + i * 0.9}s">${esc(l)}</p>`).join('')}
       ${m.perk ? `<p class="dc">This memory gave you ${esc(m.perkName)}.</p>` : ''}${m.souvenir && (albumCh < S.chapter || S.arch.done || R.endlessOn()) ? `<p class="dc">It left something in your shop: ${esc(m.souvenir)}.</p>` : ''}`,
-      '<button type="button" class="btn" data-a="albumopen">Back to the album</button><button type="button" class="btn pri" data-a="close">Close</button>');
+      '<button type="button" class="btn" data-a="albumopen">Back to the album</button><button type="button" class="btn pri" data-a="close">Close</button>', 'memletter');
   }
   if (S.modal === 'code') h = letter('Your save code', `<p>Copy this somewhere safe, like Notes or an email to yourself. Paste it into <b>Menu → Load a save code</b> on any phone or browser to pick up ${S.phase === 'market' ? "from tonight's market" : 'from this morning'}.</p>
     <textarea class="code" id="codeout" readonly rows="6" aria-label="Your save code">${esc(codeText || 'Writing it out…')}</textarea>${codeMsg ? `<p class="dc">${esc(codeMsg)}</p>` : ''}`,
@@ -301,27 +332,30 @@ function renderModal() {
     `<button type="button" class="btn" data-a="close">Cancel</button>${codeCheck && codeCheck.ok ? '<button type="button" class="btn pri" data-a="usecode">Yes, load it</button>' : '<button type="button" class="btn pri" data-a="readcode">Check the code</button>'}`);
   const snd = MC.Sound, SL = {off:'Off', soft:'Soft', normal:'Normal'};
   if (S.modal === 'menu') h = letter('Moments & Co.', `<p>Welcome to your shop. Your progress is saved in this browser; keep a save code somewhere safe too.</p>
-    <div class="jump"><button type="button" class="btn sm" data-a="albumopen">Your memories</button><button type="button" class="btn sm" data-a="families">The families</button></div>
+    <div class="jump two"><button type="button" class="btn sm" data-a="albumopen">Your memories</button><button type="button" class="btn sm" data-a="families">The families</button></div>
     <h4>Sound</h4><div class="jump seg" role="group" aria-label="Sound">${snd.LEVELS.map(l => `<button type="button" class="btn sm${snd.level === l ? ' on' : ''}" data-a="sound" data-v="${l}" aria-pressed="${snd.level === l}">${SL[l]}</button>`).join('')}</div>
-    <p class="dc">On an iPhone, the ring/silent switch mutes the game too.</p>
-    <h4>Text</h4><div class="jump seg" role="group" aria-label="Text size"><button type="button" class="btn sm${bigText ? '' : ' on'}" data-a="text" data-v="standard" aria-pressed="${!bigText}">Standard</button><button type="button" class="btn sm${bigText ? ' on' : ''}" data-a="text" data-v="larger" aria-pressed="${bigText}">Larger</button></div>
+    <h4>Music</h4><div class="jump seg" role="group" aria-label="Music">${MC.Music.LEVELS.map(l => `<button type="button" class="btn sm${MC.Music.level === l ? ' on' : ''}" data-a="music" data-v="${l}" aria-pressed="${MC.Music.level === l}">${SL[l]}</button>`).join('')}</div>
+    <p class="dc">${snd.level === 'off' ? 'Turn Sound on to hear the music.' : 'On an iPhone, the ring/silent switch mutes the game too.'}</p>
+    <h4>Text</h4><div class="jump two seg" role="group" aria-label="Text size"><button type="button" class="btn sm${bigText ? '' : ' on'}" data-a="text" data-v="standard" aria-pressed="${!bigText}">Standard</button><button type="button" class="btn sm${bigText ? ' on' : ''}" data-a="text" data-v="larger" aria-pressed="${bigText}">Larger</button></div>
     <h4>Save codes</h4><p class="dc">${R.canCode() ? 'Keep a copy of your shop as a block of text, and paste it back on any device.' : 'Save codes are ready each morning and at the evening market.'}</p>
-    <div class="jump"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
-    ${testMode ? `<div class="testtools"><h4>Test tools</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div><h4>Sound sampler</h4><p class="dc">Tap to hear each sound. Era music comes in the next round.</p><div class="sampler">${Object.keys(snd.CUES).map(k => `<button type="button" class="btn sm" data-a="hear" data-v="${k}" title="${esc(snd.CUES[k])}">${esc(snd.LABELS[k] || k)}</button>`).join('')}</div><div class="jump"><button type="button" class="btn sm" data-a="testoff">Hide test tools</button></div></div>` : ''}`,
+    <div class="jump two"><button type="button" class="btn sm" data-a="code" ${R.canCode() ? '' : 'disabled'}>Get my save code</button><button type="button" class="btn sm" data-a="codein">Load a save code</button></div><h4>How to play</h4>${HOWTO}
+    ${testMode ? `<div class="testtools"><h4>Test tools</h4><p class="dc">Start a new shop at the beginning of a chapter. This replaces your current progress.</p><div class="jump">${R.ERAS.map(e => e.ch).map(n => `<button type="button" class="btn sm" data-a="jump" data-v="${n}">${confirmJump === n ? 'Yes, start' : `Chapter ${n}`}</button>`).join('')}</div><h4>Sound sampler</h4><p class="dc">Tap to hear each sound.</p><div class="sampler">${Object.keys(snd.CUES).map(k => `<button type="button" class="btn sm" data-a="hear" data-v="${k}" title="${esc(snd.CUES[k])}">${esc(snd.LABELS[k] || k)}</button>`).join('')}</div><h4>Music sampler</h4><p class="dc">Tap one to start it, and again to stop. The Bell family’s tune grows from one note to the whole of it.</p><div class="sampler">${[...Object.keys(MC.Music.MOODS), 'credits'].map(k => `<button type="button" class="btn sm${MC.Music.sampling === k ? ' on' : ''}" data-a="hearmusic" data-v="${k}">${MC.Music.LABELS[k] || 'Credits song'}</button>`).join('')}</div><div class="jump"><button type="button" class="btn sm" data-a="testoff">Hide test tools</button></div></div>` : ''}`,
     `${S.finale === 'done' ? '<button type="button" class="btn" data-a="uruk">The first market</button><button type="button" class="btn" data-a="credits">Credits</button>' : ''}<button type="button" class="btn" data-a="reset">${confirmReset ? 'Yes, start over' : 'Start over'}</button><button type="button" class="btn" data-a="coll">Collection</button><button type="button" class="btn pri" data-a="close">Back</button>`);
   /* Redrawing the same letter keeps its scroll position and skips its opening animation. */
   const prev = document.querySelector('#modal .letter'), same = h && S.modal === lastModal, keep = same && prev ? prev.scrollTop : 0;
-  $('modal').innerHTML = h;
+  $('modal').innerHTML = smart(h);
   if (same) { const m = document.querySelector('#modal .modal'); if (m) m.classList.add('still'); const l = document.querySelector('#modal .letter'); if (l) l.scrollTop = keep; }
   lastModal = h ? S.modal : null;
   document.body.classList.toggle('locked', !!h);
-  if (h) { const b = document.querySelector('#modal .btn.pri'); if (b) b.focus({preventScroll:true}); }
+  if (h && !same) { const l = document.querySelector('#modal .letter'); if (l) l.focus({preventScroll:true}); }
 }
 function render() {
+  if (R.S.modal !== 'credits') MC.Music.credits(false);
+  if (R.S.modal !== 'menu') MC.Music.endSample();
   S = R.S;
   const before = talkKey;
   renderTop();
-  $('main').innerHTML = S.phase === 'prep' ? renderPrep() : S.phase === 'market' ? renderMarket() : S.phase === 'shop' || S.phase === 'closed' ? renderShop() : '';
+  $('main').innerHTML = smart(S.phase === 'prep' ? renderPrep() : S.phase === 'market' ? renderMarket() : S.phase === 'shop' || S.phase === 'closed' ? renderShop() : '');
   renderBar(); renderModal(); R.save();
   Scene.sync(S);
   if (S.phase === 'shop' && S.shop && S.shop.cur && talkKey !== before) revealRequest(S.shop.cur);
@@ -332,10 +366,10 @@ function follow(out) {
   else if (out.kind === 'miss') showWhole(talk && (talk.querySelector('.note') || talk.querySelector('.reply')));
   else if (['sold', 'swapped', 'gaveup', 'declined', 'heard'].includes(out.kind)) frame(talk, talk);
 }
-const CUE_FOR = {heard:'tip', sold:'sold', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select', sealed:'seal', unsealed:'select', haggle:'haggle'};
+const CUE_FOR = {heard:'tip', miss:'miss', gaveup:'declined', declined:'declined', swapped:'swapped', lamp:'lamp', redraw:'watch', select:'select', sealed:'seal', unsealed:'select', haggle:'haggle'};
 function react(out) {
   if (!out) return;
-  if (MC.Sound) { if (CUE_FOR[out.kind]) MC.Sound.cue(CUE_FOR[out.kind]); if (out.tip) MC.Sound.cue('tip'); if (out.memoryDone) MC.Sound.cue('memory'); }
+  if (MC.Sound) { if (CUE_FOR[out.kind]) MC.Sound.cue(CUE_FOR[out.kind]); if (out.memoryDone) MC.Sound.cue('memory'); }
   if (out.memoryDone) { holdMemory = true; R.S.modal = null; }
   Scene.react(out, R.S.shop && R.S.shop.cur).then(async () => {
     if (holdMemory) { holdMemory = false; await new Promise(r => setTimeout(r, 400)); R.S.modal = 'memory'; render(); }
@@ -350,6 +384,7 @@ function onClick(e) {
   let out = null;
   if (a !== 'reset') confirmReset = false;
   if (a !== 'jump') confirmJump = null;
+  if (a !== 'arch') archAsk = null;
   switch (a) {
     case 'close': S.modal = null; S.packReveal = null; break;
     case 'albumopen': if (!holdMemory) S.modal = 'album'; break;
@@ -369,6 +404,8 @@ function onClick(e) {
     case 'onward': MC.Sound.cue('window'); R.advanceChapter(); R.startPrep(); window.scrollTo({top:0}); break;
     case 'testoff': setTestMode(false); break;
     case 'sound': MC.Sound.setLevel(v); MC.Sound.hear('equip'); break;
+    case 'music': MC.Music.setLevel(v); break;
+    case 'hearmusic': MC.Music.hear(v); break;
     case 'text': setBigText(v === 'larger'); break;
     case 'hear': MC.Sound.hear(v); break;
     case 'jump': if (!testMode) break; if (confirmJump === +v) { R.jumpTo(+v); confirmJump = null; talkKey = null; window.scrollTo({top:0}); } else confirmJump = +v; break;
@@ -380,7 +417,7 @@ function onClick(e) {
     case 'later': S.modal = null; break;
     case 'keepopen': if (R.choose('keep')) { S.modal = 'lastscene'; MC.Sound.cue('ledger'); } break;
     case 'buyback': if (R.choose('buy')) { S.modal = 'lastscene'; MC.Sound.cue('ledger'); } break;
-    case 'credits': S.modal = 'credits'; MC.Sound.cue('credits'); break;
+    case 'credits': S.modal = 'credits'; if (!MC.Music.credits(true)) MC.Sound.cue('credits'); break;
     case 'spy': if (R.has('spyglass')) { S.spyLooked = true; MC.Sound.cue('spyglass'); } break;
     case 'equip': R.equip(v); MC.Sound.cue('equip'); break;
     case 'code':
@@ -403,7 +440,7 @@ function onClick(e) {
     case 'buy1': R.buy('single', v); MC.Sound.cue('coin'); break;
     case 'pack': R.buy('pack', v); MC.Sound.cue('pack'); if (R.S.packLandmark) MC.Sound.cue('landmark'); break;
     case 'slot': R.buy('slot'); MC.Sound.cue('coin'); break;
-    case 'arch': R.archive(v); break;
+    case 'arch': if (archAsk === v) { R.archive(v); archAsk = null; collOpen = null; } else archAsk = v; break;
     case 'next': R.act('next'); glide(0); break;
     default: out = R.act(a, v); react(out);
   }

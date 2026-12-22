@@ -56,22 +56,5 @@ A.hats.petasos = (P, hc) => `<ellipse cx="0" cy="-93" rx="31" ry="5.5" fill="${h
 A.hats.wreath = () => { let s = ''; for (let i = 0; i < 9; i++) { const a = Math.PI * (0.08 + i * 0.105), x = -Math.cos(a) * 20, y = -88 - Math.sin(a) * 10;
   s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="4" ry="1.8" fill="${i % 2 ? '#6f9a5b' : '#5f8a4a'}" transform="rotate(${(-a * 180 / Math.PI + 90 + (i % 2 ? 25 : -25)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; } return s; };
 
-/* ---------- the memory: Alexandria's harbor under the lighthouse, around 240 BCE ---------- */
-A.memories[9] = (lit, cls) => {
-  const p = i => L().part(cls, i, lit), crowd = L().crowdRow;
-  const ship = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 H14 Q12 5 8 6 H-10 Q-13 5 -14 0Z" fill="#6b4428"/><path d="M0 0 V-18" stroke="#5a3a26" stroke-width="1"/><path d="M-9 -16 H9 Q8 -8 0 -6 Q-8 -8 -9 -16Z" fill="${c}"/></g>`;
-  return `<rect width="120" height="100" fill="#cfe3ee"/><rect x="0" y="50" width="120" height="50" fill="#5d93a8"/><path d="M6 60 h10 M30 66 h8 M60 58 h12 M86 64 h10 M20 74 h12" stroke="#a9cfdc" stroke-width="1"/>
-   <g class="${p(1)}"><g transform="translate(0 8)"><path d="M70 42 V36 H96 V42Z" fill="#d9ccb4"/><rect x="74" y="20" width="18" height="24" fill="#efe6d6"/><rect x="77" y="8" width="12" height="12" fill="#e6dccb"/><path d="M79 8 V2 H87 V8Z" fill="#efe6d6"/>
-    <path d="M83 2 Q79 -3 83 -7 Q87 -3 83 2Z" fill="#ffb347"/><circle cx="83" cy="-2" r="9" fill="url(#glowG)" opacity=".8"/><path d="M76 26 h14 M76 34 h14 M79 13 h8" stroke="#c9bba2" stroke-width=".8"/></g>
-    ${ship(30, 56, 1, '#f3ead4')}${ship(54, 62, 0.8, '#d98f6a')}${ship(106, 58, 0.9, '#efe2c4')}</g>
-   <g class="${p(2)}"><rect x="0" y="72" width="120" height="28" fill="#d9ccb4"/><path d="M0 72 H120" stroke="#b9ab92" stroke-width="1.4"/>
-    ${crowd([[46,84,5],[60,82,5.5]], '#5a4a6a', '#fff3c4', '')}<g transform="translate(73 82)"><circle cx="0" cy="-6" r="3.2" fill="#3d3550"/><path d="M-4 6 Q-4 -2 0 -2 Q4 -2 4 6Z" fill="#3d3550"/><path d="M3 0 L7 -10" stroke="#3d3550" stroke-width="1.4"/><path d="M8 -12 V6" stroke="#6b4428" stroke-width="1"/><path d="M8 6 L18 7" stroke="#8a7a6a" stroke-width="2" opacity=".6"/></g>
-    <g fill="#f3e4c8" stroke="#b9a37f" stroke-width=".4"><rect x="40" y="88" width="9" height="3" rx="1.5"/><rect x="56" y="87" width="9" height="3" rx="1.5"/></g></g>
-   <g class="${p(3)}"><path d="M2 86 H38 L34 80 H6Z" fill="#2f5d62"/><rect x="6" y="89" width="28" height="11" fill="#9b6842"/><rect x="6" y="89" width="28" height="2.4" fill="#c98f5c"/>
-    <circle cx="20" cy="84" r="4.5" fill="#4a3a63"/><path d="M12 95 Q12 88 20 88 Q28 88 28 95Z" fill="#4a3a63"/><path d="M16 82 Q20 78.5 24 82" stroke="#ffd27a" stroke-width="1" fill="none"/>
-    <circle cx="31" cy="87" r="2.6" fill="#b07a22" stroke="#7a5418" stroke-width=".5"/><path d="M30 85.8 h2 l-2 2.4 h2z" stroke="#fff3c4" stroke-width=".4" fill="none"/>
-    <path d="M82 86 H118 L114 80 H86Z" fill="#7a3e48"/><rect x="86" y="89" width="28" height="11" fill="#9b6842"/><rect x="86" y="89" width="28" height="2.4" fill="#c98f5c"/>
-    <circle cx="100" cy="84" r="4.5" fill="#3d3550"/><path d="M92 95 Q92 88 100 88 Q108 88 108 95Z" fill="#3d3550"/><ellipse cx="100" cy="80" rx="9" ry="1.8" fill="#8c6a2f"/><path d="M96 80 C96 76 104 76 104 80Z" fill="#7a5a26"/>
-    <path d="M95 83.6 Q100 80.6 105 83.6" stroke="#9cc4ee" stroke-width="1" fill="none"/><circle cx="89" cy="87" r="2.6" fill="#b07a22" stroke="#7a5418" stroke-width=".5"/><path d="M88 85.8 h2 l-2 2.4 h2z" stroke="#fff3c4" stroke-width=".4" fill="none"/></g>`;
-};
+
 })();
